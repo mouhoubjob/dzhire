@@ -1,0 +1,72 @@
+"use client";
+
+import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { useState } from "react";
+
+export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "", website: "" });
+  const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
+  const [error, setError] = useState<string | null>(null);
+  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setState("sending");
+    const res = await fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(form) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      setState("idle");
+      setError(data.error || "Something went wrong.");
+      return;
+    }
+    setState("sent");
+  };
+
+  if (state === "sent")
+    return (
+      <div className="card p-8 text-center" role="status">
+        <CheckCircle2 className="mx-auto h-12 w-12 text-fresh" />
+        <h2 className="mt-4 text-2xl font-bold">Message sent</h2>
+        <p className="mt-2 text-muted">Thanks for reaching out — we&apos;ll reply to {form.email} as soon as possible.</p>
+      </div>
+    );
+
+  return (
+    <form onSubmit={submit} className="card space-y-4 p-6 sm:p-8">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="c-name" className="label">Name</label>
+          <input id="c-name" required className="input" value={form.name} onChange={set("name")} autoComplete="name" />
+        </div>
+        <div>
+          <label htmlFor="c-email" className="label">Email</label>
+          <input id="c-email" type="email" required className="input" value={form.email} onChange={set("email")} autoComplete="email" />
+        </div>
+      </div>
+      <div>
+        <label htmlFor="c-subject" className="label">Subject</label>
+        <input id="c-subject" className="input" value={form.subject} onChange={set("subject")} />
+      </div>
+      <div>
+        <label htmlFor="c-msg" className="label">Message</label>
+        <textarea id="c-msg" required minLength={10} rows={6} className="input resize-y" value={form.message} onChange={set("message")} />
+      </div>
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" value={form.website} onChange={set("website")} />
+      {error && (
+        <p role="alert" className="rounded-xl bg-[#FEF3F2] px-4 py-3 text-sm text-[#B42318]">
+          {error}{" "}
+          {fallbackEmail && (
+            <a href={`mailto:${fallbackEmail}`} className="underline">
+              {fallbackEmail}
+            </a>
+          )}
+        </p>
+      )}
+      <button className="btn-primary h-12 w-full sm:w-auto" disabled={state === "sending"}>
+        {state === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} Send message
+      </button>
+    </form>
+  );
+}
