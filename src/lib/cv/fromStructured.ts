@@ -8,6 +8,7 @@ export interface StructuredCvLike {
   experience: { role: string; company: string; location: string; start: string; end: string; current: boolean; bullets: string[] }[];
   education: { degree: string; school: string; location: string; start: string; end: string; details: string }[];
   skills: string[];
+  technicalSkills?: string[];
   certifications: { name: string; issuer: string; year: string }[];
   languages: { name: string; level: string }[];
   otherSections: { title: string; items: { heading: string; subheading: string; body: string }[] }[];
@@ -24,8 +25,8 @@ export function structuredToCv(s: StructuredCvLike): CVData {
   add("summary", !!s.summary.trim());
   add("experience", s.experience.length > 0);
   add("education", s.education.length > 0);
-  add("skills", s.skills.length > 0);
   add("certifications", s.certifications.length > 0);
+  add("skills", s.skills.length > 0 || (s.technicalSkills?.length ?? 0) > 0);
   add("languages", s.languages.length > 0);
 
   const custom: CVData["custom"] = {};
@@ -43,6 +44,7 @@ export function structuredToCv(s: StructuredCvLike): CVData {
     experience: s.experience.map((x) => ({ id: id("exp"), ...x, end: x.current ? "" : x.end })),
     education: s.education.map((x) => ({ id: id("edu"), ...x })),
     skills: s.skills,
+    technicalSkills: s.technicalSkills ?? [],
     certifications: s.certifications.map((x) => ({ id: id("cert"), ...x })),
     languages: s.languages.map((x) => ({ id: id("lang"), ...x })),
     custom,

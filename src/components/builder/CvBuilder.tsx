@@ -41,7 +41,7 @@ import {
   SummaryEditor,
 } from "./SectionEditors";
 
-const STANDARD: Exclude<SectionKey, "custom">[] = ["summary", "experience", "education", "skills", "certifications", "languages"];
+const STANDARD: Exclude<SectionKey, "custom">[] = ["summary", "experience", "education", "certifications", "skills", "languages"];
 
 function Panel({
   title,
@@ -270,7 +270,10 @@ export function CvBuilder() {
                           delete c[s.id];
                           next.custom = c;
                         } else if (s.type === "summary") next.summary = "";
-                        else if (s.type === "skills") next.skills = [];
+                        else if (s.type === "skills") {
+                          next.skills = [];
+                          next.technicalSkills = [];
+                        }
                         else next[s.type] = [] as never;
                         return next;
                       });

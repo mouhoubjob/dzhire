@@ -71,7 +71,10 @@ export interface CVData {
   summary: string;
   experience: ExperienceItem[];
   education: EducationItem[];
+  /** Professional skills (soft / business skills) */
   skills: string[];
+  /** Technical skills (tools, software, technical methods). Optional for CVs saved before it existed. */
+  technicalSkills?: string[];
   certifications: CertificationItem[];
   languages: LanguageItem[];
   /** custom section id -> items */
@@ -89,3 +92,5 @@ export const DEFAULT_TITLES: Record<SectionKey, string> = {
   languages: "Languages",
   custom: "Additional Information",
 };
+
+export const SKILL_GROUP_TITLES = { professional: "Professional Skills", technical: "Technical Skills" } as const;

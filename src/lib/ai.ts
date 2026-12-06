@@ -60,7 +60,10 @@ const StructuredCv = z.object({
   education: z.array(
     z.object({ degree: z.string(), school: z.string(), location: z.string(), start: z.string(), end: z.string(), details: z.string() }),
   ),
-  skills: z.array(z.string()),
+  skills: z.array(z.string()).describe("Professional / soft and business skills (e.g. communication, project management, negotiation)"),
+  technicalSkills: z
+    .array(z.string())
+    .describe("Technical skills: software, tools, programming languages, platforms, technical methods (e.g. SQL, Power BI, AutoCAD)"),
   certifications: z.array(z.object({ name: z.string(), issuer: z.string(), year: z.string() })),
   languages: z.array(z.object({ name: z.string(), level: z.string() })),
   otherSections: z
@@ -126,7 +129,7 @@ Tailor this CV to the job description:
 1. Extract the CV faithfully into "original".
 2. Analyze the job: required qualifications, skills and keywords.
 3. Compare them with the candidate's real experience.
-4. Produce "optimized": a stronger professional summary aimed at this role, experience bullets rewritten with strong action verbs and the job's terminology where truthful, the most relevant achievements first, and a skills list ordered by relevance (only skills the CV supports).
+4. Produce "optimized": a stronger professional summary aimed at this role, experience bullets rewritten with strong action verbs and the job's terminology where truthful, the most relevant achievements first, and skills split into professional skills ("skills") and technical skills ("technicalSkills"), each ordered by relevance (only skills the CV supports). In "original", split the CV's skills the same way without adding any.
 5. Flag anything the job requires that the CV does not show under "missingSkills" instead of adding it.`,
     24000,
   );

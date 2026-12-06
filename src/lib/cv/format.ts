@@ -1,4 +1,13 @@
 import type { CVData, ExperienceItem, EducationItem } from "./types";
+import { SKILL_GROUP_TITLES } from "./types";
+
+/** Skills split into "Professional Skills" and "Technical Skills" (empty groups are left out). */
+export function skillGroups(cv: CVData): { title: string; items: string[] }[] {
+  return [
+    { title: SKILL_GROUP_TITLES.professional, items: cv.skills.filter((s) => s.trim()) },
+    { title: SKILL_GROUP_TITLES.technical, items: (cv.technicalSkills ?? []).filter((s) => s.trim()) },
+  ].filter((g) => g.items.length);
+}
 
 export function contactLine(cv: CVData): string {
   const p = cv.personal;
@@ -20,7 +29,8 @@ export function eduMeta(x: EducationItem): string {
 }
 
 export function fileBaseName(cv: CVData): string {
-  const n = cv.personal.fullName.trim().replace(/[^\p{L}\p{N}]+/gu, "_").replace(/^_|_$/g, "");
+  const raw = cv.personal.fullName.trim();
+  const n = (/^full name$/i.test(raw) ? "" : raw).replace(/[^\p{L}\p{N}]+/gu, "_").replace(/^_|_$/g, "");
   return n ? `${n}_CV` : "DZHire_CV";
 }
 
@@ -50,7 +60,7 @@ export function cvToText(cv: CVData): string {
         }
         break;
       case "skills":
-        if (cv.skills.length) body.push(cv.skills.join(", "));
+        skillGroups(cv).forEach((g) => body.push(`${g.title}: ${g.items.join(", ")}`));
         break;
       case "certifications":
         cv.certifications.forEach((c) => body.push([c.name, c.issuer, c.year].filter(Boolean).join(" — ")));

@@ -1,5 +1,5 @@
 import type { CVData } from "./types";
-import { contactLine, dateRange, eduMeta, expMeta } from "./format";
+import { contactLine, dateRange, eduMeta, expMeta, skillGroups } from "./format";
 
 /**
  * Builds a text-based (selectable, ATS-readable) A4 PDF with jsPDF.
@@ -140,9 +140,12 @@ export async function cvToPdfBlob(cv: CVData): Promise<Blob> {
         }
         break;
       case "skills":
-        if (cv.skills.length) {
+        if (skillGroups(cv).length) {
           heading(s.title);
-          text(cv.skills.filter(Boolean).join("  -  "));
+          skillGroups(cv).forEach((g) => {
+            text(g.title, { size: 10.5, style: "bold" });
+            text(g.items.join("  -  "), { gap: 3 });
+          });
         }
         break;
       case "certifications":

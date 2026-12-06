@@ -10,9 +10,9 @@ import {
   TextRun,
 } from "docx";
 import type { CVData } from "./types";
-import { contactLine, dateRange, eduMeta, expMeta } from "./format";
+import { contactLine, dateRange, eduMeta, expMeta, skillGroups } from "./format";
 
-const GREEN = "145A45";
+const BLACK = "000000";
 const INK = "182A24";
 const MUTED = "4A5A53";
 const FONT = "Calibri";
@@ -23,8 +23,18 @@ function sectionHeading(text: string) {
   return new Paragraph({
     heading: HeadingLevel.HEADING_1,
     spacing: { before: 260, after: 100 },
-    border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: GREEN, space: 2 } },
-    children: [new TextRun({ text: text.toUpperCase(), bold: true, size: 24, color: GREEN, font: FONT })],
+    border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: BLACK, space: 2 } },
+    children: [new TextRun({ text: text.toUpperCase(), bold: true, size: 24, color: BLACK, font: FONT })],
+  });
+}
+
+function labelled(label: string, text: string) {
+  return new Paragraph({
+    spacing: { after: 80, line: 276 },
+    children: [
+      new TextRun({ text: `${label}: `, bold: true, size: 21, color: BLACK, font: FONT }),
+      new TextRun({ text, size: 21, color: INK, font: FONT }),
+    ],
   });
 }
 
@@ -33,7 +43,7 @@ function titleWithDate(left: string, right: string) {
     spacing: { before: 120, after: 20 },
     tabStops: [{ type: TabStopType.RIGHT, position: RIGHT_TAB }],
     children: [
-      new TextRun({ text: left, bold: true, size: 22, color: INK, font: FONT }),
+      new TextRun({ text: left, bold: true, size: 22, color: BLACK, font: FONT }),
       ...(right ? [new TextRun({ text: `\t${right}`, size: 20, color: MUTED, font: FONT })] : []),
     ],
   });
@@ -70,14 +80,14 @@ export function buildCvDocument(cv: CVData): Document {
       heading: HeadingLevel.TITLE,
       alignment: AlignmentType.LEFT,
       spacing: { after: 40 },
-      children: [new TextRun({ text: p.fullName || "Your Name", bold: true, size: 40, color: INK, font: FONT })],
+      children: [new TextRun({ text: p.fullName || "FULL NAME", bold: true, size: 40, color: BLACK, font: FONT })],
     }),
   );
   if (p.title) {
     children.push(
       new Paragraph({
         spacing: { after: 60 },
-        children: [new TextRun({ text: p.title, size: 24, color: GREEN, font: FONT })],
+        children: [new TextRun({ text: p.title, size: 24, color: BLACK, font: FONT })],
       }),
     );
   }
@@ -115,7 +125,7 @@ export function buildCvDocument(cv: CVData): Document {
         }
         break;
       case "skills":
-        if (cv.skills.length) block.push(body(cv.skills.filter(Boolean).join("  •  ")));
+        skillGroups(cv).forEach((g) => block.push(labelled(g.title, g.items.join("  •  "))));
         break;
       case "certifications":
         cv.certifications.forEach((c) =>

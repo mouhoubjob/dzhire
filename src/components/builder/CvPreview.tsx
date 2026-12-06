@@ -1,5 +1,5 @@
 import type { CVData } from "@/lib/cv/types";
-import { contactLine, dateRange, eduMeta, expMeta } from "@/lib/cv/format";
+import { contactLine, dateRange, eduMeta, expMeta, skillGroups } from "@/lib/cv/format";
 
 /** Live A4-style preview. Mirrors the Word/PDF export layout (single column, standard headings). */
 export function CvPreview({ cv }: { cv: CVData }) {
@@ -19,7 +19,7 @@ export function CvPreview({ cv }: { cv: CVData }) {
       style={{ fontFamily: "Calibri, Carlito, var(--font-inter), sans-serif" }}
       aria-label="CV preview"
     >
-      <h1 className="font-sans text-[24px] leading-tight font-bold text-ink">{p.fullName || "Your Name"}</h1>
+      <h1 className="font-sans text-[24px] leading-tight font-bold text-ink">{p.fullName || "FULL NAME"}</h1>
       {p.title && <p className="mt-0.5 text-[13.5px] text-forest">{p.title}</p>}
       {contact && <p className="mt-1 text-[11px] text-[#4A5A53]">{contact}</p>}
 
@@ -70,10 +70,14 @@ export function CvPreview({ cv }: { cv: CVData }) {
               </section>
             ) : null;
           case "skills":
-            return cv.skills.length ? (
+            return skillGroups(cv).length ? (
               <section key={s.id}>
                 <Heading>{s.title}</Heading>
-                <p>{cv.skills.filter(Boolean).join("  •  ")}</p>
+                {skillGroups(cv).map((g) => (
+                  <p key={g.title} className="mb-1">
+                    <strong className="font-semibold text-ink">{g.title}:</strong> {g.items.join("  •  ")}
+                  </p>
+                ))}
               </section>
             ) : null;
           case "certifications":

@@ -209,24 +209,55 @@ export function EducationEditor({ cv, update }: { cv: CVData; update: Update }) 
 }
 
 export function SkillsEditor({ cv, update }: { cv: CVData; update: Update }) {
+  return (
+    <div className="space-y-5">
+      <SkillList
+        label="Professional Skills"
+        hint="Business and soft skills, e.g. Project Management, Negotiation, Team Leadership."
+        items={cv.skills}
+        set={(fn) => update((d) => ({ ...d, skills: fn(d.skills) }))}
+      />
+      <SkillList
+        label="Technical Skills"
+        hint="Tools, software and technical methods, e.g. SQL, Power BI, AutoCAD, Python."
+        items={cv.technicalSkills ?? []}
+        set={(fn) => update((d) => ({ ...d, technicalSkills: fn(d.technicalSkills ?? []) }))}
+      />
+      <p className="text-xs text-muted">Tip: list 8–15 skills in total that appear in the jobs you target.</p>
+    </div>
+  );
+}
+
+function SkillList({
+  label,
+  hint,
+  items,
+  set,
+}: {
+  label: string;
+  hint: string;
+  items: string[];
+  set: (fn: (list: string[]) => string[]) => void;
+}) {
   const [draft, setDraft] = useState("");
   const add = () => {
     const parts = draft.split(/[,;\n]/).map((s) => s.trim()).filter(Boolean);
     if (!parts.length) return;
-    update((d) => ({ ...d, skills: [...d.skills, ...parts.filter((p) => !d.skills.includes(p))] }));
+    set((list) => [...list, ...parts.filter((p) => !list.includes(p))]);
     setDraft("");
   };
   return (
     <div>
+      <p className="label mb-2">{label}</p>
       <div className="flex flex-wrap gap-2">
-        {cv.skills.map((s, i) => (
+        {items.map((s, i) => (
           <span key={s + i} className="inline-flex items-center gap-1 rounded-lg bg-fresh-100 py-1 pr-1 pl-2.5 text-sm font-medium text-forest">
             {s}
             <button
               type="button"
               aria-label={`Remove ${s}`}
               className="grid h-6 w-6 cursor-pointer place-items-center rounded-md hover:bg-white"
-              onClick={() => update((d) => ({ ...d, skills: d.skills.filter((_, j) => j !== i) }))}
+              onClick={() => set((list) => list.filter((_, j) => j !== i))}
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -236,7 +267,7 @@ export function SkillsEditor({ cv, update }: { cv: CVData; update: Update }) {
       <div className="mt-3 flex gap-2">
         <input
           className="input"
-          aria-label="Add skills"
+          aria-label={`Add ${label}`}
           placeholder="Add skills, separated by commas"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
@@ -251,7 +282,7 @@ export function SkillsEditor({ cv, update }: { cv: CVData; update: Update }) {
           Add
         </button>
       </div>
-      <p className="mt-1.5 text-xs text-muted">Tip: list 8–15 hard skills and tools that appear in the jobs you target.</p>
+      <p className="mt-1.5 text-xs text-muted">{hint}</p>
     </div>
   );
 }

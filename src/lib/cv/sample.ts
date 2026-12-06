@@ -5,7 +5,7 @@ export const uid = () =>
   Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 
 export function defaultSections(): Section[] {
-  return (["summary", "experience", "education", "skills", "certifications", "languages"] as const).map(
+  return (["summary", "experience", "education", "certifications", "skills", "languages"] as const).map(
     (type) => ({ id: type, type, title: DEFAULT_TITLES[type], visible: true }),
   );
 }
@@ -15,12 +15,12 @@ export function sampleCV(): CVData {
   return {
     version: 1,
     personal: {
-      fullName: "Amina Benali",
+      fullName: "FULL NAME",
       title: "Senior Marketing Analyst",
-      email: "amina.benali@email.com",
-      phone: "+213 555 12 34 56",
-      location: "Algiers, Algeria",
-      linkedin: "linkedin.com/in/aminabenali",
+      email: "name@email.com",
+      phone: "+000 000 000 000",
+      location: "City, Country",
+      linkedin: "linkedin.com/in/yourname",
       website: "",
     },
     summary:
@@ -65,17 +65,8 @@ export function sampleCV(): CVData {
         details: "Thesis: Predicting customer lifetime value in telecom.",
       },
     ],
-    skills: [
-      "Marketing Analytics",
-      "SQL",
-      "Python (pandas)",
-      "Power BI",
-      "Google Analytics 4",
-      "A/B Testing",
-      "Customer Segmentation",
-      "Excel (Advanced)",
-      "Stakeholder Communication",
-    ],
+    skills: ["Marketing Analytics", "Customer Segmentation", "Stakeholder Communication", "Campaign Strategy"],
+    technicalSkills: ["SQL", "Python (pandas)", "Power BI", "Google Analytics 4", "A/B Testing", "Excel (Advanced)"],
     certifications: [
       { id: uid(), name: "Google Data Analytics Professional Certificate", issuer: "Google", year: "2022" },
       { id: uid(), name: "Microsoft Certified: Power BI Data Analyst Associate", issuer: "Microsoft", year: "2023" },
@@ -96,7 +87,7 @@ export function templateCV(): CVData {
   return {
     version: 1,
     personal: {
-      fullName: "FIRST NAME LAST NAME",
+      fullName: "FULL NAME",
       title: "Target Job Title",
       email: "name@email.com",
       phone: "+000 000 000 000",
@@ -146,14 +137,8 @@ export function templateCV(): CVData {
         details: "Optional: honours, relevant coursework or final project.",
       },
     ],
-    skills: [
-      "Hard Skill 1",
-      "Hard Skill 2",
-      "Software or Tool",
-      "Industry Keyword",
-      "Soft Skill",
-      "Method or Framework",
-    ],
+    skills: ["Professional Skill 1", "Professional Skill 2", "Professional Skill 3", "Soft Skill"],
+    technicalSkills: ["Software or Tool", "Technical Skill", "Method or Framework", "Industry Keyword"],
     certifications: [
       { id: "cert1", name: "Certification Name", issuer: "Issuing Organization", year: "YYYY" },
     ],
@@ -175,6 +160,7 @@ export function emptyCV(): CVData {
     experience: [],
     education: [],
     skills: [],
+    technicalSkills: [],
     certifications: [],
     languages: [],
     custom: {},
