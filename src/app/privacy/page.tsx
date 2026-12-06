@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const UPDATED = "5 December 2026";
+const UPDATED = "6 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -70,6 +70,10 @@ export default function PrivacyPage() {
             <li>Hosting: Vercel (application hosting and server functions).</li>
             <li>Database and authentication: Supabase (PostgreSQL).</li>
             <li>AI: Anthropic (Claude API), only when AI features are used.</li>
+            <li>
+              Visitor statistics: Vercel Web Analytics. It counts page views, referring sites, country, browser and device type in aggregate. It
+              uses no cookies, does not track you across other sites, and does not record the contents of your CV.
+            </li>
           </ul>
         </section>
 
@@ -85,8 +89,8 @@ export default function PrivacyPage() {
         <section>
           <h2>6. Cookies</h2>
           <p>
-            We use only essential cookies to keep you logged in. If analytics are enabled in the future, we will update this policy and ask for
-            consent where required.
+            We use only essential cookies to keep you logged in. Our visitor statistics (Vercel Web Analytics) are cookieless. If we ever add
+            analytics that use cookies, we will update this policy and ask for consent where required.
           </p>
         </section>
 
