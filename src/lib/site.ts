@@ -1,12 +1,16 @@
 /** Normalizes NEXT_PUBLIC_SITE_URL: trims spaces, adds https:// if missing, drops trailing slashes. */
 function siteUrl(): string {
-  const raw = (process.env.NEXT_PUBLIC_SITE_URL || "").trim().replace(/\/+$/, "");
-  if (!raw) return "https://dzhire.pro";
+  const fallback = "https://dzhire.pro";
+  // Also accepts a pasted "NEXT_PUBLIC_SITE_URL=https://..." line
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL || "").trim().replace(/^[A-Z_]+=\s*/, "").replace(/\/+$/, "");
+  if (!raw) return fallback;
   const withScheme = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
   try {
-    return new URL(withScheme).origin;
+    const u = new URL(withScheme);
+    // A real host has a dot (dzhire.pro) or is localhost — otherwise the value is a typo
+    return u.hostname.includes(".") || u.hostname === "localhost" ? u.origin : fallback;
   } catch {
-    return "https://dzhire.pro";
+    return fallback;
   }
 }
 
