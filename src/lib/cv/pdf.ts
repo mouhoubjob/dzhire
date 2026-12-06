@@ -14,7 +14,7 @@ export async function cvToPdfBlob(cv: CVData): Promise<Blob> {
   const CW = W - M * 2;
   let y = M;
 
-  const GREEN: [number, number, number] = [20, 90, 69];
+  const BLACK: [number, number, number] = [0, 0, 0];
   const INK: [number, number, number] = [24, 42, 36];
   const MUTED: [number, number, number] = [74, 90, 83];
 
@@ -57,7 +57,7 @@ export async function cvToPdfBlob(cv: CVData): Promise<Blob> {
     ensure(16);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(11);
-    doc.setTextColor(...INK);
+    doc.setTextColor(...BLACK);
     const rw = right ? doc.getTextWidth(clean(right)) + 12 : 0;
     const lines = doc.splitTextToSize(clean(left), CW - rw) as string[];
     doc.text(lines[0] ?? "", M, y + 11);
@@ -76,10 +76,10 @@ export async function cvToPdfBlob(cv: CVData): Promise<Blob> {
     y += 10;
     doc.setFont("helvetica", "bold");
     doc.setFontSize(11.5);
-    doc.setTextColor(...GREEN);
+    doc.setTextColor(...BLACK);
     doc.text(clean(s.toUpperCase()), M, y + 11.5);
     y += 16;
-    doc.setDrawColor(...GREEN);
+    doc.setDrawColor(...BLACK);
     doc.setLineWidth(0.8);
     doc.line(M, y, W - M, y);
     y += 8;
@@ -101,8 +101,8 @@ export async function cvToPdfBlob(cv: CVData): Promise<Blob> {
   };
 
   const p = cv.personal;
-  text(p.fullName || "Your Name", { size: 22, style: "bold", gap: 2 });
-  if (p.title) text(p.title, { size: 12.5, color: GREEN, gap: 2 });
+  text(p.fullName || "FULL NAME", { size: 22, style: "bold", color: BLACK, gap: 2 });
+  if (p.title) text(p.title, { size: 12.5, color: BLACK, gap: 2 });
   const contact = contactLine(cv);
   if (contact) text(contact, { size: 9.5, color: MUTED, gap: 4 });
 

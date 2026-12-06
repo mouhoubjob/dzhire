@@ -7,7 +7,7 @@ export function CvPreview({ cv }: { cv: CVData }) {
   const contact = contactLine(cv);
 
   const Heading = ({ children }: { children: React.ReactNode }) => (
-    <h2 className="mt-5 mb-2 border-b-[1.5px] border-forest pb-1 font-sans text-[12.5px] font-bold tracking-[0.06em] text-forest uppercase">
+    <h2 className="mt-5 mb-2 border-b-[1.5px] border-black pb-1 font-sans text-[12.5px] font-bold tracking-[0.06em] text-black uppercase">
       {children}
     </h2>
   );
@@ -19,8 +19,8 @@ export function CvPreview({ cv }: { cv: CVData }) {
       style={{ fontFamily: "Calibri, Carlito, var(--font-inter), sans-serif" }}
       aria-label="CV preview"
     >
-      <h1 className="font-sans text-[24px] leading-tight font-bold text-ink">{p.fullName || "FULL NAME"}</h1>
-      {p.title && <p className="mt-0.5 text-[13.5px] text-forest">{p.title}</p>}
+      <h1 className="font-sans text-[24px] leading-tight font-bold text-black">{p.fullName || "FULL NAME"}</h1>
+      {p.title && <p className="mt-0.5 text-[13.5px] text-black">{p.title}</p>}
       {contact && <p className="mt-1 text-[11px] text-[#4A5A53]">{contact}</p>}
 
       {cv.sections.map((s) => {
@@ -40,11 +40,11 @@ export function CvPreview({ cv }: { cv: CVData }) {
                 {cv.experience.map((x) => (
                   <div key={x.id} className="mb-2.5">
                     <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="font-sans text-[12.5px] font-bold text-ink">{x.role || "Job Title"}</h3>
+                      <h3 className="font-sans text-[12.5px] font-bold text-black">{x.role || "Job Title"}</h3>
                       <span className="shrink-0 text-[11px] text-[#4A5A53]">{dateRange(x.start, x.end, x.current)}</span>
                     </div>
                     {expMeta(x) && <p className="text-[11px] text-[#4A5A53] italic">{expMeta(x)}</p>}
-                    <ul className="mt-1 list-disc space-y-0.5 pl-4 marker:text-forest">
+                    <ul className="mt-1 list-disc space-y-0.5 pl-4 marker:text-black">
                       {x.bullets.filter((b) => b.trim()).map((b, i) => (
                         <li key={i}>{b}</li>
                       ))}
@@ -60,7 +60,7 @@ export function CvPreview({ cv }: { cv: CVData }) {
                 {cv.education.map((x) => (
                   <div key={x.id} className="mb-2">
                     <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="font-sans text-[12.5px] font-bold text-ink">{x.degree || "Degree"}</h3>
+                      <h3 className="font-sans text-[12.5px] font-bold text-black">{x.degree || "Degree"}</h3>
                       <span className="shrink-0 text-[11px] text-[#4A5A53]">{dateRange(x.start, x.end)}</span>
                     </div>
                     {eduMeta(x) && <p className="text-[11px] text-[#4A5A53] italic">{eduMeta(x)}</p>}
@@ -84,7 +84,7 @@ export function CvPreview({ cv }: { cv: CVData }) {
             return cv.certifications.length ? (
               <section key={s.id}>
                 <Heading>{s.title}</Heading>
-                <ul className="list-disc space-y-0.5 pl-4 marker:text-forest">
+                <ul className="list-disc space-y-0.5 pl-4 marker:text-black">
                   {cv.certifications.map((c) => (
                     <li key={c.id}>{[c.name, c.issuer, c.year].filter(Boolean).join(" — ")}</li>
                   ))}
@@ -105,7 +105,7 @@ export function CvPreview({ cv }: { cv: CVData }) {
                 <Heading>{s.title}</Heading>
                 {items.map((c) => (
                   <div key={c.id} className="mb-2">
-                    {c.heading && <h3 className="font-sans text-[12.5px] font-bold text-ink">{c.heading}</h3>}
+                    {c.heading && <h3 className="font-sans text-[12.5px] font-bold text-black">{c.heading}</h3>}
                     {c.subheading && <p className="text-[11px] text-[#4A5A53] italic">{c.subheading}</p>}
                     {c.body && <p className="whitespace-pre-line">{c.body}</p>}
                   </div>
