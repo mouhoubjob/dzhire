@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CVData } from "@/lib/cv/types";
-import { sampleCV } from "@/lib/cv/sample";
+import { templateCV } from "@/lib/cv/sample";
+import { useLang } from "@/i18n/LangProvider";
 
 const KEY = "dzhire.cv.v1";
 
@@ -23,10 +24,12 @@ export function useCv() {
   const [cv, setCvState] = useState<CVData | null>(null);
   const [saveState, setSaveState] = useState<SaveState>("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lang = useLang();
 
   useEffect(() => {
-    setCvState(load() ?? sampleCV());
-  }, []);
+    // First visit: start from the anonymous, placeholder-guided template in the page's language.
+    setCvState(load() ?? templateCV(lang));
+  }, [lang]);
 
   const persist = useCallback((data: CVData) => {
     try {

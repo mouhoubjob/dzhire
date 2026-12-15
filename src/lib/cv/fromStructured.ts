@@ -1,5 +1,6 @@
+import type { Lang } from "@/i18n/config";
 import type { CVData, Section } from "./types";
-import { DEFAULT_TITLES } from "./types";
+import { SECTION_TITLES } from "./types";
 
 /** Shape returned by the AI optimizer for a CV (mirrors StructuredCv in lib/ai.ts). */
 export interface StructuredCvLike {
@@ -17,10 +18,10 @@ export interface StructuredCvLike {
 let n = 0;
 const id = (p: string) => `${p}-${Date.now().toString(36)}-${(n++).toString(36)}`;
 
-export function structuredToCv(s: StructuredCvLike): CVData {
+export function structuredToCv(s: StructuredCvLike, lang: Lang = "en"): CVData {
   const sections: Section[] = [];
   const add = (type: Exclude<Section["type"], "custom">, present: boolean) => {
-    if (present) sections.push({ id: type, type, title: DEFAULT_TITLES[type], visible: true });
+    if (present) sections.push({ id: type, type, title: SECTION_TITLES[lang][type], visible: true });
   };
   add("summary", !!s.summary.trim());
   add("experience", s.experience.length > 0);
@@ -39,6 +40,7 @@ export function structuredToCv(s: StructuredCvLike): CVData {
 
   return {
     version: 1,
+    lang,
     personal: s.personal,
     summary: s.summary,
     experience: s.experience.map((x) => ({ id: id("exp"), ...x, end: x.current ? "" : x.end })),

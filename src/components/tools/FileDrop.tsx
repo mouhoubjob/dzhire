@@ -3,6 +3,48 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Eye, FileCheck2, Loader2, UploadCloud, X } from "lucide-react";
 import { useCallback, useId, useRef, useState } from "react";
+import { useT } from "@/i18n/LangProvider";
+
+const T = {
+  en: {
+    badType: "Please upload a PDF, DOCX or TXT file. Old .doc files: save as .docx first.",
+    tooBig: "This file is larger than 5 MB. Please upload a smaller file.",
+    unreadable: "We couldn't read this file.",
+    failed: "Upload failed. Please try again.",
+    words: (n: number) => `${n} words extracted`,
+    preview: "Preview",
+    remove: "Remove file",
+    extracted: "Extracted CV text",
+    atsReads: "This is the text an ATS can read from your file.",
+    closePreview: "Close preview",
+    reading: "Reading your CV…",
+    drop: "Drop your CV here",
+    drag: "Drag & drop your CV here",
+    or: "or",
+    browse: "browse files",
+    device: "from your device",
+    formats: "PDF, DOCX or TXT · max 5 MB · not stored on our servers",
+  },
+  fr: {
+    badType: "Importez un fichier PDF, DOCX ou TXT. Anciens fichiers .doc : enregistrez-les d'abord en .docx.",
+    tooBig: "Ce fichier dépasse 5 Mo. Importez un fichier plus léger.",
+    unreadable: "Nous n'avons pas pu lire ce fichier.",
+    failed: "L'importation a échoué. Veuillez réessayer.",
+    words: (n: number) => `${n} mots extraits`,
+    preview: "Aperçu",
+    remove: "Retirer le fichier",
+    extracted: "Texte extrait du CV",
+    atsReads: "Voici le texte qu'un ATS peut lire dans votre fichier.",
+    closePreview: "Fermer l'aperçu",
+    reading: "Lecture de votre CV…",
+    drop: "Déposez votre CV ici",
+    drag: "Glissez-déposez votre CV ici",
+    or: "ou",
+    browse: "parcourez vos fichiers",
+    device: "sur votre appareil",
+    formats: "PDF, DOCX ou TXT · 5 Mo max · non conservé sur nos serveurs",
+  },
+};
 
 const ACCEPT = ".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain";
 const MAX = 5 * 1024 * 1024;
@@ -29,30 +71,31 @@ export function FileDrop({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [preview, setPreview] = useState(false);
+  const t = useT(T);
 
   const handle = useCallback(
     async (file: File | undefined) => {
       setError(null);
       if (!file) return;
       const ok = /\.(pdf|docx|txt)$/i.test(file.name);
-      if (!ok) return setError("Please upload a PDF, DOCX or TXT file. Old .doc files: save as .docx first.");
-      if (file.size > MAX) return setError("This file is larger than 5 MB. Please upload a smaller file.");
+      if (!ok) return setError(t.badType);
+      if (file.size > MAX) return setError(t.tooBig);
       setLoading(true);
       try {
         const fd = new FormData();
         fd.append("file", file);
-        const res = await fetch("/api/parse", { method: "POST", body: fd });
+        const res = await fetch("/api/parse", { method: "POST", body: fd, headers: { "x-dzhire-lang": t.lang } });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "We couldn't read this file.");
+        if (!res.ok) throw new Error(data.error || t.unreadable);
         onParsed({ name: file.name, text: data.text });
       } catch (e) {
-        setError(e instanceof Error ? e.message : "Upload failed. Please try again.");
+        setError(e instanceof Error ? e.message : t.failed);
       } finally {
         setLoading(false);
         if (inputRef.current) inputRef.current.value = "";
       }
     },
-    [onParsed],
+    [onParsed, t],
   );
 
   if (value) {
@@ -64,12 +107,12 @@ export function FileDrop({
           </span>
           <div className="min-w-0 flex-1">
             <p className="truncate font-semibold text-ink">{value.name}</p>
-            <p className="text-sm text-muted">{value.text.split(/\s+/).length} words extracted</p>
+            <p className="text-sm text-muted">{t.words(value.text.split(/\s+/).length)}</p>
           </div>
           <button type="button" className="btn-ghost px-3" onClick={() => setPreview(true)}>
-            <Eye className="h-4 w-4" /> <span className="hidden sm:inline">Preview</span>
+            <Eye className="h-4 w-4" /> <span className="hidden sm:inline">{t.preview}</span>
           </button>
-          <button type="button" className="btn-ghost px-3" aria-label="Remove file" onClick={onClear}>
+          <button type="button" className="btn-ghost px-3" aria-label={t.remove} onClick={onClear}>
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -85,7 +128,7 @@ export function FileDrop({
               <motion.div
                 role="dialog"
                 aria-modal="true"
-                aria-label="Extracted CV text"
+                aria-label={t.extracted}
                 initial={{ y: 20, scale: 0.98 }}
                 animate={{ y: 0, scale: 1 }}
                 exit={{ y: 20, scale: 0.98 }}
@@ -95,9 +138,9 @@ export function FileDrop({
                 <div className="flex items-center justify-between border-b border-line px-5 py-3">
                   <div>
                     <p className="font-semibold text-ink">{value.name}</p>
-                    <p className="text-xs text-muted">This is the text an ATS can read from your file.</p>
+                    <p className="text-xs text-muted">{t.atsReads}</p>
                   </div>
-                  <button type="button" className="btn-ghost px-3" aria-label="Close preview" onClick={() => setPreview(false)}>
+                  <button type="button" className="btn-ghost px-3" aria-label={t.closePreview} onClick={() => setPreview(false)}>
                     <X className="h-4 w-4" />
                   </button>
                 </div>
@@ -140,7 +183,7 @@ export function FileDrop({
         {loading ? (
           <>
             <Loader2 className="h-10 w-10 animate-spin text-forest" />
-            <p className="mt-4 font-semibold text-ink">Reading your CV…</p>
+            <p className="mt-4 font-semibold text-ink">{t.reading}</p>
           </>
         ) : (
           <>
@@ -151,12 +194,12 @@ export function FileDrop({
               <UploadCloud className="h-7 w-7" />
             </motion.span>
             <p className="mt-5 font-display text-lg font-bold text-ink">
-              {drag ? "Drop your CV here" : "Drag & drop your CV here"}
+              {drag ? t.drop : t.drag}
             </p>
             <p className="mt-1 text-sm text-muted">
-              or <span className="font-semibold text-forest underline-offset-2 group-hover:underline">browse files</span> from your device
+              {t.or} <span className="font-semibold text-forest underline-offset-2 group-hover:underline">{t.browse}</span> {t.device}
             </p>
-            <p className="mt-4 text-xs text-grey">PDF, DOCX or TXT · max 5 MB · not stored on our servers</p>
+            <p className="mt-4 text-xs text-grey">{t.formats}</p>
           </>
         )}
       </label>

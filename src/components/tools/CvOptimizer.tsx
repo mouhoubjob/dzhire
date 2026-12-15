@@ -25,6 +25,114 @@ import { AnalyzingState } from "./AnalyzingState";
 import { FileDrop, type ParsedFile } from "./FileDrop";
 import { HighlightedCv } from "./HighlightedCv";
 import { JobMatchReport, overallMatch } from "./JobMatchReport";
+import { useT } from "@/i18n/LangProvider";
+
+const T = {
+  en: {
+    yourCv: "Your CV",
+    uploadFirst: "Upload your current CV first.",
+    jdMore: "Paste the full job description (at least 15 words).",
+    failed: "Optimization failed.",
+    ready: "Your optimized CV is ready",
+    optimizedFor: (r: string) => `Optimized for ${r}`,
+    matchFor: (n: string) => `Job match — ${n}`,
+    generic: "Something went wrong. Please try again.",
+    wordOk: "Optimized CV downloaded as Word",
+    wordFail: "Could not create the Word file.",
+    pdfOk: "Optimized CV downloaded as PDF",
+    pdfFail: "Could not create the PDF.",
+    copied: "Professional summary copied",
+    steps: [
+      "Extracting your CV",
+      "Analyzing the job description",
+      "Identifying required skills and keywords",
+      "Comparing the role with your experience",
+      "Rewriting your summary and achievements",
+      "Checking that every fact comes from your CV",
+    ],
+    done: "Done",
+    readyTitle: "Your Optimized CV Is Ready!",
+    stats: (m: number, k1: number, k2: number, a1: number, a2: number) =>
+      `Job match ${m}% · keyword coverage ${k1}% → ${k2}% · ATS score ${a1} → ${a2}`,
+    download: "Download My Optimized CV",
+    edit: "Edit online",
+    copy: "Copy summary",
+    reportTitle: "Your job match report",
+    noAi: "AI rewriting isn't enabled on this server yet, so here is your full keyword and job match analysis. Use the missing keywords and recommendations to tailor your CV.",
+    tabs: { compare: "Original vs AI-Optimized", report: "Keyword & match report", changes: "Optimization report" },
+    rewritten: "Rewritten line",
+    keyword: "keyword",
+    jobKeyword: "Job keyword",
+    original: "Original CV",
+    optimized: "AI-Optimized CV",
+    changed: "What we changed and why",
+    workedIn: "Keywords worked in:",
+    why: "Why:",
+    never: "DZHire never adds jobs, dates, qualifications or skills you didn't list. Replace any [placeholder] with your real figures before sending your CV.",
+    another: "Optimize for another job",
+    step1: "Your Current CV",
+    step1Lead: "Upload your existing resume.",
+    step2: "Target Job Description",
+    step2Lead: "Paste the job description of the position you want to apply for.",
+    jdPh: "Paste the job description here, including responsibilities, requirements, qualifications, and skills...",
+    words: (n: number) => `${n} words`,
+    run: "Optimize My CV With AI",
+    honest: "The AI only improves what's in your CV — it never invents experience.",
+    suffix: "_optimized",
+  },
+  fr: {
+    yourCv: "Votre CV",
+    uploadFirst: "Importez d'abord votre CV actuel.",
+    jdMore: "Collez l'offre d'emploi complète (au moins 15 mots).",
+    failed: "L'optimisation a échoué.",
+    ready: "Votre CV optimisé est prêt",
+    optimizedFor: (r: string) => `Optimisé pour ${r}`,
+    matchFor: (n: string) => `Correspondance — ${n}`,
+    generic: "Une erreur est survenue. Veuillez réessayer.",
+    wordOk: "CV optimisé téléchargé en Word",
+    wordFail: "Impossible de créer le fichier Word.",
+    pdfOk: "CV optimisé téléchargé en PDF",
+    pdfFail: "Impossible de créer le PDF.",
+    copied: "Profil professionnel copié",
+    steps: [
+      "Extraction de votre CV",
+      "Analyse de l'offre d'emploi",
+      "Identification des compétences et mots-clés requis",
+      "Comparaison du poste avec votre expérience",
+      "Reformulation de votre profil et de vos réalisations",
+      "Vérification que chaque information provient de votre CV",
+    ],
+    done: "Terminé",
+    readyTitle: "Votre CV optimisé est prêt !",
+    stats: (m: number, k1: number, k2: number, a1: number, a2: number) =>
+      `Correspondance ${m} % · couverture des mots-clés ${k1} % → ${k2} % · score ATS ${a1} → ${a2}`,
+    download: "Télécharger mon CV optimisé",
+    edit: "Modifier en ligne",
+    copy: "Copier le profil",
+    reportTitle: "Votre rapport de correspondance",
+    noAi: "La reformulation par IA n'est pas encore activée sur ce serveur : voici donc votre analyse complète des mots-clés et de la correspondance avec l'offre. Utilisez les mots-clés manquants et les recommandations pour adapter votre CV.",
+    tabs: { compare: "Original vs optimisé par l'IA", report: "Mots-clés et correspondance", changes: "Rapport d'optimisation" },
+    rewritten: "Ligne reformulée",
+    keyword: "mot-clé",
+    jobKeyword: "Mot-clé de l'offre",
+    original: "CV original",
+    optimized: "CV optimisé par l'IA",
+    changed: "Ce que nous avons modifié et pourquoi",
+    workedIn: "Mots-clés intégrés :",
+    why: "Pourquoi :",
+    never: "DZHire n'ajoute jamais de postes, de dates, de diplômes ou de compétences que vous n'avez pas indiqués. Remplacez chaque [emplacement] par vos vrais chiffres avant d'envoyer votre CV.",
+    another: "Optimiser pour une autre offre",
+    step1: "Votre CV actuel",
+    step1Lead: "Importez votre CV existant.",
+    step2: "Offre d'emploi visée",
+    step2Lead: "Collez l'offre d'emploi du poste auquel vous voulez postuler.",
+    jdPh: "Collez ici l'offre d'emploi, avec les missions, exigences, qualifications et compétences...",
+    words: (n: number) => `${n} mots`,
+    run: "Optimiser mon CV avec l'IA",
+    honest: "L'IA améliore uniquement le contenu de votre CV — elle n'invente jamais d'expérience.",
+    suffix: "_optimise",
+  },
+};
 
 type Tab = "compare" | "report" | "changes";
 
@@ -39,6 +147,7 @@ export function CvOptimizer() {
   const [copied, setCopied] = useState(false);
   const toast = useToast();
   const router = useRouter();
+  const t = useT(T);
   const top = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -47,32 +156,33 @@ export function CvOptimizer() {
     sessionStorage.removeItem("dzhire.opt.import");
     try {
       const f = JSON.parse(incoming) as ParsedFile;
-      if (f?.text) setFile({ name: f.name || "Your CV", text: f.text });
+      if (f?.text) setFile({ name: f.name || t.yourCv, text: f.text });
     } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const jdWords = jd.trim().split(/\s+/).filter(Boolean).length;
 
   const run = async () => {
     setError(null);
-    if (!file) return setError("Upload your current CV first.");
-    if (jdWords < 15) return setError("Paste the full job description (at least 15 words).");
+    if (!file) return setError(t.uploadFirst);
+    if (jdWords < 15) return setError(t.jdMore);
     setLoading(true);
     setRes(null);
     try {
       const r = await fetch("/api/optimize", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json", "x-dzhire-lang": t.lang },
         body: JSON.stringify({ cvText: file.text, jobDescription: jd }),
       });
       const data = (await r.json()) as OptimizeResponse & { error?: string };
-      if (!r.ok) throw new Error(data.error || "Optimization failed.");
+      if (!r.ok) throw new Error(data.error || t.failed);
       setRes(data);
       setTab(data.optimizedCv ? "compare" : "report");
-      if (data.optimizedCv) toast.success("Your optimized CV is ready");
+      if (data.optimizedCv) toast.success(t.ready);
       saveAnalysis({
         kind: "optimize",
-        title: data.optimization?.targetRole ? `Optimized for ${data.optimization.targetRole}` : `Job match — ${file.name}`,
+        title: data.optimization?.targetRole ? t.optimizedFor(data.optimization.targetRole) : t.matchFor(file.name),
         score: data.after?.score ?? data.before.score,
         matchScore: overallMatch(data),
         report: { before: data.before, after: data.after, keywordsAfter: data.keywordsAfter, optimization: data.optimization },
@@ -80,7 +190,7 @@ export function CvOptimizer() {
       }).catch(() => {});
       setTimeout(() => top.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
+      setError(e instanceof Error ? e.message : t.generic);
     } finally {
       setLoading(false);
     }
@@ -93,10 +203,10 @@ export function CvOptimizer() {
     setBusy("docx");
     try {
       const { cvToDocxBlob } = await import("@/lib/cv/docx");
-      downloadBlob(await cvToDocxBlob(cv), `${fileBaseName(cv)}_optimized.docx`);
-      toast.success("Optimized CV downloaded as Word");
+      downloadBlob(await cvToDocxBlob(cv), `${fileBaseName(cv)}${t.suffix}.docx`);
+      toast.success(t.wordOk);
     } catch {
-      toast.error("Could not create the Word file.");
+      toast.error(t.wordFail);
     } finally {
       setBusy(null);
     }
@@ -106,10 +216,10 @@ export function CvOptimizer() {
     setBusy("pdf");
     try {
       const { cvToPdfBlob } = await import("@/lib/cv/pdf");
-      downloadBlob(await cvToPdfBlob(cv), `${fileBaseName(cv)}_optimized.pdf`);
-      toast.success("Optimized CV downloaded as PDF");
+      downloadBlob(await cvToPdfBlob(cv), `${fileBaseName(cv)}${t.suffix}.pdf`);
+      toast.success(t.pdfOk);
     } catch {
-      toast.error("Could not create the PDF.");
+      toast.error(t.pdfFail);
     } finally {
       setBusy(null);
     }
@@ -117,27 +227,20 @@ export function CvOptimizer() {
   const editOnline = () => {
     if (!cv) return;
     sessionStorage.setItem("dzhire.cv.import", JSON.stringify(cv));
-    router.push("/cv-builder");
+    router.push(t.href("/cv-builder"));
   };
   const copySummary = async () => {
     if (!cv?.summary) return;
     await navigator.clipboard.writeText(cv.summary);
     setCopied(true);
-    toast.success("Professional summary copied");
+    toast.success(t.copied);
     setTimeout(() => setCopied(false), 2000);
   };
 
   if (loading)
     return (
       <AnalyzingState
-        steps={[
-          "Extracting your CV",
-          "Analyzing the job description",
-          "Identifying required skills and keywords",
-          "Comparing the role with your experience",
-          "Rewriting your summary and achievements",
-          "Checking that every fact comes from your CV",
-        ]}
+        steps={t.steps}
       />
     );
 
@@ -153,35 +256,40 @@ export function CvOptimizer() {
           {cv ? (
             <div className="relative">
               <p className="flex items-center gap-2 text-sm font-semibold tracking-wide text-fresh uppercase">
-                <PartyPopper className="h-4 w-4" /> Done
+                <PartyPopper className="h-4 w-4" /> {t.done}
               </p>
-              <h2 className="mt-2 text-3xl font-extrabold text-white sm:text-4xl">Your Optimized CV Is Ready!</h2>
+              <h2 className="mt-2 text-3xl font-extrabold text-white sm:text-4xl">{t.readyTitle}</h2>
               <p className="mt-3 max-w-2xl text-white/75">
-                Job match {overallMatch(res)}% · keyword coverage {res.before.keywords?.matchRate ?? 0}% → {res.keywordsAfter?.matchRate ?? 0}% · ATS
-                score {res.before.score} → {res.after?.score ?? res.before.score}
+                {t.stats(
+                  overallMatch(res),
+                  res.before.keywords?.matchRate ?? 0,
+                  res.keywordsAfter?.matchRate ?? 0,
+                  res.before.score,
+                  res.after?.score ?? res.before.score,
+                )}
               </p>
               <div className="mt-7 flex flex-wrap gap-2">
                 <button type="button" onClick={exportDocx} disabled={busy !== null} className="btn h-12 bg-white px-6 text-forest hover:-translate-y-0.5 hover:bg-fresh-50">
-                  {busy === "docx" ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />} Download My Optimized CV
+                  {busy === "docx" ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />} {t.download}
                 </button>
                 <button type="button" onClick={exportPdf} disabled={busy !== null} className="btn h-12 border border-white/25 px-5 text-white hover:bg-white/10">
                   {busy === "pdf" ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileDown className="h-4 w-4" />} PDF
                 </button>
                 <button type="button" onClick={editOnline} className="btn h-12 border border-white/25 px-5 text-white hover:bg-white/10">
-                  <PenLine className="h-4 w-4" /> Edit online
+                  <PenLine className="h-4 w-4" /> {t.edit}
                 </button>
                 <button type="button" onClick={copySummary} className="btn h-12 border border-white/25 px-5 text-white hover:bg-white/10">
-                  {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} Copy summary
+                  {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {t.copy}
                 </button>
               </div>
             </div>
           ) : (
             <div className="relative">
-              <h2 className="text-3xl font-extrabold text-white">Your job match report</h2>
+              <h2 className="text-3xl font-extrabold text-white">{t.reportTitle}</h2>
               <p className="mt-3 max-w-2xl text-white/80">
                 {res.aiError ||
                   (!res.aiAvailable
-                    ? "AI rewriting isn't enabled on this server yet, so here is your full keyword and job match analysis. Use the missing keywords and recommendations to tailor your CV."
+                    ? t.noAi
                     : "")}
               </p>
             </div>
@@ -192,9 +300,9 @@ export function CvOptimizer() {
           <div className="flex gap-1 overflow-x-auto rounded-xl bg-white p-1 ring-1 ring-line" role="tablist">
             {(
               [
-                ["compare", "Original vs AI-Optimized"],
-                ["report", "Keyword & match report"],
-                ["changes", "Optimization report"],
+                ["compare", t.tabs.compare],
+                ["report", t.tabs.report],
+                ["changes", t.tabs.changes],
               ] as [Tab, string][]
             ).map(([k, label]) => (
               <button
@@ -216,20 +324,20 @@ export function CvOptimizer() {
           <div>
             <p className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-sm border-l-[3px] border-fresh bg-fresh-50" /> Rewritten line
+                <span className="h-3 w-3 rounded-sm border-l-[3px] border-fresh bg-fresh-50" /> {t.rewritten}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <mark className="rounded bg-fresh/25 px-1 font-semibold text-forest">keyword</mark> Job keyword
+                <mark className="rounded bg-fresh/25 px-1 font-semibold text-forest">{t.keyword}</mark> {t.jobKeyword}
               </span>
             </p>
             <div className="grid gap-6 lg:grid-cols-2">
               <div className="card p-6">
-                <p className="mb-4 text-xs font-bold tracking-wider text-grey uppercase">Original CV</p>
+                <p className="mb-4 text-xs font-bold tracking-wider text-grey uppercase">{t.original}</p>
                 <HighlightedCv cv={res.originalCv} keywords={res.before.keywords?.matched ?? []} />
               </div>
               <div className="card p-6 ring-2 ring-fresh/40">
                 <p className="mb-4 flex items-center gap-1.5 text-xs font-bold tracking-wider text-forest uppercase">
-                  <Sparkles className="h-3.5 w-3.5" /> AI-Optimized CV
+                  <Sparkles className="h-3.5 w-3.5" /> {t.optimized}
                 </p>
                 <HighlightedCv cv={cv} compareTo={res.originalCv} keywords={res.keywordsAfter?.matched ?? []} />
               </div>
@@ -241,10 +349,10 @@ export function CvOptimizer() {
 
         {cv && tab === "changes" && res.optimization && (
           <div className="card p-6 sm:p-8">
-            <h3 className="text-xl font-bold">What we changed and why</h3>
+            <h3 className="text-xl font-bold">{t.changed}</h3>
             {res.optimization.addedKeywords.length > 0 && (
               <div className="mt-4 flex flex-wrap gap-2">
-                <span className="text-sm text-muted">Keywords worked in:</span>
+                <span className="text-sm text-muted">{t.workedIn}</span>
                 {res.optimization.addedKeywords.map((k) => (
                   <span key={k} className="rounded-lg bg-fresh-100 px-2 py-0.5 text-sm font-medium text-forest">
                     {k}
@@ -260,14 +368,13 @@ export function CvOptimizer() {
                     <p className="text-sm text-muted line-through decoration-[#D1533F]/40">{c.original || "—"}</p>
                     <p className="text-sm font-medium text-ink">{c.improved}</p>
                   </div>
-                  <p className="mt-2 text-xs text-muted">Why: {c.reason}</p>
+                  <p className="mt-2 text-xs text-muted">{t.why} {c.reason}</p>
                 </div>
               ))}
             </div>
             <p className="mt-6 flex items-start gap-2 rounded-xl bg-fresh-50 p-4 text-sm text-ink">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
-              DZHire never adds jobs, dates, qualifications or skills you didn&apos;t list. Replace any [placeholder] with your real figures before
-              sending your CV.
+              {t.never}
             </p>
           </div>
         )}
@@ -281,7 +388,7 @@ export function CvOptimizer() {
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           >
-            Optimize for another job <ArrowRight className="h-4 w-4" />
+            {t.another} <ArrowRight className="h-4 w-4" />
           </button>
         </div>
       </div>
@@ -294,8 +401,8 @@ export function CvOptimizer() {
           <div className="mb-4 flex items-center gap-3">
             <span className="grid h-9 w-9 place-items-center rounded-lg bg-forest font-display text-sm font-bold text-white">1</span>
             <div>
-              <h2 className="text-lg font-bold">Your Current CV</h2>
-              <p className="text-sm text-muted">Upload your existing resume.</p>
+              <h2 className="text-lg font-bold">{t.step1}</h2>
+              <p className="text-sm text-muted">{t.step1Lead}</p>
             </div>
           </div>
           <div className="flex-1">
@@ -307,19 +414,19 @@ export function CvOptimizer() {
             <span className="grid h-9 w-9 place-items-center rounded-lg bg-forest font-display text-sm font-bold text-white">2</span>
             <div>
               <h2 className="text-lg font-bold">
-                <label htmlFor="jd">Target Job Description</label>
+                <label htmlFor="jd">{t.step2}</label>
               </h2>
-              <p className="text-sm text-muted">Paste the job description of the position you want to apply for.</p>
+              <p className="text-sm text-muted">{t.step2Lead}</p>
             </div>
           </div>
           <textarea
             id="jd"
             className="input min-h-56 flex-1 resize-y leading-relaxed"
-            placeholder="Paste the job description here, including responsibilities, requirements, qualifications, and skills..."
+            placeholder={t.jdPh}
             value={jd}
             onChange={(e) => setJd(e.target.value)}
           />
-          <p className="mt-2 text-right text-xs text-muted">{jdWords} words</p>
+          <p className="mt-2 text-right text-xs text-muted">{t.words(jdWords)}</p>
         </div>
       </div>
 
@@ -331,10 +438,10 @@ export function CvOptimizer() {
 
       <div className="mt-8 flex flex-col items-center gap-3">
         <button type="button" onClick={run} className="btn-primary h-14 px-9 text-base">
-          <Wand2 className="h-5 w-5" /> Optimize My CV With AI
+          <Wand2 className="h-5 w-5" /> {t.run}
         </button>
         <p className="flex items-center gap-2 text-xs text-muted">
-          <ShieldCheck className="h-4 w-4 text-forest" /> The AI only improves what&apos;s in your CV — it never invents experience.
+          <ShieldCheck className="h-4 w-4 shrink-0 text-forest" /> {t.honest}
         </p>
       </div>
     </div>

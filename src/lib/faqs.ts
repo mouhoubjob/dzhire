@@ -1,4 +1,4 @@
-export const FAQS = [
+const FAQS_EN = [
   {
     q: "What is an ATS and why does it matter?",
     a: "An Applicant Tracking System (ATS) is software recruiters use to collect, parse and rank CVs. If your CV uses unusual headings, images, tables or misses the job's keywords, the ATS may read it poorly or rank it low before a human ever sees it.",
@@ -28,3 +28,36 @@ export const FAQS = [
     a: "No. DZHire's AI rewrites only what is already in your CV. When a stronger bullet needs a number you didn't provide, it leaves a placeholder like [X%] so you fill in the real value.",
   },
 ];
+
+const FAQS_FR = [
+  {
+    q: "Qu'est-ce qu'un ATS et pourquoi est-ce important ?",
+    a: "Un ATS (Applicant Tracking System, ou logiciel de suivi des candidatures) est un logiciel que les recruteurs utilisent pour collecter, lire et classer les CV. Si votre CV utilise des titres inhabituels, des images, des tableaux ou ne contient pas les mots-clés de l'offre, l'ATS peut mal le lire ou le classer en bas de liste avant même qu'un recruteur ne le voie.",
+  },
+  {
+    q: "Comment fonctionne le score ATS de DZHire ?",
+    a: "DZHire vérifie six critères — coordonnées, structure des rubriques, correspondance des mots-clés, résultats chiffrés, mise en forme et qualité rédactionnelle — et les combine en un score sur 100. Collez une offre d'emploi pour obtenir une correspondance précise des mots-clés pour ce poste.",
+  },
+  {
+    q: "DZHire est-il gratuit ?",
+    a: "Oui. Le vérificateur ATS, le créateur de CV, les exports Word et PDF et le modèle de CV ATS sont gratuits.",
+  },
+  {
+    q: "Mes données de CV restent-elles privées ?",
+    a: "Le contenu du créateur de CV est enregistré uniquement dans votre propre navigateur. Les fichiers que vous envoyez pour analyse sont traités pour en extraire le texte et ne sont pas stockés sur nos serveurs. Lorsque l'analyse par IA est activée, le texte du CV est envoyé à notre fournisseur d'IA uniquement pour générer vos résultats.",
+  },
+  {
+    q: "Quels formats de fichier puis-je envoyer ?",
+    a: "Des fichiers PDF, DOCX et TXT jusqu'à 5 Mo. La plupart des ATS ne savent pas lire les PDF scannés ou composés uniquement d'images : exportez votre CV en PDF texte ou en fichier Word.",
+  },
+  {
+    q: "DZHire prend-il en charge les CV en français ?",
+    a: "Oui. L'analyseur reconnaît les titres de rubriques, verbes d'action et mots-clés courants en français et en anglais, et les suggestions de l'IA sont rédigées dans la langue de votre CV.",
+  },
+  {
+    q: "L'IA va-t-elle inventer de l'expérience à ma place ?",
+    a: "Non. L'IA de DZHire reformule uniquement ce qui figure déjà dans votre CV. Lorsqu'une réalisation aurait besoin d'un chiffre que vous n'avez pas fourni, elle laisse un emplacement comme [X %] pour que vous indiquiez la vraie valeur.",
+  },
+];
+
+export const FAQS = { en: FAQS_EN, fr: FAQS_FR } as const;

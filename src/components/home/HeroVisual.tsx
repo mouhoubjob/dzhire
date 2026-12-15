@@ -3,12 +3,19 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2, Sparkles, Target, TrendingUp } from "lucide-react";
 import { Bar, ScoreRing } from "@/components/ui/motion";
+import { useT } from "@/i18n/LangProvider";
+
+const T = {
+  en: { score: "ATS score", after: "+31 after optimization", rewrite: "AI rewrite applied", bullets: "5 bullets strengthened", match: "Job match", kw: "Keywords", exp: "Experience", skills: "Skills", matched: "18 of 21 keywords matched", ab: "A/B Testing" },
+  fr: { score: "Score ATS", after: "+31 après optimisation", rewrite: "Reformulation IA appliquée", bullets: "5 réalisations renforcées", match: "Correspondance", kw: "Mots-clés", exp: "Expérience", skills: "Compétences", matched: "18 mots-clés sur 21 trouvés", ab: "Tests A/B" },
+};
 
 const float = (reduce: boolean | null, d = 0) =>
   reduce ? {} : { y: [0, -8, 0], transition: { duration: 5, repeat: Infinity, ease: "easeInOut" as const, delay: d } };
 
 export function HeroVisual() {
   const reduce = useReducedMotion();
+  const t = useT(T);
   return (
     <div className="relative mx-auto w-full max-w-[540px]" aria-hidden="true">
       {/* glow */}
@@ -53,7 +60,7 @@ export function HeroVisual() {
           </div>
         ))}
         <div className="mt-6 flex flex-wrap gap-1.5">
-          {["SQL", "Power BI", "Python", "A/B Testing"].map((k, i) => (
+          {["SQL", "Power BI", "Python", t.ab].map((k, i) => (
             <motion.span
               key={k}
               initial={{ opacity: 0, scale: 0.8 }}
@@ -75,9 +82,9 @@ export function HeroVisual() {
         className="absolute -left-2 top-10 sm:-left-6"
       >
         <motion.div animate={float(reduce)} className="card p-4 shadow-lift">
-          <ScoreRing score={92} size={128} stroke={10} delay={0.6} />
+          <ScoreRing score={92} size={128} stroke={10} delay={0.6} label={t.score} />
           <div className="mt-1 flex items-center justify-center gap-1 text-xs font-semibold text-forest">
-            <TrendingUp className="h-3.5 w-3.5" /> +31 after optimization
+            <TrendingUp className="h-3.5 w-3.5" /> {t.after}
           </div>
         </motion.div>
       </motion.div>
@@ -94,8 +101,8 @@ export function HeroVisual() {
             <Sparkles className="h-4 w-4" />
           </span>
           <div className="text-left">
-            <div className="text-xs font-semibold text-ink">AI rewrite applied</div>
-            <div className="text-[11px] text-muted">5 bullets strengthened</div>
+            <div className="text-xs font-semibold text-ink">{t.rewrite}</div>
+            <div className="text-[11px] text-muted">{t.bullets}</div>
           </div>
         </motion.div>
       </motion.div>
@@ -110,15 +117,15 @@ export function HeroVisual() {
         <motion.div animate={float(reduce, 0.6)} className="card p-4 shadow-lift">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-semibold text-ink">
-              <Target className="h-4 w-4 text-forest" /> Job match
+              <Target className="h-4 w-4 text-forest" /> {t.match}
             </div>
             <span className="text-xs font-bold text-forest">86%</span>
           </div>
           <div className="mt-3 space-y-2.5">
             {[
-              { k: "Keywords", v: 88 },
-              { k: "Experience", v: 82 },
-              { k: "Skills", v: 90 },
+              { k: t.kw, v: 88 },
+              { k: t.exp, v: 82 },
+              { k: t.skills, v: 90 },
             ].map((r, i) => (
               <div key={r.k}>
                 <div className="mb-1 flex justify-between text-[11px] text-muted">
@@ -130,7 +137,7 @@ export function HeroVisual() {
             ))}
           </div>
           <div className="mt-3 flex items-center gap-1.5 text-[11px] font-medium text-forest">
-            <CheckCircle2 className="h-3.5 w-3.5" /> 18 of 21 keywords matched
+            <CheckCircle2 className="h-3.5 w-3.5" /> {t.matched}
           </div>
         </motion.div>
       </motion.div>

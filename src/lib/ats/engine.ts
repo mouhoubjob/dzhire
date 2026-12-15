@@ -1,5 +1,137 @@
 import { ACTION_VERBS, KNOWN_PHRASES, SECTION_RULES, STOPWORDS, WEAK_PHRASES, type SectionRule } from "./lexicon";
 import type { AtsReport, CategoryResult, Finding, KeywordReport, Recommendation, Status } from "./types";
+import type { Lang } from "@/i18n/config";
+
+/* ------------------------------------------------------------------ */
+/* Report wording (English / French)                                   */
+/* ------------------------------------------------------------------ */
+
+const SECTION_LABELS_FR: Record<string, string> = {
+  summary: "Profil professionnel",
+  experience: "Expérience professionnelle",
+  education: "Formation",
+  skills: "Compétences",
+  certifications: "Certifications",
+  languages: "Langues",
+  projects: "Projets",
+};
+
+const MSG = {
+  en: {
+    cat: { structure: "CV Structure", summary: "Professional Summary", experience: "Experience Quality", keywords: "Skills and Keywords", formatting: "Formatting", content: "Content Quality" },
+    grade: ["Excellent", "Good", "Fair", "Needs work"],
+    email: (ok: boolean) => (ok ? "Email address is easy to find" : "No email address detected"),
+    phone: (ok: boolean) => (ok ? "Phone number included" : "No phone number detected"),
+    linkedin: (ok: boolean) => (ok ? "LinkedIn profile included" : "No LinkedIn profile URL"),
+    location: (ok: boolean) => (ok ? "Location included" : "City and country not detected"),
+    sectionFound: (l: string) => `Clear “${l}” section`,
+    sectionMissing: (l: string) => `No clearly labelled “${l}” section`,
+    recContact: ["Complete your contact details", "Put your email and phone number as plain text at the top of the CV — not inside a header, image or text box, which many ATS skip."],
+    recHeadings: (l: string) => `Add standard section headings: ${l}`,
+    recHeadingsDetail: "ATS map your CV using conventional headings. Put each heading on its own line, e.g. “Work Experience”, “Education”, “Skills”.",
+    recLinkedin: ["Add your LinkedIn URL", "Use the short form linkedin.com/in/yourname next to your email and phone."],
+    noSummary: "No professional summary found",
+    recSummary: ["Add a professional summary", "Open with 3–4 lines: your target title, years of experience, 2–3 core skills from the job ad and one measurable achievement."],
+    sumLen: (ok: boolean, n: number) => (ok ? `Good summary length (${n} words)` : n < 30 ? `Summary is short (${n} words) — aim for 40–80` : `Summary is long (${n} words) — keep it under 100`),
+    years: (ok: boolean) => (ok ? "States years of experience" : "Mention your years of experience"),
+    metric: (ok: boolean) => (ok ? "Includes a measurable achievement" : "Add one measurable achievement"),
+    voice: (ok: boolean) => (ok ? "Concise, third-person-free voice" : "Remove first-person pronouns (I, my)"),
+    recSummaryStrong: ["Strengthen your summary", "Target 40–80 words, name your target role, years of experience, top skills and one result with a number."],
+    bullets: (n: number) => `${n} achievement bullet${n === 1 ? "" : "s"} detected`,
+    quantified: (a: number, b: number) => `${a} of ${b} bullets show measurable results`,
+    actioned: (a: number, b: number) => `${a} of ${b} bullets start with a strong action verb`,
+    dates: (ok: boolean) => (ok ? "Roles include dates" : "Add start and end dates to every role"),
+    recQuantify: ["Quantify your achievements", "Add numbers to at least half of your bullets: % growth, revenue, money or time saved, team size, clients served, projects delivered."],
+    recVerbs: ["Start bullets with action verbs", "Replace “Responsible for…” with verbs like Led, Built, Increased, Reduced, Launched, Negotiated or Optimized."],
+    recMore: ["Describe more achievements", "List 3–5 achievement bullets for each recent role, focused on results rather than duties."],
+    skillsListed: (n: number) => (n ? `${n} skills listed in a dedicated section` : "No dedicated skills list detected"),
+    knownSkills: (n: number) => `${n} recognised industry skills and tools`,
+    jdFound: (a: number, b: number) => `${a} of ${b} job keywords found in your CV`,
+    recGap: ["Close the keyword gap with the job description", (l: string) => `Add these terms where they truthfully describe your experience: ${l}.`] as const,
+    addJd: "Add a job description to measure keyword match",
+    recSkills: ["Build out your Skills section", "List 8–15 hard skills, tools and methods that appear in the jobs you target, separated by commas."],
+    veryShort: (n: number) => `Very short CV (${n} words)`,
+    long: (n: number) => `Long CV (${n} words) — aim for 1–2 pages`,
+    goodLen: (n: number) => `Good length (${n} words)`,
+    symbols: "Decorative symbols that older ATS may misread",
+    clean: "Text is clean and machine-readable",
+    dense: "Dense paragraphs — use short bullet points",
+    scan: "Easy-to-scan paragraphs and bullets",
+    longSent: (n: number) => `Long sentences (avg ${n} words)`,
+    sentOk: "Readable sentence length",
+    tables: "Possible tables or columns — ATS may scramble them",
+    dateFmt: "Inconsistent date formats",
+    recLayout: ["Simplify the layout", "Use a single column, avoid tables and text boxes, and split long paragraphs into 1–2 line bullets."],
+    recSubstance: ["Add more substance", (n: number) => `Your CV has ${n} words — most strong CVs have 300–700. Add measurable achievements for each role and a complete skills section.`] as const,
+    generic: (w: string) => `Generic phrase: “${w}”`,
+    noWeak: "No weak or overused phrases",
+    tone: (ok: boolean) => (ok ? "Professional, concise tone" : "Too many first-person pronouns"),
+    repeated: (l: string) => `Repeated verbs: ${l}`,
+    varied: "Varied action verbs",
+    edu: (ok: boolean) => (ok ? "Education details included" : "Education details missing"),
+    cert: (ok: boolean) => (ok ? "Certifications add credibility" : "Consider adding relevant certifications"),
+    recGeneric: ["Replace generic phrases", (l: string) => `Swap “${l}” for concrete actions and results.`] as const,
+    recVary: ["Vary your action verbs", (v: string) => `You start several bullets with “${v}”. Alternate with verbs such as Delivered, Streamlined, Coordinated or Improved.`] as const,
+    quoteJoin: "”, “",
+  },
+  fr: {
+    cat: { structure: "Structure du CV", summary: "Profil professionnel", experience: "Qualité de l'expérience", keywords: "Compétences et mots-clés", formatting: "Mise en forme", content: "Qualité du contenu" },
+    grade: ["Excellent", "Bon", "Moyen", "À améliorer"],
+    email: (ok: boolean) => (ok ? "Adresse e-mail facile à trouver" : "Aucune adresse e-mail détectée"),
+    phone: (ok: boolean) => (ok ? "Numéro de téléphone présent" : "Aucun numéro de téléphone détecté"),
+    linkedin: (ok: boolean) => (ok ? "Profil LinkedIn présent" : "Aucune URL de profil LinkedIn"),
+    location: (ok: boolean) => (ok ? "Localisation indiquée" : "Ville et pays non détectés"),
+    sectionFound: (l: string) => `Rubrique « ${l} » clairement identifiée`,
+    sectionMissing: (l: string) => `Aucune rubrique « ${l} » clairement identifiée`,
+    recContact: ["Complétez vos coordonnées", "Indiquez votre e-mail et votre téléphone en texte simple en haut du CV — pas dans un en-tête, une image ou une zone de texte, que beaucoup d'ATS ignorent."],
+    recHeadings: (l: string) => `Ajoutez des titres de rubriques standard : ${l}`,
+    recHeadingsDetail: "Les ATS lisent votre CV grâce aux titres de rubriques classiques. Placez chaque titre sur sa propre ligne, par ex. « Expérience professionnelle », « Formation », « Compétences ».",
+    recLinkedin: ["Ajoutez votre URL LinkedIn", "Utilisez la forme courte linkedin.com/in/votrenom à côté de votre e-mail et de votre téléphone."],
+    noSummary: "Aucun profil professionnel trouvé",
+    recSummary: ["Ajoutez un profil professionnel", "Commencez par 3 à 4 lignes : le poste visé, vos années d'expérience, 2 à 3 compétences clés de l'offre et une réalisation chiffrée."],
+    sumLen: (ok: boolean, n: number) => (ok ? `Bonne longueur de profil (${n} mots)` : n < 30 ? `Profil trop court (${n} mots) — visez 40 à 80 mots` : `Profil trop long (${n} mots) — restez sous 100 mots`),
+    years: (ok: boolean) => (ok ? "Indique les années d'expérience" : "Mentionnez vos années d'expérience"),
+    metric: (ok: boolean) => (ok ? "Contient une réalisation chiffrée" : "Ajoutez une réalisation chiffrée"),
+    voice: (ok: boolean) => (ok ? "Style concis, sans « je »" : "Supprimez les pronoms à la première personne (je, mon, ma)"),
+    recSummaryStrong: ["Renforcez votre profil", "Visez 40 à 80 mots : nommez le poste visé, vos années d'expérience, vos compétences clés et un résultat chiffré."],
+    bullets: (n: number) => `${n} réalisation${n > 1 ? "s" : ""} détectée${n > 1 ? "s" : ""}`,
+    quantified: (a: number, b: number) => `${a} réalisation${a > 1 ? "s" : ""} sur ${b} avec un résultat chiffré`,
+    actioned: (a: number, b: number) => `${a} réalisation${a > 1 ? "s" : ""} sur ${b} commençant par un verbe d'action`,
+    dates: (ok: boolean) => (ok ? "Les postes sont datés" : "Ajoutez des dates de début et de fin à chaque poste"),
+    recQuantify: ["Chiffrez vos réalisations", "Ajoutez des chiffres à au moins la moitié de vos réalisations : % de croissance, chiffre d'affaires, argent ou temps économisé, taille d'équipe, clients servis, projets livrés."],
+    recVerbs: ["Commencez par des verbes d'action", "Remplacez « Responsable de… » par des verbes comme Piloté, Développé, Augmenté, Réduit, Lancé, Négocié ou Optimisé."],
+    recMore: ["Décrivez davantage de réalisations", "Indiquez 3 à 5 réalisations pour chaque poste récent, centrées sur les résultats plutôt que sur les missions."],
+    skillsListed: (n: number) => (n ? `${n} compétences listées dans une rubrique dédiée` : "Aucune liste de compétences dédiée détectée"),
+    knownSkills: (n: number) => `${n} compétences et outils reconnus du secteur`,
+    jdFound: (a: number, b: number) => `${a} mots-clés de l'offre sur ${b} trouvés dans votre CV`,
+    recGap: ["Comblez l'écart de mots-clés avec l'offre", (l: string) => `Ajoutez ces termes là où ils décrivent fidèlement votre expérience : ${l}.`] as const,
+    addJd: "Ajoutez une offre d'emploi pour mesurer la correspondance des mots-clés",
+    recSkills: ["Étoffez votre rubrique Compétences", "Listez 8 à 15 compétences techniques, outils et méthodes présents dans les offres visées, séparés par des virgules."],
+    veryShort: (n: number) => `CV très court (${n} mots)`,
+    long: (n: number) => `CV long (${n} mots) — visez 1 à 2 pages`,
+    goodLen: (n: number) => `Bonne longueur (${n} mots)`,
+    symbols: "Symboles décoratifs que les anciens ATS peuvent mal lire",
+    clean: "Texte propre et lisible par une machine",
+    dense: "Paragraphes denses — utilisez des puces courtes",
+    scan: "Paragraphes et puces faciles à parcourir",
+    longSent: (n: number) => `Phrases longues (${n} mots en moyenne)`,
+    sentOk: "Longueur de phrase lisible",
+    tables: "Tableaux ou colonnes possibles — les ATS peuvent les mélanger",
+    dateFmt: "Formats de date incohérents",
+    recLayout: ["Simplifiez la mise en page", "Utilisez une seule colonne, évitez les tableaux et zones de texte, et découpez les longs paragraphes en puces d'une ou deux lignes."],
+    recSubstance: ["Étoffez le contenu", (n: number) => `Votre CV compte ${n} mots — la plupart des bons CV en comptent 300 à 700. Ajoutez des réalisations chiffrées pour chaque poste et une rubrique compétences complète.`] as const,
+    generic: (w: string) => `Formule générique : « ${w} »`,
+    noWeak: "Aucune formule faible ou trop utilisée",
+    tone: (ok: boolean) => (ok ? "Ton professionnel et concis" : "Trop de pronoms à la première personne"),
+    repeated: (l: string) => `Verbes répétés : ${l}`,
+    varied: "Verbes d'action variés",
+    edu: (ok: boolean) => (ok ? "Formation indiquée" : "Formation manquante"),
+    cert: (ok: boolean) => (ok ? "Les certifications renforcent la crédibilité" : "Pensez à ajouter des certifications pertinentes"),
+    recGeneric: ["Remplacez les formules génériques", (l: string) => `Remplacez « ${l} » par des actions et des résultats concrets.`] as const,
+    recVary: ["Variez vos verbes d'action", (v: string) => `Plusieurs réalisations commencent par « ${v} ». Alternez avec des verbes comme Réalisé, Simplifié, Coordonné ou Amélioré.`] as const,
+    quoteJoin: " », « ",
+  },
+};
 
 /* ------------------------------------------------------------------ */
 /* Text helpers                                                        */
@@ -145,7 +277,9 @@ const isQuantified = (s: string) => /(\d+\s?[%+]?|\$|€|£|\bDZD\b|\bDA\b|milli
  */
 export const WEIGHTS = { experience: 25, keywords: 20, structure: 20, formatting: 15, summary: 10, content: 10 } as const;
 
-export function analyzeCv(cvText: string, jobDescription?: string): AtsReport {
+export function analyzeCv(cvText: string, jobDescription?: string, lang: Lang = "en"): AtsReport {
+  const M = MSG[lang];
+  const label = (r: SectionRule) => (lang === "fr" ? SECTION_LABELS_FR[r.key] ?? r.label : r.label);
   const text = cvText.replace(/ /g, " ").replace(/\r/g, "").trim();
   const lower = norm(text);
   const words = wordsOf(text).length;
@@ -168,24 +302,24 @@ export function analyzeCv(cvText: string, jobDescription?: string): AtsReport {
   const sectionPts = ((reqTotal - missingReq.length) / reqTotal) * 60; // /60
   const optionalPts = Math.min(found.filter((r) => !r.required).length, 2) * 5; // /10
   const structure: Finding[] = [
-    { ok: email, text: email ? "Email address is easy to find" : "No email address detected" },
-    { ok: phone, text: phone ? "Phone number included" : "No phone number detected" },
-    { ok: linkedin, text: linkedin ? "LinkedIn profile included" : "No LinkedIn profile URL" },
-    { ok: location, text: location ? "Location included" : "City and country not detected" },
-    ...found.map((r) => ({ ok: true, text: `Clear “${r.label}” section` })),
-    ...missingReq.map((r) => ({ ok: false, text: `No clearly labelled “${r.label}” section` })),
+    { ok: email, text: M.email(email) },
+    { ok: phone, text: M.phone(phone) },
+    { ok: linkedin, text: M.linkedin(linkedin) },
+    { ok: location, text: M.location(location) },
+    ...found.map((r) => ({ ok: true, text: M.sectionFound(label(r)) })),
+    ...missingReq.map((r) => ({ ok: false, text: M.sectionMissing(label(r)) })),
   ];
-  cats.push(mk("structure", "CV Structure", contactPts + sectionPts + optionalPts, WEIGHTS.structure, structure));
+  cats.push(mk("structure", M.cat.structure, contactPts + sectionPts + optionalPts, WEIGHTS.structure, structure));
   if (!email || !phone)
-    recs.push({ priority: "high", title: "Complete your contact details", detail: "Put your email and phone number as plain text at the top of the CV — not inside a header, image or text box, which many ATS skip." });
+    recs.push({ priority: "high", title: M.recContact[0], detail: M.recContact[1] });
   if (missingReq.length)
     recs.push({
       priority: "high",
-      title: `Add standard section headings: ${missingReq.map((r) => r.label).join(", ")}`,
-      detail: "ATS map your CV using conventional headings. Put each heading on its own line, e.g. “Work Experience”, “Education”, “Skills”.",
+      title: M.recHeadings(missingReq.map(label).join(", ")),
+      detail: M.recHeadingsDetail,
     });
   if (!linkedin)
-    recs.push({ priority: "low", title: "Add your LinkedIn URL", detail: "Use the short form linkedin.com/in/yourname next to your email and phone." });
+    recs.push({ priority: "low", title: M.recLinkedin[0], detail: M.recLinkedin[1] });
 
   /* ---------- Professional Summary ---------- */
   const summary = (sections.summary ?? "").trim();
@@ -193,26 +327,26 @@ export function analyzeCv(cvText: string, jobDescription?: string): AtsReport {
   const sumFind: Finding[] = [];
   let sumScore = 0;
   if (!summary) {
-    sumFind.push({ ok: false, text: "No professional summary found" });
-    recs.push({ priority: "high", title: "Add a professional summary", detail: "Open with 3–4 lines: your target title, years of experience, 2–3 core skills from the job ad and one measurable achievement." });
+    sumFind.push({ ok: false, text: M.noSummary });
+    recs.push({ priority: "high", title: M.recSummary[0], detail: M.recSummary[1] });
   } else {
     sumScore += 35;
     const goodLen = sw >= 30 && sw <= 110;
     sumScore += goodLen ? 25 : sw >= 15 ? 12 : 0;
-    sumFind.push({ ok: goodLen, text: goodLen ? `Good summary length (${sw} words)` : sw < 30 ? `Summary is short (${sw} words) — aim for 40–80` : `Summary is long (${sw} words) — keep it under 100` });
+    sumFind.push({ ok: goodLen, text: M.sumLen(goodLen, sw) });
     const years = /\b\d+\+?\s*(years?|ans|yrs)\b/i.test(summary);
     sumScore += years ? 15 : 0;
-    sumFind.push({ ok: years, text: years ? "States years of experience" : "Mention your years of experience" });
+    sumFind.push({ ok: years, text: M.years(years) });
     const metric = isQuantified(summary);
     sumScore += metric ? 15 : 0;
-    sumFind.push({ ok: metric, text: metric ? "Includes a measurable achievement" : "Add one measurable achievement" });
+    sumFind.push({ ok: metric, text: M.metric(metric) });
     const fp = (norm(summary).match(/\b(i|my|me|je|mon|ma|mes)\b/g) || []).length;
     sumScore += fp <= 1 ? 10 : 0;
-    sumFind.push({ ok: fp <= 1, text: fp <= 1 ? "Concise, third-person-free voice" : "Remove first-person pronouns (I, my)" });
+    sumFind.push({ ok: fp <= 1, text: M.voice(fp <= 1) });
     if (!goodLen || !metric)
-      recs.push({ priority: "medium", title: "Strengthen your summary", detail: "Target 40–80 words, name your target role, years of experience, top skills and one result with a number." });
+      recs.push({ priority: "medium", title: M.recSummaryStrong[0], detail: M.recSummaryStrong[1] });
   }
-  cats.push(mk("summary", "Professional Summary", sumScore, WEIGHTS.summary, sumFind));
+  cats.push(mk("summary", M.cat.summary, sumScore, WEIGHTS.summary, sumFind));
 
   /* ---------- Experience Quality ---------- */
   const expText = sections.experience ?? (sections.summary !== undefined ? "" : text);
@@ -229,19 +363,19 @@ export function analyzeCv(cvText: string, jobDescription?: string): AtsReport {
     expScore = Math.min(bullets.length, 8) * 3.75 + qRate * 30 + aRate * 25 + (roleDates >= 2 ? 15 : roleDates === 1 ? 7 : 0);
   }
   cats.push(
-    mk("experience", "Experience Quality", expScore, WEIGHTS.experience, [
-      { ok: bullets.length >= 6, text: `${bullets.length} achievement bullet${bullets.length === 1 ? "" : "s"} detected` },
-      { ok: qRate >= 0.4, text: `${quantified.length} of ${bullets.length} bullets show measurable results` },
-      { ok: aRate >= 0.5, text: `${actioned.length} of ${bullets.length} bullets start with a strong action verb` },
-      { ok: roleDates >= 2, text: roleDates >= 2 ? "Roles include dates" : "Add start and end dates to every role" },
+    mk("experience", M.cat.experience, expScore, WEIGHTS.experience, [
+      { ok: bullets.length >= 6, text: M.bullets(bullets.length) },
+      { ok: qRate >= 0.4, text: M.quantified(quantified.length, bullets.length) },
+      { ok: aRate >= 0.5, text: M.actioned(actioned.length, bullets.length) },
+      { ok: roleDates >= 2, text: M.dates(roleDates >= 2) },
     ]),
   );
   if (qRate < 0.4)
-    recs.push({ priority: "high", title: "Quantify your achievements", detail: "Add numbers to at least half of your bullets: % growth, revenue, money or time saved, team size, clients served, projects delivered." });
+    recs.push({ priority: "high", title: M.recQuantify[0], detail: M.recQuantify[1] });
   if (aRate < 0.5)
-    recs.push({ priority: "medium", title: "Start bullets with action verbs", detail: "Replace “Responsible for…” with verbs like Led, Built, Increased, Reduced, Launched, Negotiated or Optimized." });
+    recs.push({ priority: "medium", title: M.recVerbs[0], detail: M.recVerbs[1] });
   if (bullets.length < 6)
-    recs.push({ priority: "medium", title: "Describe more achievements", detail: "List 3–5 achievement bullets for each recent role, focused on results rather than duties." });
+    recs.push({ priority: "medium", title: M.recMore[0], detail: M.recMore[1] });
 
   /* ---------- Skills & Keywords ---------- */
   let keywords: KeywordReport | null = null;
@@ -249,53 +383,53 @@ export function analyzeCv(cvText: string, jobDescription?: string): AtsReport {
   const skillItems = skillsText.split(/[,•|\n;·]/).map((s) => s.trim()).filter((s) => s && s.length < 45);
   const known = KNOWN_PHRASES.filter((p) => containsTerm(lower, p));
   const kwFind: Finding[] = [
-    { ok: skillItems.length >= 6, text: skillItems.length ? `${skillItems.length} skills listed in a dedicated section` : "No dedicated skills list detected" },
-    { ok: known.length >= 5, text: `${known.length} recognised industry skills and tools` },
+    { ok: skillItems.length >= 6, text: M.skillsListed(skillItems.length) },
+    { ok: known.length >= 5, text: M.knownSkills(known.length) },
   ];
   let kwScore: number;
   if (hasJD) {
     keywords = keywordMatch(text, jobDescription!);
     kwScore = keywords.matchRate * 0.75 + Math.min(skillItems.length, 10) * 1.5 + Math.min(known.length, 10);
-    kwFind.unshift({ ok: keywords.matchRate >= 60, text: `${keywords.matched.length} of ${keywords.matched.length + keywords.missing.length} job keywords found in your CV` });
+    kwFind.unshift({ ok: keywords.matchRate >= 60, text: M.jdFound(keywords.matched.length, keywords.matched.length + keywords.missing.length) });
     if (keywords.missing.length)
       recs.push({
         priority: keywords.matchRate < 50 ? "high" : "medium",
-        title: "Close the keyword gap with the job description",
-        detail: `Add these terms where they truthfully describe your experience: ${keywords.missing.slice(0, 8).join(", ")}.`,
+        title: M.recGap[0],
+        detail: M.recGap[1](keywords.missing.slice(0, 8).join(", ")),
       });
   } else {
     kwScore = Math.min(skillItems.length, 12) * 4.5 + Math.min(known.length, 10) * 4.6;
-    kwFind.push({ ok: false, text: "Add a job description to measure keyword match" });
+    kwFind.push({ ok: false, text: M.addJd });
   }
   if (skillItems.length < 6)
-    recs.push({ priority: "medium", title: "Build out your Skills section", detail: "List 8–15 hard skills, tools and methods that appear in the jobs you target, separated by commas." });
-  cats.push(mk("keywords", "Skills and Keywords", kwScore, WEIGHTS.keywords, kwFind));
+    recs.push({ priority: "medium", title: M.recSkills[0], detail: M.recSkills[1] });
+  cats.push(mk("keywords", M.cat.keywords, kwScore, WEIGHTS.keywords, kwFind));
 
   /* ---------- Formatting & readability / ATS compatibility ---------- */
   const fmtFind: Finding[] = [];
   let fmt = 100;
-  if (words < 250) { fmt -= 30; fmtFind.push({ ok: false, text: `Very short CV (${words} words)` }); }
-  else if (words > 1100) { fmt -= 20; fmtFind.push({ ok: false, text: `Long CV (${words} words) — aim for 1–2 pages` }); }
-  else fmtFind.push({ ok: true, text: `Good length (${words} words)` });
+  if (words < 250) { fmt -= 30; fmtFind.push({ ok: false, text: M.veryShort(words) }); }
+  else if (words > 1100) { fmt -= 20; fmtFind.push({ ok: false, text: M.long(words) }); }
+  else fmtFind.push({ ok: true, text: M.goodLen(words) });
   const oddChars = (text.match(/[★☆✓✔✗✘♦❖➢➤◆□▶→⇒]/g) || []).length;
-  if (oddChars > 3) { fmt -= 15; fmtFind.push({ ok: false, text: "Decorative symbols that older ATS may misread" }); }
-  else fmtFind.push({ ok: true, text: "Text is clean and machine-readable" });
+  if (oddChars > 3) { fmt -= 15; fmtFind.push({ ok: false, text: M.symbols }); }
+  else fmtFind.push({ ok: true, text: M.clean });
   const longLines = text.split("\n").filter((l) => wordsOf(l).length > 55).length;
-  if (longLines > 1) { fmt -= 15; fmtFind.push({ ok: false, text: "Dense paragraphs — use short bullet points" }); }
-  else fmtFind.push({ ok: true, text: "Easy-to-scan paragraphs and bullets" });
+  if (longLines > 1) { fmt -= 15; fmtFind.push({ ok: false, text: M.dense }); }
+  else fmtFind.push({ ok: true, text: M.scan });
   const sentences = text.split(/[.!?]\s|\n/).map((s) => wordsOf(s).length).filter((n) => n > 3);
   const avgSentence = sentences.length ? sentences.reduce((a, b) => a + b, 0) / sentences.length : 0;
-  if (avgSentence > 28) { fmt -= 10; fmtFind.push({ ok: false, text: `Long sentences (avg ${Math.round(avgSentence)} words)` }); }
-  else fmtFind.push({ ok: true, text: "Readable sentence length" });
+  if (avgSentence > 28) { fmt -= 10; fmtFind.push({ ok: false, text: M.longSent(Math.round(avgSentence)) }); }
+  else fmtFind.push({ ok: true, text: M.sentOk });
   const tableish = text.split("\n").filter((l) => (l.match(/\s{4,}|\t/g) || []).length >= 3).length;
-  if (tableish > 3) { fmt -= 15; fmtFind.push({ ok: false, text: "Possible tables or columns — ATS may scramble them" }); }
+  if (tableish > 3) { fmt -= 15; fmtFind.push({ ok: false, text: M.tables }); }
   const dateFormats = new Set((text.match(/\b(\d{1,2}\/\d{4}|\d{4}-\d{2}|[A-Za-zéû]{3,9}\.?\s\d{4}|\b\d{4}\b)/g) || []).map((d) => (/^\d{4}$/.test(d) ? "y" : /\//.test(d) ? "m/y" : /-/.test(d) ? "y-m" : "mon y")));
-  if (dateFormats.size > 2) { fmt -= 10; fmtFind.push({ ok: false, text: "Inconsistent date formats" }); }
-  cats.push(mk("formatting", "Formatting", fmt, WEIGHTS.formatting, fmtFind));
+  if (dateFormats.size > 2) { fmt -= 10; fmtFind.push({ ok: false, text: M.dateFmt }); }
+  cats.push(mk("formatting", M.cat.formatting, fmt, WEIGHTS.formatting, fmtFind));
   if (longLines > 1 || tableish > 3)
-    recs.push({ priority: "medium", title: "Simplify the layout", detail: "Use a single column, avoid tables and text boxes, and split long paragraphs into 1–2 line bullets." });
+    recs.push({ priority: "medium", title: M.recLayout[0], detail: M.recLayout[1] });
   if (words < 250)
-    recs.push({ priority: "medium", title: "Add more substance", detail: `Your CV has ${words} words — most strong CVs have 300–700. Add measurable achievements for each role and a complete skills section.` });
+    recs.push({ priority: "medium", title: M.recSubstance[0], detail: M.recSubstance[1](words) });
 
   /* ---------- Content Quality ---------- */
   const weak = WEAK_PHRASES.filter((p) => lower.includes(p));
@@ -312,21 +446,21 @@ export function analyzeCv(cvText: string, jobDescription?: string): AtsReport {
   let content = 100 - weak.length * 12 - (fpAll > 4 ? 15 : 0) - capsLines * 5 - repeated.length * 8 - (hasEdu ? 0 : 10);
   content += hasCert ? 5 : 0;
   const contentFind: Finding[] = [
-    ...(weak.length ? weak.slice(0, 4).map((w) => ({ ok: false, text: `Generic phrase: “${w}”` })) : [{ ok: true, text: "No weak or overused phrases" }]),
-    { ok: fpAll <= 4, text: fpAll <= 4 ? "Professional, concise tone" : "Too many first-person pronouns" },
-    ...(repeated.length ? [{ ok: false, text: `Repeated verbs: ${repeated.slice(0, 3).join(", ")}` }] : [{ ok: true, text: "Varied action verbs" }]),
-    { ok: hasEdu, text: hasEdu ? "Education details included" : "Education details missing" },
-    { ok: hasCert, text: hasCert ? "Certifications add credibility" : "Consider adding relevant certifications" },
+    ...(weak.length ? weak.slice(0, 4).map((w) => ({ ok: false, text: M.generic(w) })) : [{ ok: true, text: M.noWeak }]),
+    { ok: fpAll <= 4, text: M.tone(fpAll <= 4) },
+    ...(repeated.length ? [{ ok: false, text: M.repeated(repeated.slice(0, 3).join(", ")) }] : [{ ok: true, text: M.varied }]),
+    { ok: hasEdu, text: M.edu(hasEdu) },
+    { ok: hasCert, text: M.cert(hasCert) },
   ];
-  cats.push(mk("content", "Content Quality", content, WEIGHTS.content, contentFind));
+  cats.push(mk("content", M.cat.content, content, WEIGHTS.content, contentFind));
   if (weak.length)
-    recs.push({ priority: "low", title: "Replace generic phrases", detail: `Swap “${weak.slice(0, 3).join("”, “")}” for concrete actions and results.` });
+    recs.push({ priority: "low", title: M.recGeneric[0], detail: M.recGeneric[1](weak.slice(0, 3).join(M.quoteJoin)) });
   if (repeated.length)
-    recs.push({ priority: "low", title: "Vary your action verbs", detail: `You start several bullets with “${repeated[0]}”. Alternate with verbs such as Delivered, Streamlined, Coordinated or Improved.` });
+    recs.push({ priority: "low", title: M.recVary[0], detail: M.recVary[1](repeated[0]) });
 
   /* ---------- Totals ---------- */
   const total = clamp(cats.reduce((s, c) => s + (c.score * c.weight) / 100, 0));
-  const grade = total >= 85 ? "Excellent" : total >= 70 ? "Good" : total >= 55 ? "Fair" : "Needs work";
+  const grade = M.grade[total >= 85 ? 0 : total >= 70 ? 1 : total >= 55 ? 2 : 3];
   const order = { high: 0, medium: 1, low: 2 } as const;
   recs.sort((a, b) => order[a.priority] - order[b.priority]);
 
@@ -351,8 +485,8 @@ export function analyzeCv(cvText: string, jobDescription?: string): AtsReport {
       bullets: bullets.length,
       quantifiedBullets: quantified.length,
       actionVerbBullets: actioned.length,
-      sectionsFound: found.map((r) => r.label),
-      sectionsMissing: missingReq.map((r) => r.label),
+      sectionsFound: found.map(label),
+      sectionsMissing: missingReq.map(label),
     },
     recommendations: dedupe(recs),
     engine: "rules",

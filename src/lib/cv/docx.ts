@@ -10,6 +10,7 @@ import {
   TextRun,
 } from "docx";
 import type { CVData } from "./types";
+import { cvLabels } from "./types";
 import { contactLine, dateRange, eduMeta, expMeta, skillGroups } from "./format";
 
 const BLACK = "000000";
@@ -28,11 +29,11 @@ function sectionHeading(text: string) {
   });
 }
 
-function labelled(label: string, text: string) {
+function labelled(label: string, text: string, colon = ":") {
   return new Paragraph({
     spacing: { after: 80, line: 276 },
     children: [
-      new TextRun({ text: `${label}: `, bold: true, size: 21, color: BLACK, font: FONT }),
+      new TextRun({ text: `${label}${colon} `, bold: true, size: 21, color: BLACK, font: FONT }),
       new TextRun({ text, size: 21, color: INK, font: FONT }),
     ],
   });
@@ -74,13 +75,14 @@ function bullet(text: string) {
 export function buildCvDocument(cv: CVData): Document {
   const children: Paragraph[] = [];
   const p = cv.personal;
+  const L = cvLabels(cv);
 
   children.push(
     new Paragraph({
       heading: HeadingLevel.TITLE,
       alignment: AlignmentType.LEFT,
       spacing: { after: 40 },
-      children: [new TextRun({ text: p.fullName || "FULL NAME", bold: true, size: 40, color: BLACK, font: FONT })],
+      children: [new TextRun({ text: p.fullName || L.fullName, bold: true, size: 40, color: BLACK, font: FONT })],
     }),
   );
   if (p.title) {
@@ -110,7 +112,7 @@ export function buildCvDocument(cv: CVData): Document {
         break;
       case "experience":
         for (const x of cv.experience) {
-          block.push(titleWithDate(x.role || "Job Title", dateRange(x.start, x.end, x.current)));
+          block.push(titleWithDate(x.role || L.jobTitle, dateRange(x.start, x.end, x.current, cv)));
           const m = expMeta(x);
           if (m) block.push(meta(m));
           x.bullets.filter((b) => b.trim()).forEach((b) => block.push(bullet(b.trim())));
@@ -118,14 +120,14 @@ export function buildCvDocument(cv: CVData): Document {
         break;
       case "education":
         for (const x of cv.education) {
-          block.push(titleWithDate(x.degree || "Degree", dateRange(x.start, x.end)));
+          block.push(titleWithDate(x.degree || L.degree, dateRange(x.start, x.end)));
           const m = eduMeta(x);
           if (m) block.push(meta(m));
           if (x.details.trim()) block.push(body(x.details.trim()));
         }
         break;
       case "skills":
-        skillGroups(cv).forEach((g) => block.push(labelled(g.title, g.items.join("  •  "))));
+        skillGroups(cv).forEach((g) => block.push(labelled(g.title, g.items.join("  •  "), cvLabels(cv).colon)));
         break;
       case "certifications":
         cv.certifications.forEach((c) =>
@@ -151,8 +153,9 @@ export function buildCvDocument(cv: CVData): Document {
 
   return new Document({
     creator: "DZHire",
-    title: `${p.fullName || "CV"} — Curriculum Vitae`,
-    description: "ATS-friendly CV created with DZHire",
+    title: `${p.fullName || "CV"} — ${L.document}`,
+    description: cv.lang === "fr" ? "CV compatible ATS créé avec DZHire" : "ATS-friendly CV created with DZHire",
+    ...(cv.lang === "fr" ? { language: "fr-FR" } : {}),
     styles: {
       default: { document: { run: { font: FONT, size: 21, color: INK } } },
     },

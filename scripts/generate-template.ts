@@ -6,13 +6,17 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { cvToDocxBuffer } from "../src/lib/cv/docx";
 import { templateCV } from "../src/lib/cv/sample";
+import { TEMPLATE_FILES } from "../src/lib/site";
+import type { Lang } from "../src/i18n/config";
 
 async function main() {
-  const out = join(process.cwd(), "public", "templates", "DZHire-ATS-CV-Template.docx");
-  mkdirSync(dirname(out), { recursive: true });
-  const buf = await cvToDocxBuffer(templateCV());
-  writeFileSync(out, buf);
-  console.log(`ATS CV template written: ${out} (${buf.length} bytes)`);
+  for (const lang of Object.keys(TEMPLATE_FILES) as Lang[]) {
+    const out = join(process.cwd(), "public", TEMPLATE_FILES[lang]);
+    mkdirSync(dirname(out), { recursive: true });
+    const buf = await cvToDocxBuffer(templateCV(lang));
+    writeFileSync(out, buf);
+    console.log(`ATS CV template (${lang}) written: ${out} (${buf.length} bytes)`);
+  }
 }
 
 main().catch((e) => {

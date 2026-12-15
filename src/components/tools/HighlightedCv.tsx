@@ -65,7 +65,7 @@ export function HighlightedCv({ cv, compareTo, keywords = [] }: { cv: CVData; co
               {cv.experience.map((x) => (
                 <div key={x.id} className="mb-2">
                   <p className="font-semibold">
-                    {x.role} <span className="font-normal text-muted">· {dateRange(x.start, x.end, x.current)}</span>
+                    {x.role} <span className="font-normal text-muted">· {dateRange(x.start, x.end, x.current, cv)}</span>
                   </p>
                   <p className="text-xs text-muted italic">{expMeta(x)}</p>
                   <ul className="mt-1 space-y-1">

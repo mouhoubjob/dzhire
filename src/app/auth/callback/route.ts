@@ -15,5 +15,5 @@ export async function GET(request: Request) {
       if (!error) return NextResponse.redirect(new URL(next, url.origin));
     }
   }
-  return NextResponse.redirect(new URL("/login?error=link", url.origin));
+  return NextResponse.redirect(new URL(next.startsWith("/fr") ? "/fr/login?error=link" : "/login?error=link", url.origin));
 }

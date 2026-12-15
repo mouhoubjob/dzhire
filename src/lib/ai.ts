@@ -1,3 +1,4 @@
+import type { Lang } from "@/i18n/config";
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
@@ -113,14 +114,20 @@ async function parse<T extends z.ZodType>(schema: T, prompt: string, maxTokens =
   return (response.parsed_output as z.infer<T> | null) ?? null;
 }
 
-export async function aiAnalyze(cv: string, jd?: string): Promise<AiInsightsResult | null> {
+/** The French site asks for feedback in French; CV content itself always stays in the CV's language. */
+const feedbackLang = (lang: Lang) =>
+  lang === "fr"
+    ? "\n\nThe user is browsing the French version of DZHire: write all of your feedback and explanations (verdicts, strengths, improvements, reasons, recommendations, alignment summaries, requirements) in French. Keep CV content (summary, bullets, skills) in the CV's own language."
+    : "";
+
+export async function aiAnalyze(cv: string, jd?: string, lang: Lang = "en"): Promise<AiInsightsResult | null> {
   return parse(
     AiInsightsSchema,
-    `${wrap(cv, jd)}\n\nReview this CV for ATS compatibility${jd ? " against the job description" : ""} and return your analysis.`,
+    `${wrap(cv, jd)}\n\nReview this CV for ATS compatibility${jd ? " against the job description" : ""} and return your analysis.${feedbackLang(lang)}`,
   );
 }
 
-export async function aiOptimize(cv: string, jd: string): Promise<OptimizationResult | null> {
+export async function aiOptimize(cv: string, jd: string, lang: Lang = "en"): Promise<OptimizationResult | null> {
   return parse(
     OptimizationSchema,
     `${wrap(cv, jd)}
@@ -130,7 +137,7 @@ Tailor this CV to the job description:
 2. Analyze the job: required qualifications, skills and keywords.
 3. Compare them with the candidate's real experience.
 4. Produce "optimized": a stronger professional summary aimed at this role, experience bullets rewritten with strong action verbs and the job's terminology where truthful, the most relevant achievements first, and skills split into professional skills ("skills") and technical skills ("technicalSkills"), each ordered by relevance (only skills the CV supports). In "original", split the CV's skills the same way without adding any.
-5. Flag anything the job requires that the CV does not show under "missingSkills" instead of adding it.`,
+5. Flag anything the job requires that the CV does not show under "missingSkills" instead of adding it.${feedbackLang(lang)}`,
     24000,
   );
 }

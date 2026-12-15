@@ -22,9 +22,13 @@ export function LogoMark({ size = 32, className = "" }: { size?: number; classNa
   );
 }
 
-export function Logo({ className = "", light = false }: { className?: string; light?: boolean }) {
+export function Logo({ className = "", light = false, lang = "en" }: { className?: string; light?: boolean; lang?: "en" | "fr" }) {
   return (
-    <Link href="/" className={`group inline-flex items-center gap-2.5 ${className}`} aria-label="DZHire home">
+    <Link
+      href={lang === "fr" ? "/fr" : "/"}
+      className={`group inline-flex items-center gap-2.5 ${className}`}
+      aria-label={lang === "fr" ? "Accueil DZHire" : "DZHire home"}
+    >
       <LogoMark className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105" />
       <span className={`font-display text-[1.35rem] font-extrabold tracking-tight ${light ? "text-white" : "text-ink"}`}>
         DZ<span className={light ? "text-fresh" : "text-forest"}>Hire</span>

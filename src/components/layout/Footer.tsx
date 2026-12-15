@@ -1,58 +1,110 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
-import { TEMPLATE_PATH } from "@/lib/site";
+import { TEMPLATE_FILES } from "@/lib/site";
+import { lp, type Lang } from "@/i18n/config";
 
-const cols = [
-  {
-    title: "Tools",
-    links: [
-      { href: "/ats-checker", label: "ATS Resume Checker" },
-      { href: "/cv-builder", label: "CV Builder" },
-      { href: "/cv-optimizer", label: "AI CV Optimizer" },
-      { href: TEMPLATE_PATH, label: "Free ATS CV Template", download: true },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { href: "/about", label: "About DZHire" },
-      { href: "/#faq", label: "FAQ" },
-      { href: "/contact", label: "Contact" },
-      { href: "/dashboard", label: "Dashboard" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { href: "/privacy", label: "Privacy Policy" },
-      { href: "/terms", label: "Terms of Use" },
-    ],
-  },
-];
+type Col = { title: string; links: { href: string; label: string; download?: true; hrefLang?: Lang }[] };
 
-export function Footer() {
+const T: Record<Lang, { cols: Col[]; tagline: string; rights: string; built: string }> = {
+  en: {
+    cols: [
+      {
+        title: "Tools",
+        links: [
+          { href: "/ats-checker", label: "ATS Resume Checker" },
+          { href: "/cv-builder", label: "CV Builder" },
+          { href: "/cv-optimizer", label: "AI CV Optimizer" },
+          { href: TEMPLATE_FILES.en, label: "Free ATS CV Template", download: true },
+          { href: TEMPLATE_FILES.fr, label: "French CV Template (Modèle CV)", download: true },
+        ],
+      },
+      {
+        title: "Company",
+        links: [
+          { href: "/about", label: "About DZHire" },
+          { href: "/#faq", label: "FAQ" },
+          { href: "/contact", label: "Contact" },
+          { href: "/dashboard", label: "Dashboard" },
+        ],
+      },
+      {
+        title: "Legal",
+        links: [
+          { href: "/privacy", label: "Privacy Policy" },
+          { href: "/terms", label: "Terms of Use" },
+        ],
+      },
+    ],
+    tagline: "AI-powered career tools that help job seekers build stronger CVs and apply with confidence.",
+    rights: "All rights reserved.",
+    built: "Built for job seekers in Algeria and beyond.",
+  },
+  fr: {
+    cols: [
+      {
+        title: "Outils",
+        links: [
+          { href: "/ats-checker", label: "Vérificateur de CV ATS" },
+          { href: "/cv-builder", label: "Créateur de CV" },
+          { href: "/cv-optimizer", label: "Optimiseur de CV par IA" },
+          { href: TEMPLATE_FILES.fr, label: "Modèle de CV ATS gratuit", download: true },
+          { href: TEMPLATE_FILES.en, label: "Modèle de CV en anglais", download: true },
+        ],
+      },
+      {
+        title: "DZHire",
+        links: [
+          { href: "/about", label: "À propos de DZHire" },
+          { href: "/#faq", label: "FAQ" },
+          { href: "/contact", label: "Contact" },
+          { href: "/dashboard", label: "Tableau de bord" },
+        ],
+      },
+      {
+        title: "Informations légales",
+        links: [
+          { href: "/privacy", label: "Politique de confidentialité" },
+          { href: "/terms", label: "Conditions d'utilisation" },
+        ],
+      },
+    ],
+    tagline: "Des outils carrière propulsés par l'IA pour créer un meilleur CV et postuler en toute confiance.",
+    rights: "Tous droits réservés.",
+    built: "Conçu pour les candidats en Algérie et ailleurs.",
+  },
+};
+
+export function Footer({ lang }: { lang: Lang }) {
+  const t = T[lang];
   return (
     <footer className="relative mt-24 overflow-hidden bg-deep text-white/80">
       <div className="pointer-events-none absolute -top-40 right-0 h-80 w-80 rounded-full bg-fresh/20 blur-3xl" />
       <div className="container-page relative grid gap-12 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div className="max-w-sm">
-          <Logo light />
-          <p className="mt-4 text-sm leading-relaxed text-white/65">
-            AI-powered career tools that help job seekers build stronger CVs and apply with confidence.
+          <Logo light lang={lang} />
+          <p className="mt-4 text-sm leading-relaxed text-white/65">{t.tagline}</p>
+          <p className="mt-5 flex gap-3 text-sm">
+            <a href="/" hrefLang="en" lang="en" className={lang === "en" ? "font-semibold text-fresh" : "hover:text-fresh"}>
+              English
+            </a>
+            <span className="text-white/30">|</span>
+            <a href="/fr" hrefLang="fr" lang="fr" className={lang === "fr" ? "font-semibold text-fresh" : "hover:text-fresh"}>
+              Français
+            </a>
           </p>
         </div>
-        {cols.map((c) => (
+        {t.cols.map((c) => (
           <div key={c.title}>
             <h2 className="font-display text-sm font-semibold tracking-wide text-white">{c.title}</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {c.links.map((l) => (
                 <li key={l.href}>
-                  {"download" in l ? (
+                  {l.download ? (
                     <a href={l.href} download className="transition-colors hover:text-fresh">
                       {l.label}
                     </a>
                   ) : (
-                    <Link href={l.href} className="transition-colors hover:text-fresh">
+                    <Link href={lp(lang, l.href)} className="transition-colors hover:text-fresh">
                       {l.label}
                     </Link>
                   )}
@@ -64,8 +116,10 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col items-center justify-between gap-2 py-6 text-xs text-white/50 sm:flex-row">
-          <p>© {new Date().getFullYear()} DZHire. All rights reserved.</p>
-          <p>Built for job seekers in Algeria and beyond.</p>
+          <p>
+            © {new Date().getFullYear()} DZHire. {t.rights}
+          </p>
+          <p>{t.built}</p>
         </div>
       </div>
     </footer>

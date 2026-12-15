@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
+import { LANGS, lp } from "@/i18n/config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const pages: [string, number, MetadataRoute.Sitemap[number]["changeFrequency"]][] = [
-    ["", 1, "weekly"],
+    ["/", 1, "weekly"],
     ["/ats-checker", 0.9, "monthly"],
     ["/cv-builder", 0.9, "monthly"],
     ["/cv-optimizer", 0.9, "monthly"],
@@ -13,5 +14,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/privacy", 0.3, "yearly"],
     ["/terms", 0.3, "yearly"],
   ];
-  return pages.map(([path, priority, changeFrequency]) => ({ url: `${site.url}${path}`, lastModified: now, changeFrequency, priority }));
+  const abs = (lang: (typeof LANGS)[number], path: string) => {
+    const p = lp(lang, path);
+    return `${site.url}${p === "/" ? "" : p}`;
+  };
+  // One entry per language, each listing every translation (hreflang) so Google pairs the EN and FR pages.
+  return pages.flatMap(([path, priority, changeFrequency]) =>
+    LANGS.map((lang) => ({
+      url: abs(lang, path),
+      lastModified: now,
+      changeFrequency,
+      priority,
+      alternates: { languages: { ...Object.fromEntries(LANGS.map((l) => [l, abs(l, path)])), "x-default": abs("en", path) } },
+    })),
+  );
 }

@@ -21,14 +21,96 @@ import {
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { CVData, SectionKey } from "@/lib/cv/types";
-import { DEFAULT_TITLES } from "@/lib/cv/types";
-import { emptyCV, sampleCV, uid } from "@/lib/cv/sample";
+import { SECTION_TITLES } from "@/lib/cv/types";
+import { emptyCV, sampleCV, templateCV, uid } from "@/lib/cv/sample";
 import { cvToText, fileBaseName } from "@/lib/cv/format";
 import { downloadBlob } from "@/lib/download";
 import { useToast } from "@/components/ui/Toast";
 import { CvPreview } from "./CvPreview";
 import { IconBtn, move } from "./fields";
 import { useCv } from "./useCv";
+import { useT } from "@/i18n/LangProvider";
+
+const T = {
+  en: {
+    loaded: "Optimized CV loaded into the editor",
+    loading: "Loading editor",
+    wordOk: "Word document downloaded",
+    wordFail: "Could not create the Word file. Please try again.",
+    pdfOk: "PDF downloaded",
+    pdfFail: "Could not create the PDF. Please try again.",
+    savedBoth: "Saved to your browser and your DZHire account",
+    savedLocal: "Saved in this browser. Log in to also save it to your account.",
+    saving: "Saving…",
+    saved: "Saved in this browser",
+    saveError: "Couldn't save — storage is full or blocked",
+    auto: "Changes save automatically",
+    save: "Save",
+    check: "Check ATS score",
+    word: "Download Word",
+    views: { edit: "Edit", preview: "Preview" },
+    personal: "Personal Information",
+    up: (s: string) => `Move ${s} up`,
+    down: (s: string) => `Move ${s} down`,
+    hide: (s: string) => `Hide ${s}`,
+    show: (s: string) => `Show ${s}`,
+    del: (s: string) => `Delete ${s} section`,
+    confirmDel: (s: string) => `Delete the "${s}" section and its content?`,
+    heading: "Section heading",
+    tip: (s: string) => `Tip: standard headings like “${s}” parse best in ATS.`,
+    add: "Add section",
+    extra: ["Projects", "Volunteer Experience", "Awards", "Publications", "Custom Section"],
+    confirmExample: "Replace your CV with the example CV?",
+    example: "Load example",
+    confirmTemplate: "Replace your CV with the blank guided template?",
+    template: "Load template",
+    confirmBlank: "Clear all fields and start a blank CV? This cannot be undone.",
+    blank: "Start blank",
+    live: "Live preview",
+    a4: "A4 · ATS-friendly single column",
+    lang: "CV language",
+    langHint: "Headings and labels inside your CV",
+  },
+  fr: {
+    loaded: "CV optimisé chargé dans l'éditeur",
+    loading: "Chargement de l'éditeur",
+    wordOk: "Document Word téléchargé",
+    wordFail: "Impossible de créer le fichier Word. Veuillez réessayer.",
+    pdfOk: "PDF téléchargé",
+    pdfFail: "Impossible de créer le PDF. Veuillez réessayer.",
+    savedBoth: "Enregistré dans votre navigateur et dans votre compte DZHire",
+    savedLocal: "Enregistré dans ce navigateur. Connectez-vous pour l'enregistrer aussi dans votre compte.",
+    saving: "Enregistrement…",
+    saved: "Enregistré dans ce navigateur",
+    saveError: "Échec de l'enregistrement — stockage plein ou bloqué",
+    auto: "Les modifications sont enregistrées automatiquement",
+    save: "Enregistrer",
+    check: "Vérifier le score ATS",
+    word: "Télécharger en Word",
+    views: { edit: "Modifier", preview: "Aperçu" },
+    personal: "Informations personnelles",
+    up: (s: string) => `Monter « ${s} »`,
+    down: (s: string) => `Descendre « ${s} »`,
+    hide: (s: string) => `Masquer « ${s} »`,
+    show: (s: string) => `Afficher « ${s} »`,
+    del: (s: string) => `Supprimer la rubrique « ${s} »`,
+    confirmDel: (s: string) => `Supprimer la rubrique « ${s} » et son contenu ?`,
+    heading: "Titre de la rubrique",
+    tip: (s: string) => `Conseil : les titres standard comme « ${s} » sont mieux lus par les ATS.`,
+    add: "Ajouter une rubrique",
+    extra: ["Projets", "Bénévolat", "Distinctions", "Publications", "Rubrique personnalisée"],
+    confirmExample: "Remplacer votre CV par le CV d'exemple ?",
+    example: "Charger l'exemple",
+    confirmTemplate: "Remplacer votre CV par le modèle guidé vierge ?",
+    template: "Charger le modèle",
+    confirmBlank: "Effacer tous les champs et repartir d'un CV vierge ? Cette action est irréversible.",
+    blank: "Repartir de zéro",
+    live: "Aperçu en direct",
+    a4: "A4 · une colonne compatible ATS",
+    lang: "Langue du CV",
+    langHint: "Titres et libellés à l'intérieur de votre CV",
+  },
+};
 import { saveCvToAccount } from "@/lib/account-client";
 import {
   CertificationsEditor,
@@ -98,6 +180,7 @@ export function CvBuilder() {
   const [mobileView, setMobileView] = useState<"edit" | "preview">("edit");
   const toast = useToast();
   const router = useRouter();
+  const t = useT(T);
 
   useEffect(() => {
     // CV handed over from the optimizer ("Edit online")
@@ -108,7 +191,7 @@ export function CvBuilder() {
         const data = JSON.parse(incoming) as CVData;
         if (data?.version === 1) {
           replace(data);
-          toast.success("Optimized CV loaded into the editor");
+          toast.success(t.loaded);
         }
       } catch {
         /* ignore */
@@ -120,22 +203,37 @@ export function CvBuilder() {
   if (!cv) {
     return (
       <div className="grid min-h-[60vh] place-items-center text-muted">
-        <Loader2 className="h-6 w-6 animate-spin" aria-label="Loading editor" />
+        <Loader2 className="h-6 w-6 animate-spin" aria-label={t.loading} />
       </div>
     );
   }
 
-  const missingStandard = STANDARD.filter((t) => !cv.sections.some((s) => s.type === t));
+  const cvLang = cv.lang === "fr" ? "fr" : "en";
+  const TITLES = SECTION_TITLES[cvLang];
+  const missingStandard = STANDARD.filter((k) => !cv.sections.some((s) => s.type === k));
+
+  /** Switches the CV's own language; renames headings that still use the other language's standard title. */
+  const setCvLang = (next: "en" | "fr") =>
+    update((d) => {
+      const from = SECTION_TITLES[d.lang === "fr" ? "fr" : "en"];
+      return {
+        ...d,
+        lang: next,
+        sections: d.sections.map((s) =>
+          s.type !== "custom" && s.title.trim().toLowerCase() === from[s.type].toLowerCase() ? { ...s, title: SECTION_TITLES[next][s.type] } : s,
+        ),
+      };
+    });
 
   const exportDocx = async () => {
     setBusy("docx");
     try {
       const { cvToDocxBlob } = await import("@/lib/cv/docx");
       downloadBlob(await cvToDocxBlob(cv), `${fileBaseName(cv)}.docx`);
-      toast.success("Word document downloaded");
+      toast.success(t.wordOk);
     } catch (e) {
       console.error(e);
-      toast.error("Could not create the Word file. Please try again.");
+      toast.error(t.wordFail);
     } finally {
       setBusy(null);
     }
@@ -146,10 +244,10 @@ export function CvBuilder() {
     try {
       const { cvToPdfBlob } = await import("@/lib/cv/pdf");
       downloadBlob(await cvToPdfBlob(cv), `${fileBaseName(cv)}.pdf`);
-      toast.success("PDF downloaded");
+      toast.success(t.pdfOk);
     } catch (e) {
       console.error(e);
-      toast.error("Could not create the PDF. Please try again.");
+      toast.error(t.pdfFail);
     } finally {
       setBusy(null);
     }
@@ -160,13 +258,13 @@ export function CvBuilder() {
     setBusy("account");
     const res = await saveCvToAccount(cv);
     setBusy(null);
-    if (res === "saved") toast.success("Saved to your browser and your DZHire account");
-    else toast.success("Saved in this browser. Log in to also save it to your account.");
+    if (res === "saved") toast.success(t.savedBoth);
+    else toast.success(t.savedLocal);
   };
 
   const checkScore = () => {
     sessionStorage.setItem("dzhire.ats.import", cvToText(cv));
-    router.push("/ats-checker?from=builder");
+    router.push(t.href("/ats-checker?from=builder"));
   };
 
   return (
@@ -177,28 +275,28 @@ export function CvBuilder() {
           <div className="mr-auto flex items-center gap-2 text-sm text-muted" aria-live="polite">
             {saveState === "saving" && (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" /> Saving…
+                <Loader2 className="h-4 w-4 animate-spin" /> {t.saving}
               </>
             )}
             {saveState === "saved" && (
               <>
-                <Check className="h-4 w-4 text-fresh" /> Saved in this browser
+                <Check className="h-4 w-4 text-fresh" /> {t.saved}
               </>
             )}
-            {saveState === "error" && <span className="text-danger">Couldn&apos;t save — storage is full or blocked</span>}
-            {saveState === "idle" && <span>Changes save automatically</span>}
+            {saveState === "error" && <span className="text-danger">{t.saveError}</span>}
+            {saveState === "idle" && <span>{t.auto}</span>}
           </div>
           <button type="button" className="btn-ghost" onClick={saveAll} disabled={busy !== null}>
-            {busy === "account" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Save
+            {busy === "account" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} {t.save}
           </button>
           <button type="button" className="btn-secondary" onClick={checkScore}>
-            <ScanSearch className="h-4 w-4" /> Check ATS score
+            <ScanSearch className="h-4 w-4" /> {t.check}
           </button>
           <button type="button" className="btn-secondary" onClick={exportPdf} disabled={busy !== null}>
             {busy === "pdf" ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileDown className="h-4 w-4" />} PDF
           </button>
           <button type="button" className="btn-primary" onClick={exportDocx} disabled={busy !== null}>
-            {busy === "docx" ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />} Download Word
+            {busy === "docx" ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />} {t.word}
           </button>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-1 rounded-xl bg-white p-1 ring-1 ring-line lg:hidden" role="tablist">
@@ -208,11 +306,11 @@ export function CvBuilder() {
               role="tab"
               aria-selected={mobileView === v}
               onClick={() => setMobileView(v)}
-              className={`min-h-10 cursor-pointer rounded-lg text-sm font-semibold capitalize transition ${
+              className={`min-h-10 cursor-pointer rounded-lg text-sm font-semibold transition ${
                 mobileView === v ? "bg-forest text-white" : "text-muted"
               }`}
             >
-              {v}
+              {t.views[v]}
             </button>
           ))}
         </div>
@@ -221,8 +319,36 @@ export function CvBuilder() {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         {/* Editor */}
         <div className={`space-y-3 ${mobileView === "preview" ? "hidden lg:block" : ""}`}>
+          <div className="card flex flex-wrap items-center justify-between gap-3 px-5 py-3">
+            <div>
+              <p className="text-sm font-semibold text-ink">{t.lang}</p>
+              <p className="text-xs text-muted">{t.langHint}</p>
+            </div>
+            <div className="grid grid-cols-2 gap-1 rounded-xl bg-canvas p-1 ring-1 ring-line" role="radiogroup" aria-label={t.lang}>
+              {(
+                [
+                  ["en", "English"],
+                  ["fr", "Français"],
+                ] as const
+              ).map(([k, label]) => (
+                <button
+                  key={k}
+                  type="button"
+                  role="radio"
+                  aria-checked={cvLang === k}
+                  onClick={() => cvLang !== k && setCvLang(k)}
+                  className={`min-h-9 cursor-pointer rounded-lg px-3 text-sm font-semibold transition ${
+                    cvLang === k ? "bg-white text-forest shadow-soft" : "text-muted hover:text-ink"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <Panel
-            title="Personal Information"
+            title={t.personal}
             icon={<User className="h-4 w-4 text-forest" />}
             open={open === "personal"}
             onToggle={() => setOpen(open === "personal" ? "" : "personal")}
@@ -242,27 +368,27 @@ export function CvBuilder() {
               onToggle={() => setOpen(open === s.id ? "" : s.id)}
               actions={
                 <div className="flex shrink-0">
-                  <IconBtn label={`Move ${s.title} up`} disabled={i === 0} onClick={() => update((d) => ({ ...d, sections: move(d.sections, i, i - 1) }))}>
+                  <IconBtn label={t.up(s.title)} disabled={i === 0} onClick={() => update((d) => ({ ...d, sections: move(d.sections, i, i - 1) }))}>
                     <ArrowUp className="h-4 w-4" />
                   </IconBtn>
                   <IconBtn
-                    label={`Move ${s.title} down`}
+                    label={t.down(s.title)}
                     disabled={i === cv.sections.length - 1}
                     onClick={() => update((d) => ({ ...d, sections: move(d.sections, i, i + 1) }))}
                   >
                     <ArrowDown className="h-4 w-4" />
                   </IconBtn>
                   <IconBtn
-                    label={s.visible ? `Hide ${s.title}` : `Show ${s.title}`}
+                    label={s.visible ? t.hide(s.title) : t.show(s.title)}
                     onClick={() => update((d) => ({ ...d, sections: d.sections.map((x) => (x.id === s.id ? { ...x, visible: !x.visible } : x)) }))}
                   >
                     {s.visible ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
                   </IconBtn>
                   <IconBtn
-                    label={`Delete ${s.title} section`}
+                    label={t.del(s.title)}
                     danger
                     onClick={() => {
-                      if (!confirm(`Delete the "${s.title}" section and its content?`)) return;
+                      if (!confirm(t.confirmDel(s.title))) return;
                       update((d) => {
                         const next = { ...d, sections: d.sections.filter((x) => x.id !== s.id) };
                         if (s.type === "custom") {
@@ -286,7 +412,7 @@ export function CvBuilder() {
             >
               <div className="mb-4">
                 <label className="label text-[13px]" htmlFor={`title-${s.id}`}>
-                  Section heading
+                  {t.heading}
                 </label>
                 <input
                   id={`title-${s.id}`}
@@ -296,8 +422,8 @@ export function CvBuilder() {
                     update((d) => ({ ...d, sections: d.sections.map((x) => (x.id === s.id ? { ...x, title: e.target.value } : x)) }))
                   }
                 />
-                {s.type !== "custom" && s.title.trim().toLowerCase() !== DEFAULT_TITLES[s.type].toLowerCase() && (
-                  <p className="mt-1.5 text-xs text-warn">Tip: standard headings like “{DEFAULT_TITLES[s.type]}” parse best in ATS.</p>
+                {s.type !== "custom" && s.title.trim().toLowerCase() !== TITLES[s.type].toLowerCase() && (
+                  <p className="mt-1.5 text-xs text-warn">{t.tip(TITLES[s.type])}</p>
                 )}
               </div>
               {s.type === "summary" && <SummaryEditor cv={cv} update={update} />}
@@ -313,7 +439,7 @@ export function CvBuilder() {
           {/* Add section */}
           <div className="relative">
             <button type="button" className="btn-secondary w-full" onClick={() => setAddOpen((v) => !v)} aria-expanded={addOpen}>
-              <Plus className="h-4 w-4" /> Add section
+              <Plus className="h-4 w-4" /> {t.add}
             </button>
             <AnimatePresence>
               {addOpen && (
@@ -323,27 +449,21 @@ export function CvBuilder() {
                   exit={{ opacity: 0, y: -6 }}
                   className="card absolute inset-x-0 top-full z-20 mt-2 p-2"
                 >
-                  {missingStandard.map((t) => (
+                  {missingStandard.map((k) => (
                     <button
-                      key={t}
+                      key={k}
                       type="button"
                       className="flex min-h-11 w-full cursor-pointer items-center rounded-lg px-3 text-left text-sm hover:bg-fresh-50"
                       onClick={() => {
-                        update((d) => ({ ...d, sections: [...d.sections, { id: t, type: t, title: DEFAULT_TITLES[t], visible: true }] }));
-                        setOpen(t);
+                        update((d) => ({ ...d, sections: [...d.sections, { id: k, type: k, title: TITLES[k], visible: true }] }));
+                        setOpen(k);
                         setAddOpen(false);
                       }}
                     >
-                      {DEFAULT_TITLES[t]}
+                      {TITLES[k]}
                     </button>
                   ))}
-                  {[
-                    "Projects",
-                    "Volunteer Experience",
-                    "Awards",
-                    "Publications",
-                    "Custom Section",
-                  ].map((title) => (
+                  {(cvLang === "fr" ? T.fr.extra : T.en.extra).map((title) => (
                     <button
                       key={title}
                       type="button"
@@ -372,19 +492,28 @@ export function CvBuilder() {
               type="button"
               className="btn-ghost text-xs"
               onClick={() => {
-                if (confirm("Replace your CV with the example CV?")) replace(sampleCV());
+                if (confirm(t.confirmTemplate)) replace(templateCV(t.lang));
               }}
             >
-              <RotateCcw className="h-3.5 w-3.5" /> Load example
+              <RotateCcw className="h-3.5 w-3.5" /> {t.template}
             </button>
             <button
               type="button"
               className="btn-ghost text-xs"
               onClick={() => {
-                if (confirm("Clear all fields and start a blank CV? This cannot be undone.")) replace(emptyCV());
+                if (confirm(t.confirmExample)) replace(sampleCV(t.lang));
               }}
             >
-              <Trash2 className="h-3.5 w-3.5" /> Start blank
+              <RotateCcw className="h-3.5 w-3.5" /> {t.example}
+            </button>
+            <button
+              type="button"
+              className="btn-ghost text-xs"
+              onClick={() => {
+                if (confirm(t.confirmBlank)) replace(emptyCV(t.lang));
+              }}
+            >
+              <Trash2 className="h-3.5 w-3.5" /> {t.blank}
             </button>
           </div>
         </div>
@@ -393,8 +522,8 @@ export function CvBuilder() {
         <div className={`${mobileView === "edit" ? "hidden lg:block" : ""}`}>
           <div className="lg:sticky lg:top-36">
             <div className="mb-3 flex items-center justify-between text-sm">
-              <span className="font-semibold text-ink">Live preview</span>
-              <span className="text-muted">A4 · ATS-friendly single column</span>
+              <span className="font-semibold text-ink">{t.live}</span>
+              <span className="text-muted">{t.a4}</span>
             </div>
             <CvPreview cv={cv} />
           </div>

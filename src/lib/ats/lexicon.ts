@@ -56,7 +56,7 @@ export const SECTION_RULES: SectionRule[] = [
   { key: "summary", label: "Professional Summary", required: true, patterns: /^\s*(professional\s+summary|summary|profile|professional\s+profile|about\s+me|career\s+objective|objective|résumé|profil(\s+professionnel)?|à\s+propos)\s*:?\s*$/im },
   { key: "experience", label: "Work Experience", required: true, patterns: /^\s*(work\s+experience|professional\s+experience|experience|employment(\s+history)?|work\s+history|career\s+history|expériences?(\s+professionnelles?)?|parcours\s+professionnel)\s*:?\s*$/im },
   { key: "education", label: "Education", required: true, patterns: /^\s*(education|academic\s+background|qualifications|education\s+and\s+training|formations?|études|diplômes?|formation\s+académique|cursus)\s*:?\s*$/im },
-  { key: "skills", label: "Skills", required: true, patterns: /^\s*((technical|core|key)\s+)?(skills|competencies|expertise|skills\s+&\s+tools|compétences(\s+techniques)?|savoir[- ]faire)\s*:?\s*$/im },
+  { key: "skills", label: "Skills", required: true, patterns: /^\s*((technical|core|key|professional|soft)\s+)?(skills|competencies|expertise|skills\s+&\s+tools|compétences(\s+(techniques|professionnelles|clés))?|savoir[- ]faire|savoir[- ]être)\s*:?\s*$/im },
   { key: "certifications", label: "Certifications", required: false, patterns: /^\s*(certifications?|licenses?(\s+&\s+certifications)?|certificats?|certificates?)\s*:?\s*$/im },
   { key: "languages", label: "Languages", required: false, patterns: /^\s*(languages?|langues?)\s*:?\s*$/im },
   { key: "projects", label: "Projects", required: false, patterns: /^\s*(projects?|projets?|key\s+projects)\s*:?\s*$/im },

@@ -4,6 +4,28 @@ import { Loader2, Lock } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { getSupabaseBrowser } from "@/lib/supabase/client";
+import { useT } from "@/i18n/LangProvider";
+
+const T = {
+  en: {
+    short: "Use at least 8 characters.",
+    mismatch: "The passwords don't match.",
+    notConfigured: "Accounts are not configured.",
+    title: "Choose a new password",
+    pw: "New password",
+    pw2: "Confirm password",
+    submit: "Update password",
+  },
+  fr: {
+    short: "Utilisez au moins 8 caractères.",
+    mismatch: "Les mots de passe ne correspondent pas.",
+    notConfigured: "Les comptes ne sont pas configurés.",
+    title: "Choisissez un nouveau mot de passe",
+    pw: "Nouveau mot de passe",
+    pw2: "Confirmer le mot de passe",
+    submit: "Mettre à jour le mot de passe",
+  },
+};
 
 export default function ResetPasswordPage() {
   const [pw, setPw] = useState("");
@@ -11,28 +33,29 @@ export default function ResetPasswordPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
+  const t = useT(T);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (pw.length < 8) return setError("Use at least 8 characters.");
-    if (pw !== pw2) return setError("The passwords don't match.");
+    if (pw.length < 8) return setError(t.short);
+    if (pw !== pw2) return setError(t.mismatch);
     const sb = getSupabaseBrowser();
-    if (!sb) return setError("Accounts are not configured.");
+    if (!sb) return setError(t.notConfigured);
     setLoading(true);
     const { error } = await sb.auth.updateUser({ password: pw });
     setLoading(false);
     if (error) return setError(error.message);
-    router.replace("/dashboard?reset=1");
+    router.replace(`${t.href("/dashboard")}?reset=1`);
   };
 
   return (
     <section className="container-page grid min-h-[70dvh] place-items-center py-16">
       <form onSubmit={submit} className="card w-full max-w-md space-y-4 p-8">
-        <h1 className="text-2xl font-extrabold">Choose a new password</h1>
+        <h1 className="text-2xl font-extrabold">{t.title}</h1>
         <div>
           <label htmlFor="pw" className="label">
-            New password
+            {t.pw}
           </label>
           <div className="relative">
             <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-grey" />
@@ -41,7 +64,7 @@ export default function ResetPasswordPage() {
         </div>
         <div>
           <label htmlFor="pw2" className="label">
-            Confirm password
+            {t.pw2}
           </label>
           <div className="relative">
             <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-grey" />
@@ -54,7 +77,7 @@ export default function ResetPasswordPage() {
           </p>
         )}
         <button className="btn-primary h-12 w-full" disabled={loading}>
-          {loading && <Loader2 className="h-4 w-4 animate-spin" />} Update password
+          {loading && <Loader2 className="h-4 w-4 animate-spin" />} {t.submit}
         </button>
       </form>
     </section>

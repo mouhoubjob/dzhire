@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import { langFromParams, lp } from "@/i18n/config";
 import { redirect } from "next/navigation";
 import { Dashboard, type AnalysisRow, type SavedCvRow } from "@/components/dashboard/Dashboard";
 import { getSupabaseServer } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
-  title: "Dashboard",
+  title: "Dashboard · Tableau de bord",
   robots: { index: false, follow: false },
 };
 
 export const dynamic = "force-dynamic";
 
-export default async function DashboardPage() {
+export default async function DashboardPage({ params }: { params: Promise<{ lang: string }> }) {
+  const lang = await langFromParams(params);
   const sb = await getSupabaseServer();
   if (!sb) {
     return <Dashboard configured={false} user={null} cvs={[]} analyses={[]} />;
@@ -18,7 +20,7 @@ export default async function DashboardPage() {
   const {
     data: { user },
   } = await sb.auth.getUser();
-  if (!user) redirect("/login?next=/dashboard");
+  if (!user) redirect(`${lp(lang, "/login")}?next=${lp(lang, "/dashboard")}`);
 
   const [{ data: cvs }, { data: analyses }] = await Promise.all([
     sb.from("saved_cvs").select("id,title,data,created_at,updated_at").order("updated_at", { ascending: false }).limit(50),

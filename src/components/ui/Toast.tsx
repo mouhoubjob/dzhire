@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, CheckCircle2, X } from "lucide-react";
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { useLang } from "@/i18n/LangProvider";
 
 type Toast = { id: number; kind: "success" | "error"; text: string };
 type Api = { success: (t: string) => void; error: (t: string) => void };
@@ -11,6 +12,7 @@ const Ctx = createContext<Api | null>(null);
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<Toast[]>([]);
+  const lang = useLang();
   const push = useCallback((kind: Toast["kind"], text: string) => {
     const id = Date.now() + Math.random();
     setItems((s) => [...s.slice(-2), { id, kind, text }]);
@@ -37,7 +39,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               <span>{t.text}</span>
               <button
                 type="button"
-                aria-label="Dismiss"
+                aria-label={lang === "fr" ? "Fermer" : "Dismiss"}
                 className="-mr-1 grid h-7 w-7 cursor-pointer place-items-center rounded-md opacity-70 hover:opacity-100"
                 onClick={() => setItems((s) => s.filter((x) => x.id !== t.id))}
               >

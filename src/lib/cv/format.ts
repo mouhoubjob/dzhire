@@ -1,11 +1,12 @@
 import type { CVData, ExperienceItem, EducationItem } from "./types";
-import { SKILL_GROUP_TITLES } from "./types";
+import { cvLabels } from "./types";
 
 /** Skills split into "Professional Skills" and "Technical Skills" (empty groups are left out). */
 export function skillGroups(cv: CVData): { title: string; items: string[] }[] {
+  const L = cvLabels(cv);
   return [
-    { title: SKILL_GROUP_TITLES.professional, items: cv.skills.filter((s) => s.trim()) },
-    { title: SKILL_GROUP_TITLES.technical, items: (cv.technicalSkills ?? []).filter((s) => s.trim()) },
+    { title: L.professionalSkills, items: cv.skills.filter((s) => s.trim()) },
+    { title: L.technicalSkills, items: (cv.technicalSkills ?? []).filter((s) => s.trim()) },
   ].filter((g) => g.items.length);
 }
 
@@ -14,8 +15,8 @@ export function contactLine(cv: CVData): string {
   return [p.email, p.phone, p.location, p.linkedin, p.website].filter((v) => v && v.trim()).join("  |  ");
 }
 
-export function dateRange(start: string, end: string, current = false): string {
-  const e = current ? "Present" : end;
+export function dateRange(start: string, end: string, current = false, cv?: Pick<CVData, "lang">): string {
+  const e = current ? cvLabels(cv ?? {}).present : end;
   if (start && e) return `${start} – ${e}`;
   return start || e || "";
 }
@@ -30,7 +31,7 @@ export function eduMeta(x: EducationItem): string {
 
 export function fileBaseName(cv: CVData): string {
   const raw = cv.personal.fullName.trim();
-  const n = (/^full name$/i.test(raw) ? "" : raw).replace(/[^\p{L}\p{N}]+/gu, "_").replace(/^_|_$/g, "");
+  const n = (/^(full name|nom complet)$/i.test(raw) ? "" : raw).replace(/[^\p{L}\p{N}]+/gu, "_").replace(/^_|_$/g, "");
   return n ? `${n}_CV` : "DZHire_CV";
 }
 
@@ -47,7 +48,7 @@ export function cvToText(cv: CVData): string {
         break;
       case "experience":
         for (const x of cv.experience) {
-          body.push(`${x.role} — ${expMeta(x)}`, dateRange(x.start, x.end, x.current));
+          body.push(`${x.role} — ${expMeta(x)}`, dateRange(x.start, x.end, x.current, cv));
           x.bullets.filter(Boolean).forEach((b) => body.push(`• ${b}`));
           body.push("");
         }
@@ -60,7 +61,7 @@ export function cvToText(cv: CVData): string {
         }
         break;
       case "skills":
-        skillGroups(cv).forEach((g) => body.push(`${g.title}: ${g.items.join(", ")}`));
+        skillGroups(cv).forEach((g) => body.push(`${g.title}${cvLabels(cv).colon} ${g.items.join(", ")}`));
         break;
       case "certifications":
         cv.certifications.forEach((c) => body.push([c.name, c.issuer, c.year].filter(Boolean).join(" — ")));

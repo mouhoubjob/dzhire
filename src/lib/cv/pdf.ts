@@ -1,4 +1,5 @@
 import type { CVData } from "./types";
+import { cvLabels } from "./types";
 import { contactLine, dateRange, eduMeta, expMeta, skillGroups } from "./format";
 
 /**
@@ -101,7 +102,8 @@ export async function cvToPdfBlob(cv: CVData): Promise<Blob> {
   };
 
   const p = cv.personal;
-  text(p.fullName || "FULL NAME", { size: 22, style: "bold", color: BLACK, gap: 2 });
+  const L = cvLabels(cv);
+  text(p.fullName || L.fullName, { size: 22, style: "bold", color: BLACK, gap: 2 });
   if (p.title) text(p.title, { size: 12.5, color: BLACK, gap: 2 });
   const contact = contactLine(cv);
   if (contact) text(contact, { size: 9.5, color: MUTED, gap: 4 });
@@ -119,7 +121,7 @@ export async function cvToPdfBlob(cv: CVData): Promise<Blob> {
         if (cv.experience.length) {
           heading(s.title);
           cv.experience.forEach((x) => {
-            rowWithDate(x.role || "Job Title", dateRange(x.start, x.end, x.current));
+            rowWithDate(x.role || L.jobTitle, dateRange(x.start, x.end, x.current, cv));
             const m = expMeta(x);
             if (m) text(m, { size: 10, style: "italic", color: MUTED, gap: 2 });
             x.bullets.filter((b) => b.trim()).forEach((b) => bullet(b.trim()));
@@ -131,7 +133,7 @@ export async function cvToPdfBlob(cv: CVData): Promise<Blob> {
         if (cv.education.length) {
           heading(s.title);
           cv.education.forEach((x) => {
-            rowWithDate(x.degree || "Degree", dateRange(x.start, x.end));
+            rowWithDate(x.degree || L.degree, dateRange(x.start, x.end));
             const m = eduMeta(x);
             if (m) text(m, { size: 10, style: "italic", color: MUTED, gap: 1 });
             if (x.details.trim()) text(x.details.trim(), { gap: 2 });
@@ -175,6 +177,6 @@ export async function cvToPdfBlob(cv: CVData): Promise<Blob> {
     }
   }
 
-  doc.setProperties({ title: `${p.fullName || "CV"} - Curriculum Vitae`, creator: "DZHire" });
+  doc.setProperties({ title: `${p.fullName || "CV"} - ${L.document}`, creator: "DZHire" });
   return doc.output("blob");
 }

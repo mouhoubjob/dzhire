@@ -1,6 +1,7 @@
 import { aiAnalyze, aiEnabled } from "@/lib/ai";
 import { analyzeCv } from "@/lib/ats/engine";
 import { json, rateLimit } from "@/lib/http";
+import { msg, reqLang } from "@/lib/api-messages";
 import { z } from "zod";
 
 export const runtime = "nodejs";
@@ -13,19 +14,20 @@ const Body = z.object({
 });
 
 export async function POST(req: Request) {
-  if (!rateLimit(req, "analyze", 15)) return json({ error: "Too many requests. Please wait a minute." }, 429);
+  if (!rateLimit(req, "analyze", 15)) return json({ error: msg(req, "tooMany") }, 429);
   const parsed = Body.safeParse(await req.json().catch(() => null));
-  if (!parsed.success) return json({ error: "Paste or upload your CV first." }, 400);
+  if (!parsed.success) return json({ error: msg(req, "noCv") }, 400);
   const { cvText, jobDescription, useAi } = parsed.data;
 
   if (cvText.trim().split(/\s+/).length < 30)
-    return json({ error: "Your CV text is too short to analyze. Paste the full CV." }, 400);
+    return json({ error: msg(req, "cvShortPaste") }, 400);
 
-  const report = analyzeCv(cvText, jobDescription);
+  const lang = reqLang(req);
+  const report = analyzeCv(cvText, jobDescription, lang);
 
   if (useAi && aiEnabled()) {
     try {
-      const ai = await aiAnalyze(cvText, jobDescription);
+      const ai = await aiAnalyze(cvText, jobDescription, lang);
       if (ai) {
         report.ai = ai;
         report.engine = "rules+ai";

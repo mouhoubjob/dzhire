@@ -1,3 +1,5 @@
+import type { Lang } from "@/i18n/config";
+
 export type SectionKey =
   | "summary"
   | "experience"
@@ -67,6 +69,8 @@ export interface Section {
 
 export interface CVData {
   version: 1;
+  /** Language of the CV's own headings and labels. Missing on CVs saved before French support: treated as English. */
+  lang?: Lang;
   personal: PersonalInfo;
   summary: string;
   experience: ExperienceItem[];
@@ -83,14 +87,55 @@ export interface CVData {
   updatedAt: string;
 }
 
-export const DEFAULT_TITLES: Record<SectionKey, string> = {
-  summary: "Professional Summary",
-  experience: "Work Experience",
-  education: "Education",
-  skills: "Skills",
-  certifications: "Certifications",
-  languages: "Languages",
-  custom: "Additional Information",
+export const SECTION_TITLES: Record<Lang, Record<SectionKey, string>> = {
+  en: {
+    summary: "Professional Summary",
+    experience: "Work Experience",
+    education: "Education",
+    skills: "Skills",
+    certifications: "Certifications",
+    languages: "Languages",
+    custom: "Additional Information",
+  },
+  fr: {
+    summary: "Profil professionnel",
+    experience: "Expérience professionnelle",
+    education: "Formation",
+    skills: "Compétences",
+    certifications: "Certifications",
+    languages: "Langues",
+    custom: "Informations complémentaires",
+  },
 };
 
-export const SKILL_GROUP_TITLES = { professional: "Professional Skills", technical: "Technical Skills" } as const;
+/** English titles (kept for existing imports). */
+export const DEFAULT_TITLES = SECTION_TITLES.en;
+
+/** Words printed inside the CV itself (exports and preview), in the CV's language. */
+export const CV_LABELS = {
+  en: {
+    professionalSkills: "Professional Skills",
+    technicalSkills: "Technical Skills",
+    present: "Present",
+    colon: ":",
+    fullName: "FULL NAME",
+    jobTitle: "Job Title",
+    degree: "Degree",
+    document: "Curriculum Vitae",
+  },
+  fr: {
+    professionalSkills: "Compétences professionnelles",
+    technicalSkills: "Compétences techniques",
+    present: "Aujourd'hui",
+    colon: " :",
+    fullName: "NOM COMPLET",
+    jobTitle: "Intitulé du poste",
+    degree: "Diplôme",
+    document: "Curriculum Vitae",
+  },
+} as const;
+
+export const cvLabels = (cv: Pick<CVData, "lang">) => CV_LABELS[cv.lang === "fr" ? "fr" : "en"];
+
+/** @deprecated use cvLabels(cv) */
+export const SKILL_GROUP_TITLES = { professional: CV_LABELS.en.professionalSkills, technical: CV_LABELS.en.technicalSkills } as const;

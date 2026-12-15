@@ -4,12 +4,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import { FAQS } from "@/lib/faqs";
+import { useLang } from "@/i18n/LangProvider";
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
+  const faqs = FAQS[useLang()];
   return (
     <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
-      {FAQS.map((f, i) => {
+      {faqs.map((f, i) => {
         const isOpen = open === i;
         return (
           <div key={f.q}>

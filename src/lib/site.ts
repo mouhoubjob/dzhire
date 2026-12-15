@@ -32,12 +32,50 @@ export const site = {
   ],
 };
 
-export const nav = [
-  { href: "/", label: "Home" },
-  { href: "/ats-checker", label: "ATS Checker" },
-  { href: "/cv-builder", label: "CV Builder" },
-  { href: "/cv-optimizer", label: "CV Optimizer" },
-  { href: "/about", label: "About" },
-];
+/** Site-wide SEO text per language. */
+export const SITE_TEXT = {
+  en: { title: site.title, description: site.description, keywords: site.keywords },
+  fr: {
+    title: "DZHire — Créateur de CV IA, vérificateur de CV ATS et optimiseur de CV",
+    description:
+      "Créez un CV compatible ATS, obtenez votre score ATS et adaptez votre CV à chaque offre d'emploi grâce à l'IA. Modèle de CV ATS gratuit inclus.",
+    keywords: [
+      "CV ATS",
+      "vérificateur de CV ATS",
+      "score ATS CV",
+      "créer un CV",
+      "modèle de CV ATS gratuit",
+      "optimiser son CV",
+      "CV compatible ATS",
+      "CV Algérie",
+    ],
+  },
+} as const;
 
-export const TEMPLATE_PATH = "/templates/DZHire-ATS-CV-Template.docx";
+export const NAV = {
+  en: [
+    { href: "/", label: "Home" },
+    { href: "/ats-checker", label: "ATS Checker" },
+    { href: "/cv-builder", label: "CV Builder" },
+    { href: "/cv-optimizer", label: "CV Optimizer" },
+    { href: "/about", label: "About" },
+  ],
+  fr: [
+    { href: "/", label: "Accueil" },
+    { href: "/ats-checker", label: "Vérificateur ATS" },
+    { href: "/cv-builder", label: "Créateur de CV" },
+    { href: "/cv-optimizer", label: "Optimiseur de CV" },
+    { href: "/about", label: "À propos" },
+  ],
+} as const;
+
+/** @deprecated use NAV[lang] */
+export const nav = NAV.en;
+
+/** Free downloadable ATS CV templates (generated at build time by scripts/generate-template.ts). */
+export const TEMPLATE_FILES = {
+  en: "/templates/DZHire-ATS-CV-Template.docx",
+  fr: "/templates/DZHire-Modele-CV-ATS.docx",
+} as const;
+
+export const TEMPLATE_PATH = TEMPLATE_FILES.en;
