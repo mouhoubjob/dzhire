@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import { notFound, redirect } from "next/navigation";
+import { AdminEmployers, type AdminEmployerRow } from "@/components/talent/AdminEmployers";
+import { langFromParams, lp } from "@/i18n/config";
+import { isAdminEmail } from "@/lib/admin";
+import { getSupabaseAdmin, getSupabaseServer } from "@/lib/supabase/server";
+import type { Employer } from "@/lib/talent/types";
+
+export const metadata: Metadata = { title: "Admin · Employers", robots: { index: false, follow: false } };
+export const dynamic = "force-dynamic";
+
+export default async function AdminEmployersPage({ params }: { params: Promise<{ lang: string }> }) {
+  const lang = await langFromParams(params);
+  const sb = await getSupabaseServer();
+  const admin = getSupabaseAdmin();
+  if (!sb || !admin) notFound();
+  const {
+    data: { user },
+  } = await sb.auth.getUser();
+  if (!user) redirect(`${lp(lang, "/login")}?next=${lp(lang, "/admin/employers")}`);
+  // Anyone else gets a plain 404, so the page doesn't reveal that it exists.
+  if (!isAdminEmail(user.email)) notFound();
+
+  const [{ data: employers }, { count: candidates }, { count: visible }] = await Promise.all([
+    admin.from("employers").select("*").order("created_at", { ascending: false }).limit(300),
+    admin.from("candidate_profiles").select("user_id", { count: "exact", head: true }),
+    admin.from("candidate_profiles").select("user_id", { count: "exact", head: true }).eq("visible", true).not("video_path", "is", null),
+  ]);
+
+  const rows: AdminEmployerRow[] = await Promise.all(
+    ((employers ?? []) as Employer[]).map(async (e) => {
+      const { data } = await admin.auth.admin.getUserById(e.user_id);
+      return { ...e, email: data.user?.email ?? null };
+    }),
+  );
+
+  return (
+    <section className="container-page py-10 sm:py-14">
+      <p className="text-sm font-semibold text-forest">Admin</p>
+      <h1 className="mt-1 text-3xl font-extrabold">{lang === "fr" ? "Vérification des employeurs" : "Employer verification"}</h1>
+      <AdminEmployers rows={rows} stats={{ candidates: candidates ?? 0, visible: visible ?? 0 }} />
+    </section>
+  );
+}

@@ -58,14 +58,16 @@ export const NAV = {
     { href: "/ats-checker", label: "ATS Checker" },
     { href: "/cv-builder", label: "CV Builder" },
     { href: "/cv-optimizer", label: "CV Optimizer" },
-    { href: "/about", label: "About" },
+    { href: "/video-profile", label: "Video CV" },
+    { href: "/employers", label: "Employers" },
   ],
   fr: [
     { href: "/", label: "Accueil" },
     { href: "/ats-checker", label: "Vérificateur ATS" },
     { href: "/cv-builder", label: "Créateur de CV" },
     { href: "/cv-optimizer", label: "Optimiseur de CV" },
-    { href: "/about", label: "À propos" },
+    { href: "/video-profile", label: "CV vidéo" },
+    { href: "/employers", label: "Recruteurs" },
   ],
 } as const;
 

@@ -1,0 +1,11 @@
+import "server-only";
+
+/** Site owners allowed to verify employers: comma-separated emails in ADMIN_EMAILS. */
+export function isAdminEmail(email: string | null | undefined): boolean {
+  if (!email) return false;
+  const list = (process.env.ADMIN_EMAILS || "")
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+  return list.includes(email.toLowerCase());
+}

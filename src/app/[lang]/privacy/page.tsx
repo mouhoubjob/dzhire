@@ -11,8 +11,8 @@ const META = {
 };
 
 const HEAD = {
-  en: { legal: "Legal", updated: "Last updated: 6 December 2026" },
-  fr: { legal: "Mentions légales", updated: "Dernière mise à jour : 15 décembre 2026" },
+  en: { legal: "Legal", updated: "Last updated: 26 December 2026" },
+  fr: { legal: "Mentions légales", updated: "Dernière mise à jour : 26 décembre 2026" },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -39,7 +39,7 @@ function BodyEn() {
         <section>
           <p>
             Your CV contains sensitive personal information. This policy explains what DZHire collects, how it is processed and the choices you
-            have. In short: <strong>we never sell your data, we never use your CV to train AI models, and uploaded files are not stored.</strong>
+            have. In short: <strong>we never sell your data, we never use your CV to train AI models, and uploaded CV files are not stored. A video profile is kept privately and only shown to verified employers if you choose.</strong>
           </p>
         </section>
 
@@ -75,7 +75,29 @@ function BodyEn() {
         </section>
 
         <section>
-          <h2>3. AI processing</h2>
+          <h2>3. Video profiles and employers</h2>
+          <ul>
+            <li>
+              If you create a <strong>video profile</strong>, we store your 60-second video, your profile details and, if you add it, your phone
+              number. The video is kept in private storage: it is never public, never indexed by search engines and never used to train AI models.
+            </li>
+            <li>
+              Your profile is hidden until you turn visibility on. While it is visible, only employers whose company DZHire has verified can watch
+              your video, through links that expire after a few minutes.
+            </li>
+            <li>
+              Your email and phone are never listed. An employer can send you a contact request; only if you accept can that employer see them.
+            </li>
+            <li>You can hide your profile, delete your video, or delete your account (which deletes the video too) at any time.</li>
+            <li>
+              If you register as an <strong>employer</strong>, we store your company details (name, RC or NIF number, sector, wilaya, phone,
+              website) to verify it, and the shortlists and contact requests you create. Employers agree to use candidate data only for recruiting.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>4. AI processing</h2>
           <p>
             When AI features are enabled, the text of your CV and any job description you provide are sent to our AI provider (Anthropic) solely to
             generate your results. Under the provider&apos;s commercial terms, API inputs are not used to train their models. We do not use your
@@ -84,7 +106,7 @@ function BodyEn() {
         </section>
 
         <section>
-          <h2>4. Service providers</h2>
+          <h2>5. Service providers</h2>
           <ul>
             <li>Hosting: Vercel (application hosting and server functions).</li>
             <li>Database and authentication: Supabase (PostgreSQL).</li>
@@ -97,7 +119,7 @@ function BodyEn() {
         </section>
 
         <section>
-          <h2>5. Security</h2>
+          <h2>6. Security</h2>
           <ul>
             <li>All traffic is encrypted with HTTPS.</li>
             <li>Uploads are validated by file type and size and processed server-side; secret keys are never exposed to the browser.</li>
@@ -106,7 +128,7 @@ function BodyEn() {
         </section>
 
         <section>
-          <h2>6. Cookies</h2>
+          <h2>7. Cookies</h2>
           <p>
             We use only essential cookies to keep you logged in. Our visitor statistics (Vercel Web Analytics) are cookieless. If we ever add
             analytics that use cookies, we will update this policy and ask for consent where required.
@@ -114,7 +136,7 @@ function BodyEn() {
         </section>
 
         <section>
-          <h2>7. Your rights</h2>
+          <h2>8. Your rights</h2>
           <p>
             You can access, correct, export or delete your data. Most actions are available directly in your dashboard; for anything else, use our{" "}
             <Link href="/contact" className="text-forest underline">
@@ -125,7 +147,7 @@ function BodyEn() {
         </section>
 
         <section>
-          <h2>8. Changes</h2>
+          <h2>9. Changes</h2>
           <p>We may update this policy. Material changes will be announced on this page with a new “last updated” date.</p>
         </section>
       </div>
@@ -140,8 +162,9 @@ function BodyFr() {
             Votre CV contient des informations personnelles sensibles. Cette politique explique ce que DZHire collecte, comment ces données sont
             traitées et les choix dont vous disposez. En bref :{" "}
             <strong>
-              nous ne vendons jamais vos données, nous n&apos;utilisons jamais votre CV pour entraîner des modèles d&apos;IA, et les fichiers
-              importés ne sont pas conservés.
+              nous ne vendons jamais vos données, nous n&apos;utilisons jamais votre CV pour entraîner des modèles d&apos;IA, et les CV
+              importés ne sont pas conservés. Un profil vidéo est stocké de façon privée et n&apos;est montré aux employeurs vérifiés que si vous
+              le choisissez.
             </strong>
           </p>
         </section>
@@ -182,7 +205,32 @@ function BodyFr() {
         </section>
 
         <section>
-          <h2>3. Traitement par l&apos;IA</h2>
+          <h2>3. Profils vidéo et employeurs</h2>
+          <ul>
+            <li>
+              Si vous créez un <strong>profil vidéo</strong>, nous conservons votre vidéo de 60 secondes, les informations de votre profil et, si
+              vous l&apos;indiquez, votre numéro de téléphone. La vidéo est stockée de façon privée : elle n&apos;est jamais publique, jamais indexée
+              par les moteurs de recherche et jamais utilisée pour entraîner des modèles d&apos;IA.
+            </li>
+            <li>
+              Votre profil reste masqué tant que vous n&apos;activez pas la visibilité. Lorsqu&apos;il est visible, seuls les employeurs dont DZHire a
+              vérifié l&apos;entreprise peuvent regarder votre vidéo, via des liens qui expirent au bout de quelques minutes.
+            </li>
+            <li>
+              Votre e-mail et votre téléphone ne sont jamais affichés. Un employeur peut vous envoyer une demande de contact ; il ne les voit que si
+              vous l&apos;acceptez.
+            </li>
+            <li>Vous pouvez à tout moment masquer votre profil, supprimer votre vidéo ou supprimer votre compte (ce qui supprime aussi la vidéo).</li>
+            <li>
+              Si vous vous inscrivez comme <strong>employeur</strong>, nous conservons les informations de votre entreprise (nom, numéro RC ou NIF,
+              secteur, wilaya, téléphone, site web) pour la vérifier, ainsi que vos présélections et demandes de contact. Les employeurs
+              s&apos;engagent à n&apos;utiliser les données des candidats que pour le recrutement.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>4. Traitement par l&apos;IA</h2>
           <p>
             Lorsque les fonctions d&apos;IA sont activées, le texte de votre CV et l&apos;offre d&apos;emploi que vous fournissez sont envoyés à
             notre fournisseur d&apos;IA (Anthropic), uniquement pour générer vos résultats. Selon les conditions commerciales du fournisseur, les
@@ -192,7 +240,7 @@ function BodyFr() {
         </section>
 
         <section>
-          <h2>4. Prestataires</h2>
+          <h2>5. Prestataires</h2>
           <ul>
             <li>Hébergement : Vercel (hébergement de l&apos;application et fonctions serveur).</li>
             <li>Base de données et authentification : Supabase (PostgreSQL).</li>
@@ -206,7 +254,7 @@ function BodyFr() {
         </section>
 
         <section>
-          <h2>5. Sécurité</h2>
+          <h2>6. Sécurité</h2>
           <ul>
             <li>Toutes les communications sont chiffrées en HTTPS.</li>
             <li>
@@ -218,7 +266,7 @@ function BodyFr() {
         </section>
 
         <section>
-          <h2>6. Cookies</h2>
+          <h2>7. Cookies</h2>
           <p>
             Nous utilisons uniquement des cookies essentiels pour maintenir votre connexion. Nos statistiques de visite (Vercel Web Analytics)
             n&apos;utilisent aucun cookie. Si nous ajoutons un jour des outils de mesure utilisant des cookies, nous mettrons cette politique à
@@ -227,7 +275,7 @@ function BodyFr() {
         </section>
 
         <section>
-          <h2>7. Vos droits</h2>
+          <h2>8. Vos droits</h2>
           <p>
             Vous pouvez accéder à vos données, les corriger, les exporter ou les supprimer. La plupart de ces actions sont disponibles directement
             dans votre tableau de bord ; pour toute autre demande, utilisez notre{" "}
@@ -239,7 +287,7 @@ function BodyFr() {
         </section>
 
         <section>
-          <h2>8. Modifications</h2>
+          <h2>9. Modifications</h2>
           <p>
             Nous pouvons mettre à jour cette politique. Toute modification importante sera indiquée sur cette page avec une nouvelle date de mise à
             jour.

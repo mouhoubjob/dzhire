@@ -64,6 +64,12 @@ create policy "analyses owner delete" on public.analyses for delete using (auth.
 
 -- contact_messages: no policies → only the server's service-role key can insert or read.
 
+-- Table privileges. Newer Supabase projects don't grant these automatically; RLS still restricts rows.
+-- contact_messages is written by the server's service-role key only, so signed-in users get no access to it.
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update, delete on public.saved_cvs, public.analyses to authenticated;
+grant all on public.saved_cvs, public.analyses, public.contact_messages to service_role;
+
 -- Keep updated_at current
 create or replace function public.touch_updated_at() returns trigger language plpgsql as $$
 begin

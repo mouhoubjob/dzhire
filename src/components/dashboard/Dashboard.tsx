@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import {
   BarChart3,
+  Bell,
   FileDown,
   FileSearch,
   FileText,
@@ -11,6 +12,7 @@ import {
   PenLine,
   ScanSearch,
   Trash2,
+  Video,
   Wand2,
   X,
 } from "lucide-react";
@@ -40,6 +42,7 @@ const T = {
       ["ATS Checker", "Score a CV"],
       ["CV Builder", "Write or edit"],
       ["CV Optimizer", "Tailor to a job"],
+      ["Video CV", "Your 60-second intro"],
     ],
     dashboard: "Dashboard",
     welcome: (n: string) => (n ? `Welcome, ${n}` : "Welcome back"),
@@ -64,6 +67,9 @@ const T = {
     deleteAccount: "Delete my account and data",
     report: "Analysis report",
     close: "Close",
+    requests: (n: number) => (n === 1 ? "1 employer wants to contact you" : `${n} employers want to contact you`),
+    requestsText: "Verified companies watched your video CV. Accept to share your contact details, or decline.",
+    seeRequests: "See requests",
   },
   fr: {
     confirmDel: "Supprimer définitivement cet élément ? Cette action est irréversible.",
@@ -76,6 +82,7 @@ const T = {
       ["Vérificateur ATS", "Noter un CV"],
       ["Créateur de CV", "Rédiger ou modifier"],
       ["Optimiseur de CV", "Adapter à une offre"],
+      ["CV vidéo", "Votre présentation de 60 s"],
     ],
     dashboard: "Tableau de bord",
     welcome: (n: string) => (n ? `Bienvenue, ${n}` : "Bon retour"),
@@ -100,6 +107,9 @@ const T = {
     deleteAccount: "Supprimer mon compte et mes données",
     report: "Rapport d'analyse",
     close: "Fermer",
+    requests: (n: number) => (n === 1 ? "1 employeur souhaite vous contacter" : `${n} employeurs souhaitent vous contacter`),
+    requestsText: "Des entreprises vérifiées ont regardé votre CV vidéo. Acceptez pour partager vos coordonnées, ou refusez.",
+    seeRequests: "Voir les demandes",
   },
 };
 
@@ -128,11 +138,13 @@ export function Dashboard({
   user,
   cvs: initialCvs,
   analyses: initialAnalyses,
+  pendingRequests = 0,
 }: {
   configured: boolean;
   user: { email: string; name: string } | null;
   cvs: SavedCvRow[];
   analyses: AnalysisRow[];
+  pendingRequests?: number;
 }) {
   const [cvs, setCvs] = useState(initialCvs);
   const [analyses, setAnalyses] = useState(initialAnalyses);
@@ -208,6 +220,7 @@ export function Dashboard({
     { href: t.href("/ats-checker"), icon: FileSearch, title: t.quick[0][0], text: t.quick[0][1] },
     { href: t.href("/cv-builder"), icon: PenLine, title: t.quick[1][0], text: t.quick[1][1] },
     { href: t.href("/cv-optimizer"), icon: Wand2, title: t.quick[2][0], text: t.quick[2][1] },
+    { href: t.href("/video-profile"), icon: Video, title: t.quick[3][0], text: t.quick[3][1] },
   ];
 
   return (
@@ -233,6 +246,23 @@ export function Dashboard({
         </p>
       )}
 
+      {pendingRequests > 0 && (
+        <Link
+          href={`${t.href("/video-profile")}#requests`}
+          className="mt-6 flex flex-wrap items-center gap-4 rounded-2xl border border-fresh/50 bg-fresh-50 p-5 transition hover:border-forest"
+        >
+          <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-forest text-white">
+            <Bell className="h-5 w-5" />
+            <span className="absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#F04438] px-1 text-xs font-bold">{pendingRequests}</span>
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-bold text-ink">{t.requests(pendingRequests)}</span>
+            <span className="text-sm text-muted">{t.requestsText}</span>
+          </span>
+          <span className="btn-primary px-4 text-sm">{t.seeRequests}</span>
+        </Link>
+      )}
+
       {/* Stats */}
       <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {[
@@ -252,7 +282,7 @@ export function Dashboard({
       </div>
 
       {/* Quick access */}
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {quick.map((q) => (
           <Link key={q.href} href={q.href} className="group card flex items-center gap-4 p-5 transition hover:-translate-y-0.5 hover:border-fresh/50 hover:shadow-lift">
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-fresh-50 text-forest transition group-hover:bg-forest group-hover:text-white">

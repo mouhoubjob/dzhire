@@ -20,6 +20,7 @@ const T = {
     close: "Close menu",
     main: "Main",
     switchTo: "Version française",
+    pending: (n: number) => `${n} new contact request${n === 1 ? "" : "s"}`,
   },
   fr: {
     dashboard: "Tableau de bord",
@@ -29,8 +30,19 @@ const T = {
     close: "Fermer le menu",
     main: "Principal",
     switchTo: "English version",
+    pending: (n: number) => `${n} nouvelle${n > 1 ? "s" : ""} demande${n > 1 ? "s" : ""} de contact`,
   },
 };
+
+/** Red badge with the number of contact requests waiting for an answer. */
+function PendingDot({ n, label }: { n: number; label: string }) {
+  return (
+    <span className="absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-full bg-[#F04438] px-1 text-[11px] font-bold text-white" title={label}>
+      {n > 9 ? "9+" : n}
+      <span className="sr-only">{label}</span>
+    </span>
+  );
+}
 
 /** Link to the same page in the other language. */
 function LangSwitch({ lang, path, label, className = "" }: { lang: Lang; path: string; label: string; className?: string }) {
@@ -67,13 +79,26 @@ export function Navbar() {
   useEffect(() => setOpen(false), [pathname]);
 
   const [signedIn, setSignedIn] = useState(false);
+  const [pending, setPending] = useState(0);
   useEffect(() => {
     const sb = getSupabaseBrowser();
     if (!sb) return;
-    sb.auth.getUser().then(({ data }) => setSignedIn(!!data.user));
-    const { data } = sb.auth.onAuthStateChange((_e, session) => setSignedIn(!!session));
+    // Contact requests waiting for the signed-in candidate's answer (a red dot on the account link).
+    const countPending = async (uid: string | undefined) => {
+      if (!uid) return setPending(0);
+      const { count } = await sb.from("contact_requests").select("id", { count: "exact", head: true }).eq("candidate_id", uid).eq("status", "pending");
+      setPending(count ?? 0);
+    };
+    sb.auth.getUser().then(({ data }) => {
+      setSignedIn(!!data.user);
+      countPending(data.user?.id);
+    });
+    const { data } = sb.auth.onAuthStateChange((_e, session) => {
+      setSignedIn(!!session);
+      if (!session) setPending(0);
+    });
     return () => data.subscription.unsubscribe();
-  }, []);
+  }, [pathname]);
   const account = signedIn ? { href: t.href("/dashboard"), label: t.dashboard } : { href: t.href("/login"), label: t.login };
 
   const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
@@ -88,7 +113,7 @@ export function Navbar() {
       <nav className="container-page flex h-16 items-center justify-between gap-4" aria-label={t.main}>
         <Logo lang={t.lang} />
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-1 xl:flex">
           {nav.map((item) => (
             <li key={item.href}>
               <Link
@@ -110,18 +135,22 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <LangSwitch lang={t.lang} path={path} label={t.switchTo} />
-          <Link href={account.href} className="btn-ghost whitespace-nowrap">
+          <Link href={account.href} className="btn-ghost relative whitespace-nowrap">
             {account.label}
+            {pending > 0 && <PendingDot n={pending} label={t.pending(pending)} />}
           </Link>
-          <Link href={t.href("/cv-optimizer")} className="btn-primary whitespace-nowrap">
-            <Sparkles className="h-4 w-4" aria-hidden />
-            {t.optimize}
-          </Link>
+          {/* The optimizer is already in the menu: the extra CTA only shows when there's room for it. */}
+          <span className="hidden 2xl:block">
+            <Link href={t.href("/cv-optimizer")} className="btn-primary whitespace-nowrap">
+              <Sparkles className="h-4 w-4" aria-hidden />
+              {t.optimize}
+            </Link>
+          </span>
         </div>
 
-        <div className="flex items-center gap-1 lg:hidden">
+        <div className="flex items-center gap-1 xl:hidden">
           <LangSwitch lang={t.lang} path={path} label={t.switchTo} />
           <button
             type="button"
@@ -142,7 +171,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="overflow-hidden border-t border-line bg-white lg:hidden"
+            className="overflow-hidden border-t border-line bg-white xl:hidden"
           >
             <ul className="container-page flex flex-col gap-1 py-4">
               {nav.map((item) => (
@@ -158,8 +187,9 @@ export function Navbar() {
                 </li>
               ))}
               <li className="mt-2 grid grid-cols-2 gap-2">
-                <Link href={account.href} className="btn-secondary text-center">
+                <Link href={account.href} className="btn-secondary relative text-center">
                   {account.label}
+                  {pending > 0 && <PendingDot n={pending} label={t.pending(pending)} />}
                 </Link>
                 <Link href={t.href("/cv-optimizer")} className="btn-primary text-center">
                   {t.optimize}
