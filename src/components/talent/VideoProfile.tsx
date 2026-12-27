@@ -16,6 +16,8 @@ import {
   type CandidateProfile,
   type ContactRequest,
 } from "@/lib/talent/types";
+import { CV_BUCKET } from "@/lib/talent/cv";
+import { CvPicker, type PendingCv } from "./CvPicker";
 import { VideoRecorder, type RecordedVideo } from "./VideoRecorder";
 
 const T = {
@@ -26,7 +28,8 @@ const T = {
     login: "Log in / Sign up",
     step1: "1. Your profile",
     step2: "2. Your 60-second video",
-    step3: "3. Visibility",
+    step3: "3. Your CV",
+    step4: "4. Visibility",
     fullName: "Full name",
     headline: "Job you're looking for",
     headlinePh: "e.g. Sales assistant, Electrician, Accountant",
@@ -45,7 +48,7 @@ const T = {
     confirmDelete: "Delete your video? Employers will no longer see your profile.",
     visibleOn: "Visible to verified employers",
     visibleOff: "Hidden — only you can see it",
-    visibleHint: "Only employers whose company DZHire has checked can watch your video. Your email and phone are never shown: an employer must send a request, and you decide.",
+    visibleHint: "Only employers whose company DZHire has checked can watch your video. Your email and phone are never listed on your profile: an employer must send a request, and you decide.",
     needVideo: "Add a video to make your profile visible.",
     save: "Save my profile",
     saving: "Saving…",
@@ -55,11 +58,15 @@ const T = {
     uploadFail: "The video upload failed. Check your connection and try again.",
     required: "Fill in your name and the job you're looking for.",
     deleted: "Video deleted",
+    uploadingCv: "Uploading CV…",
+    cvUploadFail: "The CV upload failed. Check your connection and try again.",
+    confirmDeleteCv: "Delete your CV? Employers will no longer be able to open it.",
+    cvDeleted: "CV deleted",
     requests: "Contact requests from employers",
     noRequests: "No requests yet. When a verified employer wants to contact you, it appears here.",
-    accept: "Share my contact",
+    accept: "Share my contact and CV",
     decline: "Decline",
-    accepted: "Accepted — they can see your email and phone",
+    accepted: "Accepted — they can see your email, phone and CV",
     declinedLabel: "Declined",
     answerFail: "Could not answer this request.",
     company: "Company",
@@ -71,7 +78,8 @@ const T = {
     login: "Connexion / Inscription",
     step1: "1. Votre profil",
     step2: "2. Votre vidéo de 60 secondes",
-    step3: "3. Visibilité",
+    step3: "3. Votre CV",
+    step4: "4. Visibilité",
     fullName: "Nom complet",
     headline: "Poste recherché",
     headlinePh: "ex. Vendeur, Électricien, Comptable",
@@ -90,7 +98,7 @@ const T = {
     confirmDelete: "Supprimer votre vidéo ? Les employeurs ne verront plus votre profil.",
     visibleOn: "Visible par les employeurs vérifiés",
     visibleOff: "Masqué — vous seul pouvez le voir",
-    visibleHint: "Seuls les employeurs dont DZHire a vérifié l'entreprise peuvent voir votre vidéo. Votre e-mail et votre téléphone ne sont jamais affichés : l'employeur doit envoyer une demande, et c'est vous qui décidez.",
+    visibleHint: "Seuls les employeurs dont DZHire a vérifié l'entreprise peuvent voir votre vidéo. Votre e-mail et votre téléphone ne sont jamais affichés sur votre profil : l'employeur doit envoyer une demande, et c'est vous qui décidez.",
     needVideo: "Ajoutez une vidéo pour rendre votre profil visible.",
     save: "Enregistrer mon profil",
     saving: "Enregistrement…",
@@ -100,11 +108,15 @@ const T = {
     uploadFail: "L'envoi de la vidéo a échoué. Vérifiez votre connexion et réessayez.",
     required: "Indiquez votre nom et le poste recherché.",
     deleted: "Vidéo supprimée",
+    uploadingCv: "Envoi du CV…",
+    cvUploadFail: "L'envoi du CV a échoué. Vérifiez votre connexion et réessayez.",
+    confirmDeleteCv: "Supprimer votre CV ? Les employeurs ne pourront plus l'ouvrir.",
+    cvDeleted: "CV supprimé",
     requests: "Demandes de contact des employeurs",
     noRequests: "Aucune demande pour l'instant. Lorsqu'un employeur vérifié souhaite vous contacter, elle apparaît ici.",
-    accept: "Partager mes coordonnées",
+    accept: "Partager mes coordonnées et mon CV",
     decline: "Refuser",
-    accepted: "Acceptée — l'employeur voit votre e-mail et votre téléphone",
+    accepted: "Acceptée — l'employeur voit votre e-mail, votre téléphone et votre CV",
     declinedLabel: "Refusée",
     answerFail: "Impossible de répondre à cette demande.",
     company: "Entreprise",
@@ -128,6 +140,8 @@ export function VideoProfile() {
   const [busy, setBusy] = useState<null | "saving" | "uploading" | "delete" | string>(null);
   const [requests, setRequests] = useState<Req[]>([]);
   const [recorderKey, setRecorderKey] = useState(0);
+  const [pendingCv, setPendingCv] = useState<PendingCv | null>(null);
+  const [cvPublic, setCvPublic] = useState(false);
 
   const load = useCallback(async () => {
     if (!sb) return;
@@ -144,6 +158,7 @@ export function VideoProfile() {
     const prof = p as CandidateProfile | null;
     setProfile(prof);
     setVisible(!!prof?.visible);
+    setCvPublic(!!prof?.cv_public);
     setForm({
       full_name: prof?.full_name ?? ((user.user_metadata?.full_name as string) || ""),
       headline: prof?.headline ?? "",
@@ -210,6 +225,13 @@ export function VideoProfile() {
     let videoPath = profile?.video_path ?? null;
     let seconds = profile?.video_seconds ?? null;
     const oldPath = videoPath;
+    const oldCv = profile?.cv_path ?? null;
+    let cvPath = oldCv;
+    // Don't leave orphan files behind if the profile row couldn't be written.
+    const dropNewFiles = async () => {
+      if (videoPath && videoPath !== oldPath) await sb.storage.from(VIDEO_BUCKET).remove([videoPath]);
+      if (cvPath && cvPath !== oldCv) await sb.storage.from(CV_BUCKET).remove([cvPath]);
+    };
     try {
       if (take) {
         setBusy("uploading");
@@ -221,6 +243,16 @@ export function VideoProfile() {
         }
         videoPath = path;
         seconds = take.seconds;
+      }
+      if (pendingCv) {
+        setBusy("uploadingCv");
+        const path = `${user.id}/cv-${Date.now()}.pdf`;
+        const { error } = await sb.storage.from(CV_BUCKET).upload(path, pendingCv.blob, { contentType: "application/pdf", upsert: false });
+        if (error) {
+          await dropNewFiles();
+          return toast.error(t.cvUploadFail);
+        }
+        cvPath = path;
       }
       setBusy("saving");
       const row = {
@@ -235,6 +267,8 @@ export function VideoProfile() {
         video_path: videoPath,
         video_seconds: seconds,
         visible: visible && !!videoPath,
+        cv_path: cvPath,
+        cv_public: cvPublic && !!cvPath,
       };
       const [{ data, error }, { error: cErr }] = await Promise.all([
         sb.from("candidate_profiles").upsert(row).select("*").single(),
@@ -242,6 +276,8 @@ export function VideoProfile() {
       ]);
       if (error || cErr) throw error || cErr;
       if (take && oldPath && oldPath !== videoPath) await sb.storage.from(VIDEO_BUCKET).remove([oldPath]);
+      if (oldCv && oldCv !== cvPath) await sb.storage.from(CV_BUCKET).remove([oldCv]);
+      setPendingCv(null);
       setProfile(data as CandidateProfile);
       setVisible((data as CandidateProfile).visible);
       if (take && videoPath) {
@@ -252,8 +288,7 @@ export function VideoProfile() {
       }
       toast.success(t.saved);
     } catch {
-      // Don't leave an orphan file behind if the profile row couldn't be written.
-      if (take && videoPath && videoPath !== oldPath) await sb.storage.from(VIDEO_BUCKET).remove([videoPath]);
+      await dropNewFiles();
       toast.error(t.saveFail);
     } finally {
       setBusy(null);
@@ -271,6 +306,18 @@ export function VideoProfile() {
     setVisible(false);
     setVideoUrl(null);
     toast.success(t.deleted);
+  };
+
+  const deleteCv = async () => {
+    if (!profile?.cv_path || !confirm(t.confirmDeleteCv)) return;
+    setBusy("deleteCv");
+    const { error } = await sb.from("candidate_profiles").update({ cv_path: null, cv_public: false }).eq("user_id", user.id);
+    if (!error) await sb.storage.from(CV_BUCKET).remove([profile.cv_path]);
+    setBusy(null);
+    if (error) return toast.error(t.saveFail);
+    setProfile({ ...profile, cv_path: null, cv_public: false });
+    setCvPublic(false);
+    toast.success(t.cvDeleted);
   };
 
   const answer = async (id: string, status: "accepted" | "declined") => {
@@ -352,9 +399,25 @@ export function VideoProfile() {
         </div>
       </section>
 
-      {/* Visibility + save */}
+      {/* CV */}
       <section className="card p-6 sm:p-8">
         <h2 className="text-xl font-bold">{t.step3}</h2>
+        <CvPicker
+          userId={user.id}
+          cvPath={profile?.cv_path ?? null}
+          pending={pendingCv}
+          onPending={setPendingCv}
+          consent={cvPublic}
+          onConsent={setCvPublic}
+          onDelete={deleteCv}
+          deleting={busy === "deleteCv"}
+          disabled={!!busy}
+        />
+      </section>
+
+      {/* Visibility + save */}
+      <section className="card p-6 sm:p-8">
+        <h2 className="text-xl font-bold">{t.step4}</h2>
         <label className={`mt-5 flex cursor-pointer items-center gap-3 ${!hasVideo ? "opacity-60" : ""}`}>
           <input
             type="checkbox"
@@ -371,8 +434,8 @@ export function VideoProfile() {
         </label>
         <p className="mt-2 text-sm text-muted">{hasVideo ? t.visibleHint : t.needVideo}</p>
         <button type="button" className="btn-primary mt-6" onClick={save} disabled={!!busy}>
-          {busy === "uploading" || busy === "saving" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-          {busy === "uploading" ? t.uploading : busy === "saving" ? t.saving : t.save}
+          {busy === "uploading" || busy === "uploadingCv" || busy === "saving" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
+          {busy === "uploading" ? t.uploading : busy === "uploadingCv" ? t.uploadingCv : busy === "saving" ? t.saving : t.save}
         </button>
       </section>
 

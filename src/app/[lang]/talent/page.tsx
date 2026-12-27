@@ -30,7 +30,7 @@ export default async function TalentPage({ params }: { params: Promise<{ lang: s
   const [{ data: candidates }, { data: shortlist }, { data: requests }] = await Promise.all([
     sb
       .from("candidate_profiles")
-      .select("user_id,full_name,headline,wilaya,experience_years,skills,languages,about,video_path,video_seconds,updated_at")
+      .select("user_id,full_name,headline,wilaya,experience_years,skills,languages,about,video_path,video_seconds,cv_path,cv_public,updated_at")
       .eq("visible", true)
       .not("video_path", "is", null)
       .neq("user_id", user.id)
@@ -46,8 +46,8 @@ export default async function TalentPage({ params }: { params: Promise<{ lang: s
       <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">{fr ? "Candidats en vidéo" : "Video candidates"}</h1>
       <p className="mt-2 max-w-2xl text-muted">
         {fr
-          ? "Regardez les présentations, présélectionnez les profils et envoyez une demande de contact. Les coordonnées s'affichent dès que le candidat accepte."
-          : "Watch the introductions, shortlist profiles and send a contact request. Contact details appear as soon as the candidate accepts."}
+          ? "Regardez les présentations, présélectionnez les profils et envoyez une demande de contact. Les coordonnées s'affichent dès que le candidat accepte. Le CV est visible directement si le candidat l'a autorisé, sinon après son accord."
+          : "Watch the introductions, shortlist profiles and send a contact request. Contact details appear as soon as the candidate accepts. The CV opens directly if the candidate allowed it, otherwise after they accept."}
       </p>
       <div className="mt-8">
         <TalentBrowser

@@ -6,7 +6,7 @@ DZHire is a Next.js 15 web app that helps job seekers:
 - **Check** a CV's ATS compatibility (`/ats-checker`): a transparent 0–100 score over 6 weighted categories.
 - **Optimize** a CV for a specific job description (`/cv-optimizer`): job-match report, keyword gap and — with an Anthropic API key — an AI rewrite that never invents experience.
 - **Save** CVs and analysis history in an account dashboard (`/dashboard`, needs Supabase).
-- **Video CV** (`/video-profile`): record a 60-second introduction in the browser (or upload one). It stays private until the candidate makes it visible.
+- **Video CV** (`/video-profile`): record a 60-second introduction in the browser (or upload one). It stays private until the candidate makes it visible. A PDF CV (uploaded or from the CV Builder) can be attached; employers open it directly only if the candidate agrees, otherwise after an accepted request.
 - **Employers** (`/employers`, `/talent`): companies register with their RC / NIF, are verified by the site owner (`/admin/employers`), then browse visible video profiles, shortlist them and send contact requests. Contact details are shared only after the candidate accepts. Needs Supabase and `supabase/talent.sql`.
 
 A free ATS CV template is served at `/templates/DZHire-ATS-CV-Template.docx` (regenerated on every build).
@@ -70,6 +70,7 @@ src/lib/cv/         CV data model, Word/PDF generators, formatting
 src/lib/supabase/   browser/server/admin clients
 supabase/schema.sql database tables + RLS policies
 supabase/talent.sql video profiles, employers, contact requests + private video bucket
+supabase/cv.sql     candidate PDF CVs: consent flag + private CV bucket
 scripts/            template generator and test scripts
 ```
 

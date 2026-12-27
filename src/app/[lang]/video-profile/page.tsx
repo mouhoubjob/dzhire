@@ -76,6 +76,7 @@ export default async function VideoProfilePage({ params }: Props) {
             <li>Votre vidéo est stockée de façon privée et n&apos;est jamais publique ni indexée par les moteurs de recherche.</li>
             <li>Seules les entreprises vérifiées par DZHire peuvent la regarder, et seulement si vous activez la visibilité.</li>
             <li>Votre e-mail et votre téléphone ne sont partagés qu&apos;avec les employeurs dont vous acceptez la demande.</li>
+            <li>Votre CV, si vous en ajoutez un, suit la même règle, sauf si vous autorisez les employeurs vérifiés à le voir directement.</li>
             <li>Vous pouvez masquer ou supprimer votre vidéo à tout moment.</li>
           </ul>
         </SeoBlock>
@@ -90,6 +91,7 @@ export default async function VideoProfilePage({ params }: Props) {
             <li>Your video is stored privately. It is never public and never indexed by search engines.</li>
             <li>Only companies verified by DZHire can watch it, and only while you keep your profile visible.</li>
             <li>Your email and phone are shared only with employers whose request you accept.</li>
+            <li>Your CV, if you add one, follows the same rule, unless you allow verified employers to see it directly.</li>
             <li>You can hide or delete your video at any time.</li>
           </ul>
         </SeoBlock>

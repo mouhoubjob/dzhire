@@ -20,6 +20,10 @@ export interface CandidateProfile {
   about: string | null;
   video_path: string | null;
   video_seconds: number | null;
+  /** PDF in the private CV bucket. */
+  cv_path: string | null;
+  /** Candidate agreed to show the CV before accepting a request. */
+  cv_public: boolean;
   visible: boolean;
   created_at: string;
   updated_at: string;

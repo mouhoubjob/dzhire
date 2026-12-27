@@ -11,8 +11,8 @@ const META = {
 };
 
 const HEAD = {
-  en: { legal: "Legal", updated: "Last updated: 26 December 2026" },
-  fr: { legal: "Mentions légales", updated: "Dernière mise à jour : 26 décembre 2026" },
+  en: { legal: "Legal", updated: "Last updated: 27 December 2026" },
+  fr: { legal: "Mentions légales", updated: "Dernière mise à jour : 27 décembre 2026" },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -39,7 +39,7 @@ function BodyEn() {
         <section>
           <p>
             Your CV contains sensitive personal information. This policy explains what DZHire collects, how it is processed and the choices you
-            have. In short: <strong>we never sell your data, we never use your CV to train AI models, and uploaded CV files are not stored. A video profile is kept privately and only shown to verified employers if you choose.</strong>
+            have. In short: <strong>we never sell your data, we never use your CV to train AI models, and CV files uploaded for analysis are not stored. A video profile, and the CV you may attach to it, are kept privately and only shown to verified employers if you choose.</strong>
           </p>
         </section>
 
@@ -88,7 +88,13 @@ function BodyEn() {
             <li>
               Your email and phone are never listed. An employer can send you a contact request; only if you accept can that employer see them.
             </li>
-            <li>You can hide your profile, delete your video, or delete your account (which deletes the video too) at any time.</li>
+            <li>
+              If you attach a <strong>CV</strong> to your profile, we store the PDF in private storage. While your profile is visible, an employer
+              can open it only after you accept their contact request, or directly if you ticked the box allowing verified employers to see it. Your
+              CV may itself contain your email, phone or address: those are then visible to any employer who can open it. You can change this choice
+              at any time, but an employer may already have downloaded a copy.
+            </li>
+            <li>You can hide your profile, delete your video or CV, or delete your account (which deletes both) at any time.</li>
             <li>
               If you register as an <strong>employer</strong>, we store your company details (name, RC or NIF number, sector, wilaya, phone,
               website) to verify it, and the shortlists and contact requests you create. Employers agree to use candidate data only for recruiting.
@@ -163,8 +169,8 @@ function BodyFr() {
             traitées et les choix dont vous disposez. En bref :{" "}
             <strong>
               nous ne vendons jamais vos données, nous n&apos;utilisons jamais votre CV pour entraîner des modèles d&apos;IA, et les CV
-              importés ne sont pas conservés. Un profil vidéo est stocké de façon privée et n&apos;est montré aux employeurs vérifiés que si vous
-              le choisissez.
+              importés pour analyse ne sont pas conservés. Un profil vidéo, et le CV que vous pouvez y joindre, sont stockés de façon privée et ne
+              sont montrés aux employeurs vérifiés que si vous le choisissez.
             </strong>
           </p>
         </section>
@@ -220,7 +226,14 @@ function BodyFr() {
               Votre e-mail et votre téléphone ne sont jamais affichés. Un employeur peut vous envoyer une demande de contact ; il ne les voit que si
               vous l&apos;acceptez.
             </li>
-            <li>Vous pouvez à tout moment masquer votre profil, supprimer votre vidéo ou supprimer votre compte (ce qui supprime aussi la vidéo).</li>
+            <li>
+              Si vous joignez un <strong>CV</strong> à votre profil, nous conservons le PDF dans un stockage privé. Tant que votre profil est
+              visible, un employeur ne peut l&apos;ouvrir qu&apos;après que vous avez accepté sa demande de contact, ou directement si vous avez coché la
+              case autorisant les employeurs vérifiés à le voir. Votre CV peut lui-même contenir votre e-mail, votre téléphone ou votre adresse :
+              ils sont alors visibles par tout employeur qui peut l&apos;ouvrir. Vous pouvez modifier ce choix à tout moment, mais un employeur peut
+              déjà en avoir téléchargé une copie.
+            </li>
+            <li>Vous pouvez à tout moment masquer votre profil, supprimer votre vidéo ou votre CV, ou supprimer votre compte (ce qui supprime les deux).</li>
             <li>
               Si vous vous inscrivez comme <strong>employeur</strong>, nous conservons les informations de votre entreprise (nom, numéro RC ou NIF,
               secteur, wilaya, téléphone, site web) pour la vérifier, ainsi que vos présélections et demandes de contact. Les employeurs

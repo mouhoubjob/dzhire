@@ -1,11 +1,12 @@
 "use client";
 
-import { Bookmark, BookmarkCheck, Briefcase, Loader2, Mail, MapPin, Phone, Play, Search, Send, X } from "lucide-react";
+import { Bookmark, BookmarkCheck, Briefcase, FileText, Loader2, Lock, Mail, MapPin, Phone, Play, Search, Send, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { getSupabaseBrowser } from "@/lib/supabase/client";
 import { useToast } from "@/components/ui/Toast";
 import { useT } from "@/i18n/LangProvider";
 import { WILAYAS, wilayaLabel } from "@/lib/talent/wilayas";
+import { openSignedCv } from "@/lib/talent/cv";
 import { SIGNED_URL_SECONDS, VIDEO_BUCKET, type CandidateProfile, type RequestStatus } from "@/lib/talent/types";
 
 const T = {
@@ -19,6 +20,11 @@ const T = {
     none: "No candidates match these filters yet.",
     years: (n: number) => (n === 0 ? "No experience yet" : `${n} year${n === 1 ? "" : "s"} of experience`),
     play: "Watch video",
+    video: "Video",
+    cv: "CV",
+    cvLocked: "Available once the candidate accepts your request",
+    cvNone: "This candidate hasn't added a CV",
+    cvFail: "This CV can't be opened right now.",
     videoFail: "This video can't be played right now.",
     save: "Shortlist",
     saved: "Shortlisted",
@@ -47,6 +53,11 @@ const T = {
     none: "Aucun candidat ne correspond encore à ces filtres.",
     years: (n: number) => (n === 0 ? "Pas encore d'expérience" : `${n} an${n > 1 ? "s" : ""} d'expérience`),
     play: "Voir la vidéo",
+    video: "Vidéo",
+    cv: "CV",
+    cvLocked: "Disponible dès que le candidat accepte votre demande",
+    cvNone: "Ce candidat n'a pas ajouté de CV",
+    cvFail: "Ce CV ne peut pas être ouvert pour le moment.",
     videoFail: "Cette vidéo ne peut pas être lue pour le moment.",
     save: "Présélectionner",
     saved: "Présélectionné",
@@ -69,7 +80,7 @@ const T = {
 
 export type TalentCandidate = Pick<
   CandidateProfile,
-  "user_id" | "full_name" | "headline" | "wilaya" | "experience_years" | "skills" | "languages" | "about" | "video_path" | "video_seconds" | "updated_at"
+  "user_id" | "full_name" | "headline" | "wilaya" | "experience_years" | "skills" | "languages" | "about" | "video_path" | "video_seconds" | "cv_path" | "cv_public" | "updated_at"
 >;
 
 export function TalentBrowser({
@@ -118,6 +129,14 @@ export function TalentBrowser({
     setBusy(null);
     if (!data?.signedUrl) return toast.error(t.videoFail);
     setPlaying({ name: c.full_name, url: data.signedUrl });
+  };
+
+  const openCv = async (c: TalentCandidate) => {
+    if (!c.cv_path) return;
+    setBusy("cv" + c.user_id);
+    const ok = await openSignedCv(sb, c.cv_path);
+    setBusy(null);
+    if (!ok) toast.error(t.cvFail);
   };
 
   const toggleSave = async (id: string) => {
@@ -199,6 +218,9 @@ export function TalentBrowser({
             const req = requests[c.user_id];
             const contact = contacts[c.user_id];
             const saved = shortlist.has(c.user_id);
+            // Display only: the storage policy (supabase/cv.sql) enforces the same rule.
+            const cvOpen = !!c.cv_path && (c.cv_public || req === "accepted");
+            const cvHint = !c.cv_path ? t.cvNone : cvOpen ? undefined : t.cvLocked;
             return (
               <article key={c.user_id} className="card flex flex-col p-5">
                 <button
@@ -214,6 +236,28 @@ export function TalentBrowser({
                     <span className="absolute right-2 bottom-2 rounded-md bg-black/50 px-2 py-0.5 text-xs font-semibold">0:{String(c.video_seconds).padStart(2, "0")}</span>
                   )}
                 </button>
+
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  <button type="button" className="btn-secondary px-3 text-sm" onClick={() => play(c)} disabled={!!busy}>
+                    <Play className="h-4 w-4" /> {t.video}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-secondary px-3 text-sm disabled:opacity-50"
+                    onClick={() => openCv(c)}
+                    disabled={!!busy || !cvOpen}
+                  >
+                    {busy === "cv" + c.user_id ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : c.cv_path && !cvOpen ? (
+                      <Lock className="h-4 w-4" />
+                    ) : (
+                      <FileText className="h-4 w-4" />
+                    )}{" "}
+                    {t.cv}
+                  </button>
+                </div>
+                {cvHint && <p className="mt-1.5 text-xs text-muted">CV : {cvHint}</p>}
 
                 <div className="mt-4 flex items-start justify-between gap-2">
                   <div className="min-w-0">

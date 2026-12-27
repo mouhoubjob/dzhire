@@ -1,6 +1,7 @@
 import { msg } from "@/lib/api-messages";
 import { json } from "@/lib/http";
 import { getSupabaseAdmin, getSupabaseServer } from "@/lib/supabase/server";
+import { CV_BUCKET } from "@/lib/talent/cv";
 import { VIDEO_BUCKET } from "@/lib/talent/types";
 
 export const runtime = "nodejs";
@@ -17,9 +18,11 @@ export async function POST(req: Request) {
   const admin = getSupabaseAdmin();
   if (!admin) return json({ error: msg(req, "deleteOff") }, 503);
 
-  // Video files aren't linked to the account by a foreign key: remove them explicitly.
-  const { data: files } = await admin.storage.from(VIDEO_BUCKET).list(user.id, { limit: 100 });
-  if (files?.length) await admin.storage.from(VIDEO_BUCKET).remove(files.map((f) => `${user.id}/${f.name}`));
+  // Video and CV files aren't linked to the account by a foreign key: remove them explicitly.
+  for (const bucket of [VIDEO_BUCKET, CV_BUCKET]) {
+    const { data: files } = await admin.storage.from(bucket).list(user.id, { limit: 100 });
+    if (files?.length) await admin.storage.from(bucket).remove(files.map((f) => `${user.id}/${f.name}`));
+  }
 
   await admin.from("analyses").delete().eq("user_id", user.id);
   await admin.from("saved_cvs").delete().eq("user_id", user.id);

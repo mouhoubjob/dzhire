@@ -66,7 +66,7 @@ export function newRequestEmail(p: { company: string; details: string; message: 
       title: `${p.company} souhaite vous contacter`,
       lines: [
         `Une entreprise vérifiée par DZHire a vu votre CV vidéo et vous a envoyé une demande de contact.${p.details ? ` (${p.details})` : ""}`,
-        "Votre e-mail et votre téléphone ne lui seront partagés que si vous acceptez.",
+        "Si vous acceptez, elle verra votre e-mail, votre téléphone et votre CV (si vous en avez ajouté un).",
       ],
       quote: p.message,
       button: "Voir la demande",
@@ -77,7 +77,7 @@ export function newRequestEmail(p: { company: string; details: string; message: 
       title: `شركة ${p.company} تريد التواصل معك`,
       lines: [
         `شركة موثّقة من طرف DZHire شاهدت فيديو التعريف الخاص بك وأرسلت لك طلب تواصل.${p.details ? ` (${p.details})` : ""}`,
-        "لن تظهر لها معلومات الاتصال الخاصة بك (البريد والهاتف) إلا إذا قبلت الطلب.",
+        "إذا قبلت الطلب، سترى الشركة بريدك وهاتفك وسيرتك الذاتية (إن أضفتها).",
       ],
       button: "عرض الطلب",
     },
@@ -100,7 +100,7 @@ export function acceptedEmail(p: { candidate: string; headline: string; url: str
       title: `${p.candidate} a accepté votre demande`,
       lines: [
         `${p.candidate}${p.headline ? ` (${p.headline})` : ""} a accepté de partager ses coordonnées avec votre entreprise.`,
-        "Ouvrez DZHire pour voir son e-mail et son téléphone, puis contactez-le pour un entretien.",
+        "Ouvrez DZHire pour voir son e-mail, son téléphone et son CV (s'il en a ajouté un), puis contactez-le pour un entretien.",
       ],
       button: "Voir les coordonnées",
     },
@@ -110,7 +110,7 @@ export function acceptedEmail(p: { candidate: string; headline: string; url: str
       title: `${p.candidate} قبل طلبك`,
       lines: [
         `وافق ${p.candidate}${p.headline ? ` (${p.headline})` : ""} على مشاركة معلومات الاتصال مع شركتك.`,
-        "افتح DZHire لرؤية بريده وهاتفه، ثم تواصل معه لتحديد موعد مقابلة.",
+        "افتح DZHire لرؤية بريده وهاتفه وسيرته الذاتية (إن أضافها)، ثم تواصل معه لتحديد موعد مقابلة.",
       ],
       button: "عرض معلومات الاتصال",
     },
