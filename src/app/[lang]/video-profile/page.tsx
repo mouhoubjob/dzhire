@@ -10,13 +10,13 @@ const META = {
   en: {
     title: "Video CV — Introduce Yourself to Employers in 60 Seconds",
     description:
-      "Record a free 60-second video introduction on DZHire and let verified Algerian employers discover you. Your video stays private until you choose to show it.",
+      "Record a free 60-second video introduction on DZHire and apply to jobs in Algeria with it. Only the companies you apply to can watch it.",
     og: "60-second video CV | DZHire",
   },
   fr: {
     title: "CV vidéo — Présentez-vous aux employeurs en 60 secondes",
     description:
-      "Enregistrez gratuitement une présentation vidéo de 60 secondes sur DZHire et laissez les employeurs algériens vérifiés vous découvrir. Votre vidéo reste privée tant que vous ne la rendez pas visible.",
+      "Enregistrez gratuitement une présentation vidéo de 60 secondes sur DZHire et postulez aux offres d'emploi en Algérie. Seules les entreprises auxquelles vous postulez peuvent la regarder.",
     og: "CV vidéo de 60 secondes | DZHire",
   },
 };
@@ -56,8 +56,8 @@ export default async function VideoProfilePage({ params }: Props) {
         }
         description={
           fr
-            ? "Un CV ne montre pas votre énergie ni votre façon de communiquer. Une courte vidéo, si. Enregistrez-la depuis votre téléphone : seuls les employeurs vérifiés peuvent la voir."
-            : "A CV can't show your energy or how you communicate. A short video can. Record it from your phone — only verified employers can watch it."
+            ? "Un CV ne montre pas votre énergie ni votre façon de communiquer. Une courte vidéo, si. Enregistrez-la depuis votre téléphone : seules les entreprises auxquelles vous postulez peuvent la voir."
+            : "A CV can't show your energy or how you communicate. A short video can. Record it from your phone — only the companies you apply to can watch it."
         }
       />
       <section className="container-page" aria-label={fr ? "Profil vidéo" : "Video profile"}>
@@ -74,10 +74,9 @@ export default async function VideoProfilePage({ params }: Props) {
           <h3>Votre vie privée d&apos;abord</h3>
           <ul>
             <li>Votre vidéo est stockée de façon privée et n&apos;est jamais publique ni indexée par les moteurs de recherche.</li>
-            <li>Seules les entreprises vérifiées par DZHire peuvent la regarder, et seulement si vous activez la visibilité.</li>
-            <li>Votre e-mail et votre téléphone ne sont partagés qu&apos;avec les employeurs dont vous acceptez la demande.</li>
-            <li>Votre CV, si vous en ajoutez un, suit la même règle, sauf si vous autorisez les employeurs vérifiés à le voir directement.</li>
-            <li>Vous pouvez masquer ou supprimer votre vidéo à tout moment.</li>
+            <li>Seules les entreprises vérifiées par DZHire peuvent la regarder, et seulement si vous postulez à leur offre.</li>
+            <li>Votre CV, votre e-mail et votre téléphone suivent la même règle.</li>
+            <li>Vous pouvez retirer une candidature ou supprimer votre vidéo à tout moment.</li>
           </ul>
         </SeoBlock>
       ) : (
@@ -89,10 +88,9 @@ export default async function VideoProfilePage({ params }: Props) {
           <h3>Your privacy first</h3>
           <ul>
             <li>Your video is stored privately. It is never public and never indexed by search engines.</li>
-            <li>Only companies verified by DZHire can watch it, and only while you keep your profile visible.</li>
-            <li>Your email and phone are shared only with employers whose request you accept.</li>
-            <li>Your CV, if you add one, follows the same rule, unless you allow verified employers to see it directly.</li>
-            <li>You can hide or delete your video at any time.</li>
+            <li>Only companies verified by DZHire can watch it, and only if you apply to their job.</li>
+            <li>Your CV, email and phone follow the same rule.</li>
+            <li>You can withdraw an application or delete your video at any time.</li>
           </ul>
         </SeoBlock>
       )}

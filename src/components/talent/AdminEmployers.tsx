@@ -8,7 +8,7 @@ import type { Employer, EmployerStatus } from "@/lib/talent/types";
 
 const T = {
   en: {
-    stats: ["Candidate profiles", "Visible with video", "Pending employers", "Approved employers"],
+    stats: ["Candidate profiles", "Ready to apply (video + CV)", "Pending employers", "Approved employers"],
     tabs: { pending: "Pending", approved: "Approved", rejected: "Rejected" } as Record<EmployerStatus, string>,
     none: "Nothing here.",
     approve: "Approve",
@@ -19,7 +19,7 @@ const T = {
     rc: "RC / NIF",
   },
   fr: {
-    stats: ["Profils candidats", "Visibles avec vidéo", "Employeurs en attente", "Employeurs approuvés"],
+    stats: ["Profils candidats", "Prêts à postuler (vidéo + CV)", "Employeurs en attente", "Employeurs approuvés"],
     tabs: { pending: "En attente", approved: "Approuvés", rejected: "Refusés" } as Record<EmployerStatus, string>,
     none: "Rien ici.",
     approve: "Approuver",
@@ -33,7 +33,7 @@ const T = {
 
 export type AdminEmployerRow = Employer & { email: string | null };
 
-export function AdminEmployers({ rows: initial, stats }: { rows: AdminEmployerRow[]; stats: { candidates: number; visible: number } }) {
+export function AdminEmployers({ rows: initial, stats }: { rows: AdminEmployerRow[]; stats: { candidates: number; ready: number } }) {
   const t = useT(T);
   const toast = useToast();
   const [rows, setRows] = useState(initial);
@@ -60,7 +60,7 @@ export function AdminEmployers({ rows: initial, stats }: { rows: AdminEmployerRo
   return (
     <div className="mt-8">
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {[stats.candidates, stats.visible, count("pending"), count("approved")].map((v, i) => (
+        {[stats.candidates, stats.ready, count("pending"), count("approved")].map((v, i) => (
           <div key={t.stats[i]} className="card p-5">
             <p className="font-display text-3xl font-extrabold tabular-nums">{v}</p>
             <p className="text-sm text-muted">{t.stats[i]}</p>

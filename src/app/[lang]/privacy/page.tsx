@@ -39,7 +39,7 @@ function BodyEn() {
         <section>
           <p>
             Your CV contains sensitive personal information. This policy explains what DZHire collects, how it is processed and the choices you
-            have. In short: <strong>we never sell your data, we never use your CV to train AI models, and CV files uploaded for analysis are not stored. A video profile, and the CV you may attach to it, are kept privately and only shown to verified employers if you choose.</strong>
+            have. In short: <strong>we never sell your data, we never use your CV to train AI models, and CV files uploaded for analysis are not stored. A video profile, and the CV you may attach to it, are kept privately and only shown to the companies whose jobs you apply to.</strong>
           </p>
         </section>
 
@@ -75,29 +75,24 @@ function BodyEn() {
         </section>
 
         <section>
-          <h2>3. Video profiles and employers</h2>
+          <h2>3. Video profiles, jobs and employers</h2>
           <ul>
             <li>
-              If you create a <strong>video profile</strong>, we store your 60-second video, your profile details and, if you add it, your phone
-              number. The video is kept in private storage: it is never public, never indexed by search engines and never used to train AI models.
+              If you create a <strong>video profile</strong>, we store your 60-second video, your profile details and, if you add them, your PDF CV and
+              phone number. The video is kept in private storage: it is never public, never indexed by search engines and never used to train AI models.
             </li>
             <li>
-              Your profile is hidden until you turn visibility on. While it is visible, only employers whose company DZHire has verified can watch
-              your video, through links that expire after a few minutes.
+              Your profile, video, CV, email and phone are never public and cannot be browsed by companies. When you <strong>apply to a job</strong>,
+              they are shared with the company that posted it, and with no other company. DZHire verifies companies before they can post jobs.
             </li>
             <li>
-              Your email and phone are never listed. An employer can send you a contact request; only if you accept can that employer see them.
+              The company sees the current version of your profile, through links that expire after a few minutes. If you withdraw your application,
+              it loses this access on DZHire, but it may already have noted your details or downloaded your CV.
             </li>
-            <li>
-              If you attach a <strong>CV</strong> to your profile, we store the PDF in private storage. While your profile is visible, an employer
-              can open it only after you accept their contact request, or directly if you ticked the box allowing verified employers to see it. Your
-              CV may itself contain your email, phone or address: those are then visible to any employer who can open it. You can change this choice
-              at any time, but an employer may already have downloaded a copy.
-            </li>
-            <li>You can hide your profile, delete your video or CV, or delete your account (which deletes both) at any time.</li>
+            <li>You can withdraw an application, delete your video or CV, or delete your account (which deletes all of them) at any time.</li>
             <li>
               If you register as an <strong>employer</strong>, we store your company details (name, RC or NIF number, sector, wilaya, phone,
-              website) to verify it, and the shortlists and contact requests you create. Employers agree to use candidate data only for recruiting.
+              website) to verify it, and the jobs you post. The company name and the jobs are public; the other details are not. Employers agree to use candidate data only for recruiting.
             </li>
           </ul>
         </section>
@@ -170,7 +165,7 @@ function BodyFr() {
             <strong>
               nous ne vendons jamais vos données, nous n&apos;utilisons jamais votre CV pour entraîner des modèles d&apos;IA, et les CV
               importés pour analyse ne sont pas conservés. Un profil vidéo, et le CV que vous pouvez y joindre, sont stockés de façon privée et ne
-              sont montrés aux employeurs vérifiés que si vous le choisissez.
+              sont montrés qu&apos;aux entreprises auxquelles vous postulez.
             </strong>
           </p>
         </section>
@@ -211,32 +206,29 @@ function BodyFr() {
         </section>
 
         <section>
-          <h2>3. Profils vidéo et employeurs</h2>
+          <h2>3. Profils vidéo, offres et employeurs</h2>
           <ul>
             <li>
               Si vous créez un <strong>profil vidéo</strong>, nous conservons votre vidéo de 60 secondes, les informations de votre profil et, si
-              vous l&apos;indiquez, votre numéro de téléphone. La vidéo est stockée de façon privée : elle n&apos;est jamais publique, jamais indexée
+              vous les ajoutez, votre CV en PDF et votre numéro de téléphone. La vidéo est stockée de façon privée : elle n&apos;est jamais publique, jamais indexée
               par les moteurs de recherche et jamais utilisée pour entraîner des modèles d&apos;IA.
             </li>
             <li>
-              Votre profil reste masqué tant que vous n&apos;activez pas la visibilité. Lorsqu&apos;il est visible, seuls les employeurs dont DZHire a
-              vérifié l&apos;entreprise peuvent regarder votre vidéo, via des liens qui expirent au bout de quelques minutes.
+              Votre profil, votre vidéo, votre CV, votre e-mail et votre téléphone ne sont jamais publics et les entreprises ne peuvent pas les
+              parcourir. Lorsque vous <strong>postulez à une offre</strong>, ils sont partagés avec l&apos;entreprise qui l&apos;a publiée, et avec aucune
+              autre. DZHire vérifie les entreprises avant qu&apos;elles puissent publier des offres.
             </li>
             <li>
-              Votre e-mail et votre téléphone ne sont jamais affichés. Un employeur peut vous envoyer une demande de contact ; il ne les voit que si
-              vous l&apos;acceptez.
+              L&apos;entreprise voit la version actuelle de votre profil, via des liens qui expirent au bout de quelques minutes. Si vous retirez votre
+              candidature, elle perd cet accès sur DZHire, mais elle peut déjà avoir noté vos coordonnées ou téléchargé votre CV.
             </li>
             <li>
-              Si vous joignez un <strong>CV</strong> à votre profil, nous conservons le PDF dans un stockage privé. Tant que votre profil est
-              visible, un employeur ne peut l&apos;ouvrir qu&apos;après que vous avez accepté sa demande de contact, ou directement si vous avez coché la
-              case autorisant les employeurs vérifiés à le voir. Votre CV peut lui-même contenir votre e-mail, votre téléphone ou votre adresse :
-              ils sont alors visibles par tout employeur qui peut l&apos;ouvrir. Vous pouvez modifier ce choix à tout moment, mais un employeur peut
-              déjà en avoir téléchargé une copie.
+              Vous pouvez à tout moment retirer une candidature, supprimer votre vidéo ou votre CV, ou supprimer votre compte (ce qui supprime le
+              tout).
             </li>
-            <li>Vous pouvez à tout moment masquer votre profil, supprimer votre vidéo ou votre CV, ou supprimer votre compte (ce qui supprime les deux).</li>
             <li>
               Si vous vous inscrivez comme <strong>employeur</strong>, nous conservons les informations de votre entreprise (nom, numéro RC ou NIF,
-              secteur, wilaya, téléphone, site web) pour la vérifier, ainsi que vos présélections et demandes de contact. Les employeurs
+              secteur, wilaya, téléphone, site web) pour la vérifier, ainsi que les offres que vous publiez. Le nom de l&apos;entreprise et les offres sont publics ; les autres informations ne le sont pas. Les employeurs
               s&apos;engagent à n&apos;utiliser les données des candidats que pour le recrutement.
             </li>
           </ul>

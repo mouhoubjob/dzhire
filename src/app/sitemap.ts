@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/ats-checker", 0.9, "monthly"],
     ["/cv-builder", 0.9, "monthly"],
     ["/cv-optimizer", 0.9, "monthly"],
+    ["/jobs", 0.9, "daily"],
     ["/video-profile", 0.8, "monthly"],
     ["/employers", 0.8, "monthly"],
     ["/about", 0.5, "yearly"],

@@ -1,4 +1,4 @@
-/** Video profiles & employer access. Tables and policies: supabase/talent.sql */
+/** Candidate profiles & companies. Tables and policies: supabase/talent.sql, cv.sql and jobs.sql */
 
 export const VIDEO_BUCKET = "candidate-videos";
 export const MAX_VIDEO_SECONDS = 60;
@@ -22,9 +22,6 @@ export interface CandidateProfile {
   video_seconds: number | null;
   /** PDF in the private CV bucket. */
   cv_path: string | null;
-  /** Candidate agreed to show the CV before accepting a request. */
-  cv_public: boolean;
-  visible: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -42,18 +39,6 @@ export interface Employer {
   status: EmployerStatus;
   created_at: string;
   reviewed_at: string | null;
-}
-
-export type RequestStatus = "pending" | "accepted" | "declined";
-
-export interface ContactRequest {
-  id: string;
-  employer_id: string;
-  candidate_id: string;
-  message: string;
-  status: RequestStatus;
-  created_at: string;
-  answered_at: string | null;
 }
 
 /** Splits a comma-separated field into a clean, de-duplicated list. */

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { AdminEmployers, type AdminEmployerRow } from "@/components/talent/AdminEmployers";
+import { AdminJobs, type AdminJobRow } from "@/components/jobs/AdminJobs";
 import { langFromParams, lp } from "@/i18n/config";
 import { isAdminEmail } from "@/lib/admin";
 import { getSupabaseAdmin, getSupabaseServer } from "@/lib/supabase/server";
@@ -21,10 +22,11 @@ export default async function AdminEmployersPage({ params }: { params: Promise<{
   // Anyone else gets a plain 404, so the page doesn't reveal that it exists.
   if (!isAdminEmail(user.email)) notFound();
 
-  const [{ data: employers }, { count: candidates }, { count: visible }] = await Promise.all([
+  const [{ data: employers }, { count: candidates }, { count: ready }, { data: jobs }] = await Promise.all([
     admin.from("employers").select("*").order("created_at", { ascending: false }).limit(300),
     admin.from("candidate_profiles").select("user_id", { count: "exact", head: true }),
-    admin.from("candidate_profiles").select("user_id", { count: "exact", head: true }).eq("visible", true).not("video_path", "is", null),
+    admin.from("candidate_profiles").select("user_id", { count: "exact", head: true }).not("video_path", "is", null).not("cv_path", "is", null),
+    admin.from("jobs").select("id,title,company_name,wilaya,status,hidden,description,created_at").order("created_at", { ascending: false }).limit(300),
   ]);
 
   const rows: AdminEmployerRow[] = await Promise.all(
@@ -37,8 +39,9 @@ export default async function AdminEmployersPage({ params }: { params: Promise<{
   return (
     <section className="container-page py-10 sm:py-14">
       <p className="text-sm font-semibold text-forest">Admin</p>
-      <h1 className="mt-1 text-3xl font-extrabold">{lang === "fr" ? "Vérification des employeurs" : "Employer verification"}</h1>
-      <AdminEmployers rows={rows} stats={{ candidates: candidates ?? 0, visible: visible ?? 0 }} />
+      <h1 className="mt-1 text-3xl font-extrabold">{lang === "fr" ? "Employeurs et offres" : "Employers and jobs"}</h1>
+      <AdminEmployers rows={rows} stats={{ candidates: candidates ?? 0, ready: ready ?? 0 }} />
+      <AdminJobs rows={(jobs ?? []) as AdminJobRow[]} />
     </section>
   );
 }

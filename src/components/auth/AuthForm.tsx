@@ -85,7 +85,7 @@ export function AuthForm({ initialMode = "signin" }: { initialMode?: Mode }) {
         const { data, error } = await sb.auth.signUp({
           email,
           password,
-          options: { data: { full_name: name }, emailRedirectTo: `${origin}/auth/callback?next=${dashboard}` },
+          options: { data: { full_name: name }, emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}` },
         });
         if (error) throw error;
         if (data.session) {

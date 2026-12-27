@@ -67,9 +67,9 @@ const T = {
     deleteAccount: "Delete my account and data",
     report: "Analysis report",
     close: "Close",
-    requests: (n: number) => (n === 1 ? "1 employer wants to contact you" : `${n} employers want to contact you`),
-    requestsText: "Verified companies watched your video CV. Accept to share your contact details and CV, or decline.",
-    seeRequests: "See requests",
+    requests: (n: number) => `${n} new application${n === 1 ? "" : "s"}`,
+    requestsText: "Candidates applied to your jobs. Watch their videos and answer them.",
+    seeRequests: "See applications",
   },
   fr: {
     confirmDel: "Supprimer définitivement cet élément ? Cette action est irréversible.",
@@ -107,9 +107,9 @@ const T = {
     deleteAccount: "Supprimer mon compte et mes données",
     report: "Rapport d'analyse",
     close: "Fermer",
-    requests: (n: number) => (n === 1 ? "1 employeur souhaite vous contacter" : `${n} employeurs souhaitent vous contacter`),
-    requestsText: "Des entreprises vérifiées ont regardé votre CV vidéo. Acceptez pour partager vos coordonnées et votre CV, ou refusez.",
-    seeRequests: "Voir les demandes",
+    requests: (n: number) => `${n} nouvelle${n > 1 ? "s" : ""} candidature${n > 1 ? "s" : ""}`,
+    requestsText: "Des candidats ont postulé à vos offres. Regardez leurs vidéos et répondez-leur.",
+    seeRequests: "Voir les candidatures",
   },
 };
 
@@ -138,13 +138,13 @@ export function Dashboard({
   user,
   cvs: initialCvs,
   analyses: initialAnalyses,
-  pendingRequests = 0,
+  newApplications = 0,
 }: {
   configured: boolean;
   user: { email: string; name: string } | null;
   cvs: SavedCvRow[];
   analyses: AnalysisRow[];
-  pendingRequests?: number;
+  newApplications?: number;
 }) {
   const [cvs, setCvs] = useState(initialCvs);
   const [analyses, setAnalyses] = useState(initialAnalyses);
@@ -246,17 +246,17 @@ export function Dashboard({
         </p>
       )}
 
-      {pendingRequests > 0 && (
+      {newApplications > 0 && (
         <Link
-          href={`${t.href("/video-profile")}#requests`}
+          href={t.href("/employers/jobs")}
           className="mt-6 flex flex-wrap items-center gap-4 rounded-2xl border border-fresh/50 bg-fresh-50 p-5 transition hover:border-forest"
         >
           <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-forest text-white">
             <Bell className="h-5 w-5" />
-            <span className="absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#F04438] px-1 text-xs font-bold">{pendingRequests}</span>
+            <span className="absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#F04438] px-1 text-xs font-bold">{newApplications}</span>
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block font-bold text-ink">{t.requests(pendingRequests)}</span>
+            <span className="block font-bold text-ink">{t.requests(newApplications)}</span>
             <span className="text-sm text-muted">{t.requestsText}</span>
           </span>
           <span className="btn-primary px-4 text-sm">{t.seeRequests}</span>

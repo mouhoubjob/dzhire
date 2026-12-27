@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Building2, Clock, PlayCircle, ShieldCheck } from "lucide-react";
+import { Building2, Megaphone, PlayCircle, ShieldCheck } from "lucide-react";
 import { EmployerSignup } from "@/components/talent/EmployerSignup";
 import { PageHero } from "@/components/ui/PageHero";
 import { alternates, langFromParams, lp } from "@/i18n/config";
@@ -10,13 +10,13 @@ const META = {
   en: {
     title: "For Employers — Meet Candidates Through 60-Second Videos",
     description:
-      "Hire faster in Algeria: watch 60-second video introductions from job seekers, filter by wilaya and experience, and contact the candidates you like. Verified companies only.",
+      "Hire faster in Algeria: post a job and receive applications with a 60-second video and a CV. Verified companies only.",
     og: "Hire with video profiles | DZHire for employers",
   },
   fr: {
     title: "Recruteurs — Découvrez les candidats en vidéo de 60 secondes",
     description:
-      "Recrutez plus vite en Algérie : regardez les présentations vidéo de 60 secondes des candidats, filtrez par wilaya et expérience, et contactez ceux qui vous intéressent. Entreprises vérifiées uniquement.",
+      "Recrutez plus vite en Algérie : publiez une offre et recevez des candidatures avec une vidéo de 60 secondes et un CV. Entreprises vérifiées uniquement.",
     og: "Recrutez avec les profils vidéo | DZHire recruteurs",
   },
 };
@@ -35,15 +35,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const STEPS = {
   en: [
     { icon: Building2, title: "Register your company", text: "Add your company name and commercial register (RC) or NIF number." },
-    { icon: ShieldCheck, title: "We verify it", text: "DZHire checks every company before it can see candidates — usually within 1–2 working days." },
-    { icon: PlayCircle, title: "Watch and shortlist", text: "Filter by job, wilaya and experience, watch 60-second videos and save the best profiles." },
-    { icon: Clock, title: "Contact in one click", text: "Send a request. When the candidate accepts, you get their email and phone." },
+    { icon: ShieldCheck, title: "We verify it", text: "DZHire checks every company before it can post jobs — usually within 1–2 working days." },
+    { icon: Megaphone, title: "Post your job", text: "Title, wilaya, contract and description: your job is online right away." },
+    { icon: PlayCircle, title: "Receive applications", text: "Watch the video, open the CV and call the candidate. Only you see your applications." },
   ],
   fr: [
     { icon: Building2, title: "Inscrivez votre entreprise", text: "Indiquez le nom de l'entreprise et son numéro de registre du commerce (RC) ou NIF." },
-    { icon: ShieldCheck, title: "Nous la vérifions", text: "DZHire vérifie chaque entreprise avant qu'elle voie les candidats — en général sous 1 à 2 jours ouvrables." },
-    { icon: PlayCircle, title: "Regardez et présélectionnez", text: "Filtrez par poste, wilaya et expérience, regardez les vidéos de 60 secondes et gardez les meilleurs profils." },
-    { icon: Clock, title: "Contactez en un clic", text: "Envoyez une demande. Dès que le candidat accepte, vous recevez son e-mail et son téléphone." },
+    { icon: ShieldCheck, title: "Nous la vérifions", text: "DZHire vérifie chaque entreprise avant qu'elle publie des offres — en général sous 1 à 2 jours ouvrables." },
+    { icon: Megaphone, title: "Publiez votre offre", text: "Intitulé, wilaya, contrat et description : votre offre est en ligne immédiatement." },
+    { icon: PlayCircle, title: "Recevez les candidatures", text: "Regardez la vidéo, ouvrez le CV et appelez le candidat. Vous seul voyez vos candidatures." },
   ],
 };
 

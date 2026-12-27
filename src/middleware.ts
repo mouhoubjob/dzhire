@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const AUTH_PATHS = /^(\/fr)?\/(dashboard|login|reset-password|video-profile|employers|talent|admin)(\/|$)|^\/api\/account\/|^\/auth\//;
+const AUTH_PATHS = /^(\/fr)?\/(dashboard|login|reset-password|video-profile|jobs|employers|talent|admin)(\/|$)|^\/api\/account\/|^\/auth\//;
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;

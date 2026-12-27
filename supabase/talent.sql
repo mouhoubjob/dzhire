@@ -1,5 +1,6 @@
 -- DZHire video profiles & employer access (run AFTER schema.sql).
 -- Supabase dashboard → SQL Editor → New query → paste this whole file → Run. Safe to run again.
+-- After running it again, also run cv.sql, jobs.sql and close-talent.sql: companies must only see their own applicants.
 --
 -- Model:
 --   * A job seeker records a 60-second video introduction and fills a short profile (candidate_profiles).

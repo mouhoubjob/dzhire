@@ -11,7 +11,7 @@ import { MAX_CV_BYTES, isPdf, openSignedCv } from "@/lib/talent/cv";
 
 const T = {
   en: {
-    intro: "Optional. Add a PDF, or pick a CV you saved in the CV Builder.",
+    intro: "Companies receive it when you apply. Add a PDF, or pick a CV you saved in the CV Builder.",
     current: "Your current CV",
     pending: "Ready — save your profile below to send it",
     view: "View",
@@ -24,15 +24,13 @@ const T = {
     choose: "Choose…",
     noSaved: "No CV saved in your account yet.",
     openBuilder: "Create one in the CV Builder",
-    consent: "I agree that verified employers can see my CV directly, including the contact details written in it.",
-    consentOff: "If you leave this unticked, an employer can open your CV only after you accept their contact request.",
     notPdf: "This file isn't a PDF.",
     tooBig: "This file is larger than 5 MB.",
     buildFail: "Could not prepare this CV. Please try again.",
     openFail: "Could not open the CV. Please try again.",
   },
   fr: {
-    intro: "Facultatif. Ajoutez un PDF ou choisissez un CV enregistré dans le Créateur de CV.",
+    intro: "Les entreprises le reçoivent quand vous postulez. Ajoutez un PDF ou choisissez un CV enregistré dans le Créateur de CV.",
     current: "Votre CV actuel",
     pending: "Prêt — enregistrez votre profil ci-dessous pour l'envoyer",
     view: "Voir",
@@ -45,8 +43,6 @@ const T = {
     choose: "Choisir…",
     noSaved: "Aucun CV enregistré dans votre compte pour l'instant.",
     openBuilder: "En créer un dans le Créateur de CV",
-    consent: "J'accepte que les employeurs vérifiés voient directement mon CV, y compris les coordonnées qui y figurent.",
-    consentOff: "Si vous ne cochez pas cette case, un employeur ne peut ouvrir votre CV qu'après que vous avez accepté sa demande de contact.",
     notPdf: "Ce fichier n'est pas un PDF.",
     tooBig: "Ce fichier dépasse 5 Mo.",
     buildFail: "Impossible de préparer ce CV. Veuillez réessayer.",
@@ -64,8 +60,6 @@ export function CvPicker({
   cvPath,
   pending,
   onPending,
-  consent,
-  onConsent,
   onDelete,
   deleting,
   disabled,
@@ -74,8 +68,6 @@ export function CvPicker({
   cvPath: string | null;
   pending: PendingCv | null;
   onPending: (cv: PendingCv | null) => void;
-  consent: boolean;
-  onConsent: (v: boolean) => void;
   onDelete: () => void;
   deleting: boolean;
   disabled: boolean;
@@ -194,22 +186,6 @@ export function CvPicker({
           )}
         </div>
       </div>
-
-      {hasCv && (
-        <div className="mt-6">
-          <label className="flex cursor-pointer items-start gap-3">
-            <input
-              type="checkbox"
-              className="mt-0.5 h-5 w-5 shrink-0 accent-[#145a45]"
-              checked={consent}
-              onChange={(e) => onConsent(e.target.checked)}
-              disabled={disabled}
-            />
-            <span className="font-semibold text-ink">{t.consent}</span>
-          </label>
-          <p className="mt-2 text-sm text-muted">{t.consentOff}</p>
-        </div>
-      )}
     </div>
   );
 }

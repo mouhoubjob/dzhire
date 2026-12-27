@@ -57,67 +57,54 @@ function layout(blocks: Block[], url: string, footer: string): string {
 const textOf = (blocks: Block[], url: string) =>
   blocks.map((b) => [b.title, ...b.lines, b.quote ? `« ${b.quote} »` : "", `${b.button}: ${url}`].filter(Boolean).join("\n")).join("\n\n———\n\n");
 
-/** To the candidate: a verified company wants to contact them. French + Arabic. */
-export function newRequestEmail(p: { company: string; details: string; message: string; url: string }) {
+/** To the company: someone applied to its job. French + Arabic. */
+export function newApplicationEmail(p: { candidate: string; headline: string; job: string; message: string; url: string }) {
   const blocks: Block[] = [
     {
       dir: "ltr",
       lang: "fr",
-      title: `${p.company} souhaite vous contacter`,
-      lines: [
-        `Une entreprise vérifiée par DZHire a vu votre CV vidéo et vous a envoyé une demande de contact.${p.details ? ` (${p.details})` : ""}`,
-        "Si vous acceptez, elle verra votre e-mail, votre téléphone et votre CV (si vous en avez ajouté un).",
-      ],
-      quote: p.message,
-      button: "Voir la demande",
+      title: `Nouvelle candidature : ${p.job}`,
+      lines: [`${p.candidate} (${p.headline}) a postulé à votre offre « ${p.job} ».`, "Ouvrez DZHire pour regarder sa vidéo, lire son CV et voir ses coordonnées."],
+      quote: p.message || undefined,
+      button: "Voir la candidature",
     },
     {
       dir: "rtl",
       lang: "ar",
-      title: `شركة ${p.company} تريد التواصل معك`,
-      lines: [
-        `شركة موثّقة من طرف DZHire شاهدت فيديو التعريف الخاص بك وأرسلت لك طلب تواصل.${p.details ? ` (${p.details})` : ""}`,
-        "إذا قبلت الطلب، سترى الشركة بريدك وهاتفك وسيرتك الذاتية (إن أضفتها).",
-      ],
+      title: `طلب توظيف جديد: ${p.job}`,
+      lines: [`تقدّم ${p.candidate} (${p.headline}) إلى عرض العمل «${p.job}».`, "افتح DZHire لمشاهدة الفيديو وقراءة السيرة الذاتية ورؤية معلومات الاتصال."],
       button: "عرض الطلب",
     },
   ];
-  const footer =
-    "Vous recevez cet e-mail car votre profil vidéo est visible sur DZHire. Vous pouvez le masquer à tout moment. · وصلتك هذه الرسالة لأن ملفك المرئي ظاهر على DZHire، ويمكنك إخفاؤه في أي وقت.";
+  const footer = "Vous recevez cet e-mail car vous avez publié une offre sur DZHire. · وصلتك هذه الرسالة لأنك نشرت عرض عمل على DZHire.";
   return {
-    subject: `${p.company} souhaite vous contacter · شركة تريد التواصل معك`,
+    subject: `Nouvelle candidature : ${p.job} · طلب توظيف جديد`,
     html: layout(blocks, p.url, footer),
     text: textOf(blocks, p.url) + `\n\n${footer}`,
   };
 }
 
-/** To the employer: the candidate accepted, contact details are now visible. French + Arabic. */
-export function acceptedEmail(p: { candidate: string; headline: string; url: string }) {
+/** To the candidate: the company accepted their application. French + Arabic. */
+export function applicationAcceptedEmail(p: { company: string; job: string; url: string }) {
   const blocks: Block[] = [
     {
       dir: "ltr",
       lang: "fr",
-      title: `${p.candidate} a accepté votre demande`,
-      lines: [
-        `${p.candidate}${p.headline ? ` (${p.headline})` : ""} a accepté de partager ses coordonnées avec votre entreprise.`,
-        "Ouvrez DZHire pour voir son e-mail, son téléphone et son CV (s'il en a ajouté un), puis contactez-le pour un entretien.",
-      ],
-      button: "Voir les coordonnées",
+      title: `${p.company} a accepté votre candidature`,
+      lines: [`Bonne nouvelle : votre candidature pour « ${p.job} » a été acceptée.`, "L'entreprise a votre e-mail et votre téléphone, et va vous contacter pour la suite."],
+      button: "Voir mes candidatures",
     },
     {
       dir: "rtl",
       lang: "ar",
-      title: `${p.candidate} قبل طلبك`,
-      lines: [
-        `وافق ${p.candidate}${p.headline ? ` (${p.headline})` : ""} على مشاركة معلومات الاتصال مع شركتك.`,
-        "افتح DZHire لرؤية بريده وهاتفه وسيرته الذاتية (إن أضافها)، ثم تواصل معه لتحديد موعد مقابلة.",
-      ],
-      button: "عرض معلومات الاتصال",
+      title: `شركة ${p.company} قبلت طلبك`,
+      lines: [`خبر سار: تم قبول طلبك لوظيفة «${p.job}».`, "لدى الشركة بريدك وهاتفك، وستتواصل معك لإكمال الخطوات."],
+      button: "عرض طلباتي",
     },
   ];
-  const footer = "DZHire · Recrutement par CV vidéo en Algérie · التوظيف عبر الفيديو في الجزائر";
+  const footer = "DZHire · Ne payez jamais pour obtenir un emploi. · لا تدفع أبدًا مالًا للحصول على وظيفة.";
   return {
-    subject: `${p.candidate} a accepté votre demande · قبل المترشح طلبك`,
+    subject: `${p.company} a accepté votre candidature · تم قبول طلبك`,
     html: layout(blocks, p.url, footer),
     text: textOf(blocks, p.url) + `\n\n${footer}`,
   };

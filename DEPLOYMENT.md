@@ -41,9 +41,9 @@ git push -u origin main
    - Redirect URLs: add `https://your-domain.com/auth/callback` (sign-up confirmation and password-reset links both go through it), plus `http://localhost:3000/auth/callback` for local testing and `https://*.vercel.app/auth/callback` while testing previews.
 5. **Authentication → Providers → Email**: keep "Confirm email" on. For production volume, set up custom SMTP (**Project Settings → Authentication → SMTP**) — Supabase's built-in mailer is rate-limited and meant for testing.
 6. Contact-form messages appear in **Table Editor → contact_messages**.
-7. **Video profiles & employers:** SQL Editor → New query → paste the whole content of `supabase/talent.sql` → **Run** (after `schema.sql`). It creates the `candidate_profiles`, `candidate_contacts`, `employers`, `shortlists` and `contact_requests` tables with RLS, and the **private** storage bucket `candidate-videos` (50 MB per file, video types only). Then run `supabase/cv.sql` the same way: it adds the candidate CV columns and the **private** bucket `candidate-cvs` (PDF, 5 MB). Run it **before** deploying the code that uses it, otherwise saving a profile and listing candidates fail.
-8. Set `ADMIN_EMAILS` (your own email, comma-separated for several) in Vercel. Signed in with that email, open **/admin/employers** to approve or reject companies. Until a company is approved it cannot see any candidate.
-9. **Email (Resend):** Supabase's built-in mailer only sends to project team members, 2 emails per hour. Create a free account at <https://resend.com>, add and verify your domain (3 DNS records at your registrar), create an API key with *Sending access*, then in Supabase → **Authentication → Emails → SMTP Settings** enable custom SMTP: host `smtp.resend.com`, port `465`, user `resend`, password = the API key, sender `noreply@your-domain`. Set the same key as `RESEND_API_KEY` in Vercel for contact-request notifications.
+7. **Video profiles & employers:** SQL Editor → New query → paste the whole content of `supabase/talent.sql` → **Run** (after `schema.sql`). It creates the `candidate_profiles`, `candidate_contacts`, `employers`, `shortlists` and `contact_requests` tables with RLS, and the **private** storage bucket `candidate-videos` (50 MB per file, video types only). Then run `supabase/cv.sql` the same way: it adds the candidate CV columns and the **private** bucket `candidate-cvs` (PDF, 5 MB). Run it **before** deploying the code that uses it, otherwise saving a profile fails. Then run `supabase/jobs.sql` (jobs and applications), deploy, and run `supabase/close-talent.sql` last: it removes the old access where every approved company saw every candidate. Running `talent.sql` or `cv.sql` again restores that access, so run `close-talent.sql` again after them.
+8. Set `ADMIN_EMAILS` (your own email, comma-separated for several) in Vercel. Signed in with that email, open **/admin/employers** to approve or reject companies. Until a company is approved it cannot post jobs. The same page hides an unsuitable job.
+9. **Email (Resend):** Supabase's built-in mailer only sends to project team members, 2 emails per hour. Create a free account at <https://resend.com>, add and verify your domain (3 DNS records at your registrar), create an API key with *Sending access*, then in Supabase → **Authentication → Emails → SMTP Settings** enable custom SMTP: host `smtp.resend.com`, port `465`, user `resend`, password = the API key, sender `noreply@your-domain`. Set the same key as `RESEND_API_KEY` in Vercel for application notifications.
 10. **Authentication → URL Configuration → Redirect URLs:** add `https://your-domain.com/**` (and `http://localhost:3000/**` for local tests). The confirmation and password-reset links carry a `?next=` parameter, which an exact `/auth/callback` entry doesn't match.
 11. On the Supabase free plan, Storage is limited to 1 GB (≈ 130 one-minute videos at the recorder's ~1 Mbps). Upgrade the plan before launch.
 
@@ -126,11 +126,11 @@ Optionally also add the site to Bing Webmaster Tools (it can import from Search 
 - [ ] Contact form row appears in `contact_messages`
 - [ ] `supabase/talent.sql` run; bucket `candidate-videos` exists and is **not** public
 - [ ] `supabase/cv.sql` run; bucket `candidate-cvs` exists and is **not** public
-- [ ] CV without consent: locked in `/talent` until the candidate accepts; with consent: opens directly
+- [ ] `supabase/jobs.sql` then `supabase/close-talent.sql` run
 - [ ] Video profile: record on a phone (Android Chrome and iPhone Safari), save, reload — the video plays
-- [ ] A second account registered as employer can't open `/talent` until approved in `/admin/employers`
-- [ ] `RESEND_API_KEY` set: sending a contact request emails the candidate; accepting it emails the employer
-- [ ] After approval: candidate visible → shows in `/talent`; hidden → disappears; contact details appear only after the candidate accepts
+- [ ] A second account registered as employer can't post a job until approved in `/admin/employers`
+- [ ] `RESEND_API_KEY` set: applying emails the company; accepting an application emails the candidate
+- [ ] An application is visible to the company that posted the job, not to another approved company; withdrawing it removes the access
 - [ ] Custom domain shows a valid HTTPS certificate
 - [ ] Search Console verified, sitemap submitted
 - [ ] Privacy policy, terms and contact details reviewed (ideally by a legal professional for your jurisdiction)

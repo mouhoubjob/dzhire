@@ -30,7 +30,7 @@ const T = {
     login: "Log in / Sign up",
     formTitle: "Company details",
     formLead:
-      "We check every company before it can see candidates. This protects job seekers from fake offers.",
+      "We check every company before it can post jobs. This protects job seekers from fake offers.",
     company: "Company name",
     rc: "Commercial register (RC) or NIF number",
     sector: "Sector",
@@ -45,17 +45,17 @@ const T = {
     sent: "Company submitted for verification",
     pendingTitle: "Verification in progress",
     pendingText:
-      "We're checking your company. You'll be able to browse candidate videos as soon as it's approved — usually within 1–2 working days.",
+      "We're checking your company. You'll be able to post jobs as soon as it's approved — usually within 1–2 working days.",
     approvedTitle: "Your company is verified",
     approvedText:
-      "You can browse candidate videos, shortlist profiles and send contact requests.",
-    browse: "Browse candidates",
+      "Post your jobs and receive applications with a video and a CV.",
+    browse: "My jobs and applications",
     rejectedTitle: "We couldn't verify your company",
     rejectedText:
       "Please contact us with a copy of your commercial register so we can review it again.",
     contact: "Contact us",
-    fromTalentTitle: "The candidate list is for verified companies only",
-    fromTalentText: (email: string) =>
+    fromJobsTitle: "This page is for verified companies only",
+    fromJobsText: (email: string) =>
       `You're signed in as ${email}, which isn't a verified company account. If you opened a link from an employer email, log out and sign in with the company's account.`,
     switchAccount: "Log out and switch account",
   },
@@ -68,7 +68,7 @@ const T = {
     login: "Connexion / Inscription",
     formTitle: "Informations sur l'entreprise",
     formLead:
-      "Nous vérifions chaque entreprise avant qu'elle puisse voir les candidats. Cela protège les candidats des fausses offres.",
+      "Nous vérifions chaque entreprise avant qu'elle puisse publier des offres. Cela protège les candidats des fausses offres.",
     company: "Nom de l'entreprise",
     rc: "Numéro de registre du commerce (RC) ou NIF",
     sector: "Secteur",
@@ -83,18 +83,18 @@ const T = {
     sent: "Entreprise envoyée pour vérification",
     pendingTitle: "Vérification en cours",
     pendingText:
-      "Nous vérifions votre entreprise. Vous pourrez consulter les vidéos des candidats dès son approbation — en général sous 1 à 2 jours ouvrables.",
+      "Nous vérifions votre entreprise. Vous pourrez publier des offres d'emploi dès son approbation — en général sous 1 à 2 jours ouvrables.",
     approvedTitle: "Votre entreprise est vérifiée",
     approvedText:
-      "Vous pouvez consulter les vidéos des candidats, les présélectionner et envoyer des demandes de contact.",
-    browse: "Voir les candidats",
+      "Publiez vos offres et recevez des candidatures avec vidéo et CV.",
+    browse: "Mes offres et candidatures",
     rejectedTitle: "Nous n'avons pas pu vérifier votre entreprise",
     rejectedText:
       "Contactez-nous avec une copie de votre registre du commerce afin que nous puissions le réexaminer.",
     contact: "Nous contacter",
-    fromTalentTitle:
-      "La liste des candidats est réservée aux entreprises vérifiées",
-    fromTalentText: (email: string) =>
+    fromJobsTitle:
+      "Cette page est réservée aux entreprises vérifiées",
+    fromJobsText: (email: string) =>
       `Vous êtes connecté avec ${email}, qui n'est pas un compte entreprise vérifié. Si vous avez ouvert un lien reçu par e-mail en tant qu'employeur, déconnectez-vous puis connectez-vous avec le compte de l'entreprise.`,
     switchAccount: "Se déconnecter et changer de compte",
   },
@@ -117,11 +117,11 @@ export function EmployerSignup() {
   const [employer, setEmployer] = useState<Employer | null>(null);
   const [form, setForm] = useState(empty);
   const [busy, setBusy] = useState(false);
-  const [fromTalent, setFromTalent] = useState(false);
+  const [fromJobs, setFromJobs] = useState(false);
 
   useEffect(() => {
-    setFromTalent(
-      new URLSearchParams(window.location.search).get("from") === "talent",
+    setFromJobs(
+      new URLSearchParams(window.location.search).get("from") === "jobs",
     );
     if (!sb) return;
     (async () => {
@@ -169,16 +169,16 @@ export function EmployerSignup() {
 
   const switchAccount = async () => {
     await sb.auth.signOut();
-    window.location.href = `${t.href("/login")}?next=${t.href("/talent")}`;
+    window.location.href = `${t.href("/login")}?next=${t.href("/employers/jobs")}`;
   };
-  // Signed in, sent here from the candidate list, but not an employer at all: explain instead of showing a bare form.
+  // Signed in, sent here from the jobs page, but not an employer at all: explain instead of showing a bare form.
   const notice =
-    fromTalent && !employer ? (
+    fromJobs && !employer ? (
       <div className="mx-auto mb-6 flex max-w-2xl gap-3 rounded-2xl border border-[#FEC84B]/60 bg-[#FFFAEB] p-5 text-sm text-[#93370D]">
         <Info className="mt-0.5 h-5 w-5 shrink-0" />
         <div>
-          <p className="font-bold">{t.fromTalentTitle}</p>
-          <p className="mt-1">{t.fromTalentText(user.email ?? "")}</p>
+          <p className="font-bold">{t.fromJobsTitle}</p>
+          <p className="mt-1">{t.fromJobsText(user.email ?? "")}</p>
           <button
             type="button"
             onClick={switchAccount}
@@ -217,7 +217,7 @@ export function EmployerSignup() {
               : t.rejectedText}
         </p>
         {s === "approved" && (
-          <Link href={t.href("/talent")} className="btn-primary mt-5">
+          <Link href={t.href("/employers/jobs")} className="btn-primary mt-5">
             {t.browse} <ArrowRight className="h-4 w-4" />
           </Link>
         )}

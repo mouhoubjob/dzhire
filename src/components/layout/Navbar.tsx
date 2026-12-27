@@ -20,7 +20,7 @@ const T = {
     close: "Close menu",
     main: "Main",
     switchTo: "Version française",
-    pending: (n: number) => `${n} new contact request${n === 1 ? "" : "s"}`,
+    pending: (n: number) => `${n} new application${n === 1 ? "" : "s"}`,
   },
   fr: {
     dashboard: "Tableau de bord",
@@ -30,11 +30,11 @@ const T = {
     close: "Fermer le menu",
     main: "Principal",
     switchTo: "English version",
-    pending: (n: number) => `${n} nouvelle${n > 1 ? "s" : ""} demande${n > 1 ? "s" : ""} de contact`,
+    pending: (n: number) => `${n} nouvelle${n > 1 ? "s" : ""} candidature${n > 1 ? "s" : ""}`,
   },
 };
 
-/** Red badge with the number of contact requests waiting for an answer. */
+/** Red badge with the number of applications waiting for the company's answer. */
 function PendingDot({ n, label }: { n: number; label: string }) {
   return (
     <span className="absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-full bg-[#F04438] px-1 text-[11px] font-bold text-white" title={label}>
@@ -83,10 +83,10 @@ export function Navbar() {
   useEffect(() => {
     const sb = getSupabaseBrowser();
     if (!sb) return;
-    // Contact requests waiting for the signed-in candidate's answer (a red dot on the account link).
+    // Applications waiting for the signed-in company's answer (a red dot on the account link).
     const countPending = async (uid: string | undefined) => {
       if (!uid) return setPending(0);
-      const { count } = await sb.from("contact_requests").select("id", { count: "exact", head: true }).eq("candidate_id", uid).eq("status", "pending");
+      const { count } = await sb.from("applications").select("id", { count: "exact", head: true }).eq("employer_id", uid).eq("status", "sent");
       setPending(count ?? 0);
     };
     sb.auth.getUser().then(({ data }) => {

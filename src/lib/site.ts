@@ -55,6 +55,7 @@ export const SITE_TEXT = {
 export const NAV = {
   en: [
     { href: "/", label: "Home" },
+    { href: "/jobs", label: "Jobs" },
     { href: "/ats-checker", label: "ATS Checker" },
     { href: "/cv-builder", label: "CV Builder" },
     { href: "/cv-optimizer", label: "CV Optimizer" },
@@ -63,6 +64,7 @@ export const NAV = {
   ],
   fr: [
     { href: "/", label: "Accueil" },
+    { href: "/jobs", label: "Emplois" },
     { href: "/ats-checker", label: "Vérificateur ATS" },
     { href: "/cv-builder", label: "Créateur de CV" },
     { href: "/cv-optimizer", label: "Optimiseur de CV" },

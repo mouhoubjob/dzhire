@@ -22,11 +22,11 @@ export default async function DashboardPage({ params }: { params: Promise<{ lang
   } = await sb.auth.getUser();
   if (!user) redirect(`${lp(lang, "/login")}?next=${lp(lang, "/dashboard")}`);
 
-  const [{ data: cvs }, { data: analyses }, { count: pendingRequests }] = await Promise.all([
+  const [{ data: cvs }, { data: analyses }, { count: newApplications }] = await Promise.all([
     sb.from("saved_cvs").select("id,title,data,created_at,updated_at").order("updated_at", { ascending: false }).limit(50),
     sb.from("analyses").select("id,kind,title,score,match_score,report,optimized_cv,created_at").order("created_at", { ascending: false }).limit(100),
-    // Video profiles: contact requests waiting for this user's answer (0 if talent.sql isn't installed).
-    sb.from("contact_requests").select("id", { count: "exact", head: true }).eq("candidate_id", user.id).eq("status", "pending"),
+    // Companies: applications waiting for an answer (0 if jobs.sql isn't installed).
+    sb.from("applications").select("id", { count: "exact", head: true }).eq("employer_id", user.id).eq("status", "sent"),
   ]);
 
   return (
@@ -35,7 +35,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ lang
       user={{ email: user.email ?? "", name: (user.user_metadata?.full_name as string) || "" }}
       cvs={(cvs ?? []) as SavedCvRow[]}
       analyses={(analyses ?? []) as AnalysisRow[]}
-      pendingRequests={pendingRequests ?? 0}
+      newApplications={newApplications ?? 0}
     />
   );
 }
