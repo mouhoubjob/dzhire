@@ -7,9 +7,9 @@ import type { Lang } from "@/i18n/config";
 /* ------------------------------------------------------------------ */
 
 const SECTION_LABELS_FR: Record<string, string> = {
-  summary: "Profil professionnel",
+  summary: "Profil",
   experience: "Expérience professionnelle",
-  education: "Formation",
+  education: "Éducation",
   skills: "Compétences",
   certifications: "Certifications",
   languages: "Langues",

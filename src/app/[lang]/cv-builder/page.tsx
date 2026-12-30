@@ -89,7 +89,7 @@ export default async function CvBuilderPage({ params }: Props) {
           </p>
           <h3>Qu&apos;est-ce qui rend un CV compatible ATS ?</h3>
           <ul>
-            <li>Des rubriques standard comme Profil professionnel, Expérience professionnelle, Formation et Compétences.</li>
+            <li>Des rubriques standard comme Profil, Expérience professionnelle, Éducation et Compétences.</li>
             <li>Pas de zones de texte, d&apos;images, d&apos;icônes ni de tableaux sur plusieurs colonnes qui perturbent la lecture.</li>
             <li>Des dates dans un format cohérent, par exemple « Mars 2021 – Aujourd&apos;hui ».</li>
             <li>Les mots-clés de l&apos;offre d&apos;emploi, utilisés naturellement dans votre profil, vos compétences et vos réalisations.</li>

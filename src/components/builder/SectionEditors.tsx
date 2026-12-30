@@ -30,7 +30,7 @@ const T = {
   },
   fr: {
     up: "Monter", down: "Descendre", del: "Supprimer",
-    fullName: "Nom complet", title: "Titre professionnel", titlePh: "ex. l'intitulé du poste visé", email: "E-mail", phone: "Téléphone",
+    fullName: "Nom complet", title: "Titre professionnel", titlePh: "ex. votre poste cible", email: "E-mail", phone: "Téléphone",
     location: "Localisation", locationPh: "Ville, Pays", linkedinPh: "linkedin.com/in/vous", website: "Site web / portfolio",
     summary: "Profil", summaryPh: "3 à 4 lignes : votre titre, vos années d'expérience, vos compétences clés et une réalisation chiffrée.",
     summaryHint: (n: number) => `${n} mots — visez 40 à 80.`,
@@ -40,7 +40,7 @@ const T = {
     removeAch: "Retirer la réalisation", addAch: "+ Ajouter une réalisation", addExp: "Ajouter une expérience",
     eduN: (i: number) => `Formation ${i}`, degree: "Diplôme / qualification", school: "École / université",
     details: "Détails (facultatif)", addEdu: "Ajouter une formation",
-    prof: "Compétences professionnelles", profHint: "Compétences métier et savoir-être, ex. gestion de projet, négociation, management d'équipe.",
+    prof: "Compétences personnelles", profHint: "Savoir-être et qualités utiles au travail, ex. organisation, communication, travail en équipe.",
     tech: "Compétences techniques", techHint: "Outils, logiciels et méthodes techniques, ex. SQL, Power BI, AutoCAD, Python.",
     skillsTip: "Conseil : listez 8 à 15 compétences au total, présentes dans les offres que vous visez.",
     remove: (s: string) => `Retirer ${s}`, addLabel: (s: string) => `Ajouter : ${s}`, skillsPh: "Ajoutez des compétences, séparées par des virgules", add: "Ajouter",

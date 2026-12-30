@@ -1,13 +1,13 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { CheckCircle2, Sparkles, Target, TrendingUp } from "lucide-react";
+import { CheckCircle2, Sparkles, Target, TrendingUp, UserRound } from "lucide-react";
 import { Bar, ScoreRing } from "@/components/ui/motion";
 import { useT } from "@/i18n/LangProvider";
 
 const T = {
-  en: { score: "ATS score", after: "+31 after optimization", rewrite: "AI rewrite applied", bullets: "5 bullets strengthened", match: "Job match", kw: "Keywords", exp: "Experience", skills: "Skills", matched: "18 of 21 keywords matched", ab: "A/B Testing" },
-  fr: { score: "Score ATS", after: "+31 après optimisation", rewrite: "Reformulation IA appliquée", bullets: "5 réalisations renforcées", match: "Correspondance", kw: "Mots-clés", exp: "Expérience", skills: "Compétences", matched: "18 mots-clés sur 21 trouvés", ab: "Tests A/B" },
+  en: { score: "ATS score", after: "+31 after optimization", rewrite: "AI rewrite applied", bullets: "5 bullets strengthened", match: "Job match", kw: "Keywords", exp: "Experience", skills: "Skills", matched: "18 of 21 keywords matched", chips: ["Organization", "Teamwork", "Excel", "Languages"] },
+  fr: { score: "Score ATS", after: "+31 après optimisation", rewrite: "Reformulation IA appliquée", bullets: "5 réalisations renforcées", match: "Correspondance", kw: "Mots-clés", exp: "Expérience", skills: "Compétences", matched: "18 mots-clés sur 21 trouvés", chips: ["Organisation", "Travail en équipe", "Excel", "Langues"] },
 };
 
 const float = (reduce: boolean | null, d = 0) =>
@@ -30,7 +30,7 @@ export function HeroVisual() {
       >
         <div className="flex items-center gap-3">
           <div className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-forest to-fresh font-display text-sm font-bold text-white">
-            AB
+            <UserRound className="h-6 w-6" />
           </div>
           <div>
             <div className="h-3 w-32 rounded-full bg-ink/85" />
@@ -60,7 +60,7 @@ export function HeroVisual() {
           </div>
         ))}
         <div className="mt-6 flex flex-wrap gap-1.5">
-          {["SQL", "Power BI", "Python", t.ab].map((k, i) => (
+          {t.chips.map((k, i) => (
             <motion.span
               key={k}
               initial={{ opacity: 0, scale: 0.8 }}

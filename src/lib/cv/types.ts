@@ -98,15 +98,18 @@ export const SECTION_TITLES: Record<Lang, Record<SectionKey, string>> = {
     custom: "Additional Information",
   },
   fr: {
-    summary: "Profil professionnel",
+    summary: "Profil",
     experience: "Expérience professionnelle",
-    education: "Formation",
+    education: "Éducation",
     skills: "Compétences",
-    certifications: "Certifications",
+    certifications: "Certificats",
     languages: "Langues",
     custom: "Informations complémentaires",
   },
 };
+
+/** French titles used before 30 December 2026: still in saved CVs, and still recognised as standard. */
+export const OLD_FR_TITLES: Partial<Record<SectionKey, string>> = { summary: "Profil professionnel", education: "Formation", certifications: "Certifications" };
 
 /** English titles (kept for existing imports). */
 export const DEFAULT_TITLES = SECTION_TITLES.en;
@@ -124,7 +127,7 @@ export const CV_LABELS = {
     document: "Curriculum Vitae",
   },
   fr: {
-    professionalSkills: "Compétences professionnelles",
+    professionalSkills: "Compétences personnelles",
     technicalSkills: "Compétences techniques",
     present: "Aujourd'hui",
     colon: " :",

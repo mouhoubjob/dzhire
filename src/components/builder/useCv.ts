@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CVData } from "@/lib/cv/types";
-import { templateCV } from "@/lib/cv/sample";
+import { cvToOpen } from "@/lib/cv/models";
 import { useLang } from "@/i18n/LangProvider";
 
 const KEY = "dzhire.cv.v1";
@@ -27,8 +27,7 @@ export function useCv() {
   const lang = useLang();
 
   useEffect(() => {
-    // First visit: start from the anonymous, placeholder-guided template in the page's language.
-    setCvState(load() ?? templateCV(lang));
+    setCvState(cvToOpen(load(), lang));
   }, [lang]);
 
   const persist = useCallback((data: CVData) => {

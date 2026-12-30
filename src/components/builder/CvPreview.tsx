@@ -1,12 +1,32 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import type { CVData } from "@/lib/cv/types";
 import { cvLabels } from "@/lib/cv/types";
 import { contactLine, dateRange, eduMeta, expMeta, skillGroups } from "@/lib/cv/format";
+
+/** Width the page is laid out at, so its lines and its length match the exported A4 page. */
+const PAGE_WIDTH = 720;
+/** Narrower than this (phones), a scaled page would be unreadable: the text keeps its size and the page grows. */
+const MIN_SCALED = 480;
 
 /** Live A4-style preview. Mirrors the Word/PDF export layout (single column, standard headings). */
 export function CvPreview({ cv }: { cv: CVData }) {
   const p = cv.personal;
   const contact = contactLine(cv);
   const L = cvLabels(cv);
+  const frame = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState<number | null>(null);
+
+  useEffect(() => {
+    const el = frame.current;
+    if (!el) return;
+    const fit = () => setScale(el.clientWidth >= MIN_SCALED ? Math.min(1, el.clientWidth / PAGE_WIDTH) : null);
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    fit();
+    return () => ro.disconnect();
+  }, []);
 
   const Heading = ({ children }: { children: React.ReactNode }) => (
     <h2 className="mt-5 mb-2 border-b-[1.5px] border-black pb-1 font-sans text-[12.5px] font-bold tracking-[0.06em] text-black uppercase">
@@ -15,10 +35,11 @@ export function CvPreview({ cv }: { cv: CVData }) {
   );
 
   return (
+    <div ref={frame} className="w-full">
     <article
       id="cv-print"
-      className="mx-auto aspect-[210/297] w-full max-w-[720px] overflow-hidden bg-white px-[7%] py-[6%] font-sans text-[11.5px] leading-[1.5] text-ink shadow-lift ring-1 ring-line sm:text-[12px]"
-      style={{ fontFamily: "Calibri, Carlito, var(--font-inter), sans-serif" }}
+      className="mx-auto aspect-[210/297] w-full max-w-[720px] bg-white px-[7%] py-[6%] font-sans text-[11.5px] leading-[1.5] text-ink shadow-lift ring-1 ring-line sm:text-[12px]"
+      style={{ fontFamily: "Calibri, Carlito, var(--font-inter), sans-serif", ...(scale ? { width: PAGE_WIDTH, zoom: scale } : {}) }}
       aria-label={cv.lang === "fr" ? "Aperçu du CV" : "CV preview"}
       lang={cv.lang === "fr" ? "fr" : "en"}
     >
@@ -119,5 +140,6 @@ export function CvPreview({ cv }: { cv: CVData }) {
         }
       })}
     </article>
+    </div>
   );
 }

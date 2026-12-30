@@ -4,7 +4,7 @@ import { contactLine, dateRange, eduMeta, expMeta, skillGroups } from "./format"
 
 /**
  * Builds a text-based (selectable, ATS-readable) A4 PDF with jsPDF.
- * Uses the built-in Helvetica font, so characters outside Latin-1 are transliterated.
+ * Uses the built-in Helvetica font, so only characters outside Latin-1 are transliterated (French accents are kept).
  */
 export async function cvToPdfBlob(cv: CVData): Promise<Blob> {
   const { jsPDF } = await import("jspdf");
@@ -19,14 +19,22 @@ export async function cvToPdfBlob(cv: CVData): Promise<Blob> {
   const INK: [number, number, number] = [24, 42, 36];
   const MUTED: [number, number, number] = [74, 90, 83];
 
+  /** Line height: chosen so that a CV takes the same room here as in the Word file. */
+  const LINE = 1.225;
+
   const clean = (s: string) =>
     s
       .replace(/[–—]/g, "-")
       .replace(/[“”]/g, '"')
       .replace(/[‘’]/g, "'")
       .replace(/•/g, "-")
-      .normalize("NFKD")
-      .replace(/[^\x00-\xFF]/g, "");
+      .replace(/…/g, "...")
+      .replace(/œ/g, "oe")
+      .replace(/Œ/g, "OE")
+      .replace(/€/g, "EUR")
+      // The font has é, à, ç…: only characters outside it are reduced to a plain letter.
+      .normalize("NFC")
+      .replace(/[^\x00-\xFF]/g, (ch) => ch.normalize("NFKD").replace(/[^\x00-\xFF]/g, ""));
 
   const ensure = (h: number) => {
     if (y + h > H - M) {
@@ -45,7 +53,7 @@ export async function cvToPdfBlob(cv: CVData): Promise<Blob> {
     doc.setTextColor(...(opts.color ?? INK));
     const indent = opts.indent ?? 0;
     const lines = doc.splitTextToSize(clean(s), CW - indent) as string[];
-    const lh = size * 1.35;
+    const lh = size * LINE;
     for (const line of lines) {
       ensure(lh);
       doc.text(line, M + indent, y + size);
@@ -93,10 +101,10 @@ export async function cvToPdfBlob(cv: CVData): Promise<Blob> {
     doc.setTextColor(...INK);
     const lines = doc.splitTextToSize(clean(s), CW - 14) as string[];
     lines.forEach((line, i) => {
-      ensure(size * 1.35);
+      ensure(size * LINE);
       if (i === 0) doc.text("-", M + 2, y + size);
       doc.text(line, M + 14, y + size);
-      y += size * 1.35;
+      y += size * LINE;
     });
     y += 1.5;
   };

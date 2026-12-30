@@ -22,6 +22,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { CVData, SectionKey } from "@/lib/cv/types";
 import { SECTION_TITLES } from "@/lib/cv/types";
+import { putInLanguage } from "@/lib/cv/models";
 import { emptyCV, sampleCV, templateCV, uid } from "@/lib/cv/sample";
 import { cvToText, fileBaseName } from "@/lib/cv/format";
 import { downloadBlob } from "@/lib/download";
@@ -212,18 +213,8 @@ export function CvBuilder() {
   const TITLES = SECTION_TITLES[cvLang];
   const missingStandard = STANDARD.filter((k) => !cv.sections.some((s) => s.type === k));
 
-  /** Switches the CV's own language; renames headings that still use the other language's standard title. */
-  const setCvLang = (next: "en" | "fr") =>
-    update((d) => {
-      const from = SECTION_TITLES[d.lang === "fr" ? "fr" : "en"];
-      return {
-        ...d,
-        lang: next,
-        sections: d.sections.map((s) =>
-          s.type !== "custom" && s.title.trim().toLowerCase() === from[s.type].toLowerCase() ? { ...s, title: SECTION_TITLES[next][s.type] } : s,
-        ),
-      };
-    });
+  /** Switches the CV's own language: model text and standard headings are translated, the person's text stays. */
+  const setCvLang = (next: "en" | "fr") => update((d) => putInLanguage(d, next));
 
   const exportDocx = async () => {
     setBusy("docx");
