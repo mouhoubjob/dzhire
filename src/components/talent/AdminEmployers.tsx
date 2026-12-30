@@ -16,6 +16,8 @@ const T = {
     reset: "Back to pending",
     fail: "Update failed.",
     done: "Updated",
+    told: "Approved — the company got an email",
+    notTold: "Approved, but the email could not be sent: call the company.",
     rc: "RC / NIF",
   },
   fr: {
@@ -27,6 +29,8 @@ const T = {
     reset: "Remettre en attente",
     fail: "La mise à jour a échoué.",
     done: "Mis à jour",
+    told: "Approuvée — l'entreprise a reçu un e-mail",
+    notTold: "Approuvée, mais l'e-mail n'est pas parti : appelez l'entreprise.",
     rc: "RC / NIF",
   },
 };
@@ -50,7 +54,9 @@ export function AdminEmployers({ rows: initial, stats }: { rows: AdminEmployerRo
     setBusy(null);
     if (!res.ok) return toast.error(t.fail);
     setRows((rs) => rs.map((r) => (r.user_id === userId ? { ...r, status } : r)));
-    toast.success(t.done);
+    const { emailed } = (await res.json()) as { emailed: boolean | null };
+    if (emailed === false) toast.error(t.notTold);
+    else toast.success(emailed ? t.told : t.done);
   };
 
   const count = (s: EmployerStatus) => rows.filter((r) => r.status === s).length;

@@ -240,22 +240,16 @@ export function EmployerSignup() {
     if (form.company_name.trim().length < 2 || form.rc_number.trim().length < 4)
       return toast.error(t.required);
     setBusy(true);
-    const { data, error } = await sb
-      .from("employers")
-      .insert({
-        user_id: user.id,
-        company_name: form.company_name.trim().slice(0, 160),
-        rc_number: form.rc_number.trim().slice(0, 40),
-        sector: form.sector.trim().slice(0, 80) || null,
-        wilaya: form.wilaya || null,
-        phone: form.phone.trim().slice(0, 30) || null,
-        website: form.website.trim().slice(0, 200) || null,
-      })
-      .select("*")
-      .single();
+    // Sent through the server so the site owner gets an email to verify the company.
+    const res = await fetch("/api/employers/register", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-dzhire-lang": t.lang },
+      body: JSON.stringify(form),
+    }).catch(() => null);
+    const data = res?.ok ? ((await res.json()) as { employer: Employer }) : null;
     setBusy(false);
-    if (error) return toast.error(t.fail);
-    setEmployer(data as Employer);
+    if (!data) return toast.error(t.fail);
+    setEmployer(data.employer);
     toast.success(t.sent);
   };
 

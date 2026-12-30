@@ -109,3 +109,61 @@ export function applicationAcceptedEmail(p: { company: string; job: string; url:
     text: textOf(blocks, p.url) + `\n\n${footer}`,
   };
 }
+
+/** To the site owner: a company registered and waits for verification. Arabic + French. */
+export function newCompanyEmail(p: { company: string; rc: string; details: string; phone: string | null; website: string | null; email: string | null; url: string }) {
+  const facts = (l: { rc: string; details: string; phone: string; email: string; site: string }) =>
+    [`${l.rc}: ${p.rc}`, p.details && `${l.details}: ${p.details}`, p.phone && `${l.phone}: ${p.phone}`, p.email && `${l.email}: ${p.email}`, p.website && `${l.site}: ${p.website}`]
+      .filter(Boolean)
+      .join("\n");
+  const blocks: Block[] = [
+    {
+      dir: "rtl",
+      lang: "ar",
+      title: `شركة جديدة تنتظر موافقتك: ${p.company}`,
+      lines: ["تحقق من رقم السجل التجاري أو NIF واتصل بالشركة قبل قبولها. لا تستطيع نشر أي وظيفة قبل موافقتك."],
+      quote: facts({ rc: "RC / NIF", details: "النشاط والولاية", phone: "الهاتف", email: "الإيميل", site: "الموقع" }),
+      button: "فتح صفحة القبول",
+    },
+    {
+      dir: "ltr",
+      lang: "fr",
+      title: `Nouvelle entreprise à vérifier : ${p.company}`,
+      lines: ["Vérifiez le numéro RC ou NIF et appelez l'entreprise avant de l'approuver. Elle ne peut rien publier avant votre accord."],
+      quote: facts({ rc: "RC / NIF", details: "Secteur et wilaya", phone: "Téléphone", email: "E-mail", site: "Site" }),
+      button: "Ouvrir la page de vérification",
+    },
+  ];
+  const footer = "DZHire · Vous recevez cet e-mail en tant qu'administrateur du site. · وصلتك هذه الرسالة لأنك مدير الموقع.";
+  return {
+    subject: `شركة جديدة تنتظر موافقتك · ${p.company}`,
+    html: layout(blocks, p.url, footer),
+    text: textOf(blocks, p.url) + `\n\n${footer}`,
+  };
+}
+
+/** To the company: the site owner approved it. French + Arabic. */
+export function companyApprovedEmail(p: { company: string; url: string }) {
+  const blocks: Block[] = [
+    {
+      dir: "ltr",
+      lang: "fr",
+      title: `${p.company} est vérifiée`,
+      lines: ["Bonne nouvelle : votre entreprise est approuvée sur DZHire.", "Publiez votre première offre : les candidats postulent avec un CV et une vidéo de 60 secondes, et vous seul voyez leurs candidatures."],
+      button: "Publier une offre",
+    },
+    {
+      dir: "rtl",
+      lang: "ar",
+      title: `تم قبول شركة ${p.company}`,
+      lines: ["خبر سار: شركتكم مقبولة الآن على DZHire.", "انشروا أول عرض عمل. يتقدّم المترشحون بسيرة ذاتية وفيديو من 60 ثانية، ولا يرى طلباتهم أحد غيركم."],
+      button: "نشر عرض عمل",
+    },
+  ];
+  const footer = "Connectez-vous avec le compte qui a inscrit l'entreprise. · سجّلوا الدخول بنفس الحساب الذي سجّل الشركة.";
+  return {
+    subject: `${p.company} est vérifiée sur DZHire · تم قبول شركتكم`,
+    html: layout(blocks, p.url, footer),
+    text: textOf(blocks, p.url) + `\n\n${footer}`,
+  };
+}
