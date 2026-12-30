@@ -1,5 +1,5 @@
 /**
- * The four shapes of the home page animation, as clouds of points: a CV, a person on camera, a briefcase, a tick.
+ * The four shapes of the home page animation, as clouds of points: a briefcase, a person on camera, a CV, a tick.
  * Units: about 3.2 high, centred on 0. Each point is x, y, z and a tone.
  */
 export const GREEN = 0;
@@ -173,4 +173,4 @@ function build(parts: Part[], n: number) {
   return { position, tone };
 }
 
-export const buildShapes = (n: number) => [cv(), person(), briefcase(), tick()].map((s) => build(s, n));
+export const buildShapes = (n: number) => [briefcase(), person(), cv(), tick()].map((s) => build(s, n));

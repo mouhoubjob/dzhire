@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Globe, Menu, Sparkles, X } from "lucide-react";
+import { Briefcase, Globe, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { NAV } from "@/lib/site";
 import { getSupabaseBrowser } from "@/lib/supabase/client";
@@ -15,7 +15,7 @@ const T = {
   en: {
     dashboard: "Dashboard",
     login: "Login / Sign Up",
-    optimize: "Optimize My CV",
+    cta: "See the jobs",
     open: "Open menu",
     close: "Close menu",
     main: "Main",
@@ -25,7 +25,7 @@ const T = {
   fr: {
     dashboard: "Tableau de bord",
     login: "Connexion / Inscription",
-    optimize: "Optimiser mon CV",
+    cta: "Voir les offres",
     open: "Ouvrir le menu",
     close: "Fermer le menu",
     main: "Principal",
@@ -148,11 +148,11 @@ export function Navbar() {
             {account.label}
             {pending > 0 && <PendingDot n={pending} label={t.pending(pending)} />}
           </Link>
-          {/* The optimizer is already in the menu: the extra CTA only shows when there's room for it. */}
+          {/* The jobs are already in the menu: the extra button only shows when there's room for it. */}
           <span className="hidden 2xl:block">
-            <Link href={t.href("/cv-optimizer")} className="btn-primary whitespace-nowrap">
-              <Sparkles className="h-4 w-4" aria-hidden />
-              {t.optimize}
+            <Link href={t.href("/jobs")} className="btn-primary whitespace-nowrap">
+              <Briefcase className="h-4 w-4" aria-hidden />
+              {t.cta}
             </Link>
           </span>
         </div>
@@ -198,8 +198,8 @@ export function Navbar() {
                   {account.label}
                   {pending > 0 && <PendingDot n={pending} label={t.pending(pending)} />}
                 </Link>
-                <Link href={t.href("/cv-optimizer")} className="btn-primary text-center">
-                  {t.optimize}
+                <Link href={t.href("/jobs")} className="btn-primary text-center">
+                  {t.cta}
                 </Link>
               </li>
             </ul>

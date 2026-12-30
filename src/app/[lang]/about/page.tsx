@@ -13,15 +13,15 @@ const C = {
   en: {
     metaTitle: "About DZHire",
     metaDescription:
-      "DZHire builds AI-powered career tools that help job seekers create ATS-friendly CVs, understand their ATS score and tailor every application.",
+      "DZHire is a recruitment platform in Algeria: verified companies post jobs, and candidates apply with a CV and a 60-second video.",
     eyebrow: "About DZHire",
     titleA: "Helping job seekers get ",
     titleB: "seen",
-    description: "DZHire is an AI-powered career platform that helps people build stronger CVs and smarter application strategies.",
+    description: "DZHire is a recruitment platform in Algeria that connects verified companies with candidates who apply with a CV and a short video.",
     story: [
       "Too many qualified candidates are filtered out before a recruiter ever reads their CV — because of an unreadable layout, a missing section, or simply not using the words the job description asks for.",
-      "DZHire was created to close that gap. We combine a transparent ATS scoring method, a clean CV builder and an AI optimizer that tailors your CV to each job — while keeping every fact true to your experience.",
-      "We started with job seekers in Algeria and the wider francophone and Arabic-speaking world in mind, and built tools that work for anyone applying to modern employers.",
+      "DZHire was created to close that gap. Companies post their jobs and receive each application with a 60-second video and a CV. Candidates also get free tools to write their CV, check it and adapt it to each job, while keeping every fact true.",
+      "We built DZHire for Algeria: jobs by wilaya, companies checked before they post, and applications that only the chosen company can see.",
     ],
     values: [
       { title: "Clarity", text: "We show you exactly how your CV is evaluated, with transparent criteria instead of black-box numbers." },
@@ -29,20 +29,20 @@ const C = {
       { title: "Accessibility", text: "Core tools are free, work on any phone and support both English and French CVs." },
       { title: "Quality", text: "Clean, ATS-friendly exports in real Word and PDF formats that recruiters can open anywhere." },
     ],
-    cta: "Try the free ATS checker",
+    cta: "See the jobs",
   },
   fr: {
     metaTitle: "À propos de DZHire",
     metaDescription:
-      "DZHire conçoit des outils carrière propulsés par l'IA pour aider les candidats à créer un CV compatible ATS, comprendre leur score ATS et adapter chaque candidature.",
+      "DZHire est une plateforme de recrutement en Algérie : les entreprises vérifiées publient leurs offres et les candidats postulent avec un CV et une vidéo de 60 secondes.",
     eyebrow: "À propos de DZHire",
     titleA: "Aider les candidats à se faire ",
     titleB: "remarquer",
-    description: "DZHire est une plateforme carrière propulsée par l'IA qui aide chacun à créer un meilleur CV et à mieux cibler ses candidatures.",
+    description: "DZHire est une plateforme de recrutement en Algérie qui relie les entreprises vérifiées aux candidats, avec un CV et une courte vidéo.",
     story: [
       "Trop de candidats qualifiés sont écartés avant même qu'un recruteur lise leur CV — à cause d'une mise en page illisible, d'une rubrique manquante ou simplement parce qu'ils n'utilisent pas les mots demandés dans l'offre d'emploi.",
-      "DZHire a été créé pour combler cet écart. Nous associons une méthode de notation ATS transparente, un créateur de CV clair et un optimiseur par IA qui adapte votre CV à chaque offre — tout en gardant chaque information fidèle à votre parcours.",
-      "Nous avons pensé d'abord aux candidats en Algérie et dans l'ensemble du monde francophone et arabophone, et nous avons conçu des outils utiles à toute personne qui postule auprès d'employeurs modernes.",
+      "DZHire a été créé pour combler cet écart. Les entreprises publient leurs offres et reçoivent chaque candidature avec une vidéo de 60 secondes et un CV. Les candidats disposent aussi d'outils gratuits pour rédiger leur CV, le vérifier et l'adapter à chaque offre, en gardant chaque information fidèle à leur parcours.",
+      "Nous avons conçu DZHire pour l'Algérie : des offres par wilaya, des entreprises vérifiées avant de publier et des candidatures que seule l'entreprise choisie peut voir.",
     ],
     values: [
       { title: "Clarté", text: "Nous vous montrons exactement comment votre CV est évalué, avec des critères transparents plutôt que des notes opaques." },
@@ -50,7 +50,7 @@ const C = {
       { title: "Accessibilité", text: "Les outils essentiels sont gratuits, fonctionnent sur tout téléphone et prennent en charge les CV en français et en anglais." },
       { title: "Qualité", text: "Des exports clairs et compatibles ATS, en vrais formats Word et PDF, que les recruteurs peuvent ouvrir partout." },
     ],
-    cta: "Essayer le vérificateur ATS gratuit",
+    cta: "Voir les offres",
   },
 };
 
@@ -97,7 +97,7 @@ export default async function AboutPage({ params }: Props) {
           })}
         </div>
         <div className="mt-12 text-center">
-          <Link href={lp(lang, "/ats-checker")} className="btn-primary h-12 px-7">
+          <Link href={lp(lang, "/jobs")} className="btn-primary h-12 px-7">
             {c.cta} <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

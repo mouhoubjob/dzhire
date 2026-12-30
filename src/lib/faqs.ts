@@ -1,5 +1,17 @@
 const FAQS_EN = [
   {
+    q: "How do I apply for a job on DZHire?",
+    a: "Create a free account, record a 60-second video and add your CV as a PDF. Then open a job and send your application. Your profile is reused, so the next applications take only a moment.",
+  },
+  {
+    q: "Who can see my video, CV and phone number?",
+    a: "Only the company you apply to. Companies can't browse candidates, and you can withdraw an application at any time.",
+  },
+  {
+    q: "How does a company post a job?",
+    a: "Register the company with its commercial register (RC) or NIF number. Once DZHire has verified it, usually within 1–2 working days, it can post jobs and receive applications with a video and a CV.",
+  },
+  {
     q: "What is an ATS and why does it matter?",
     a: "An Applicant Tracking System (ATS) is software recruiters use to collect, parse and rank CVs. If your CV uses unusual headings, images, tables or misses the job's keywords, the ATS may read it poorly or rank it low before a human ever sees it.",
   },
@@ -9,7 +21,7 @@ const FAQS_EN = [
   },
   {
     q: "Is DZHire free?",
-    a: "Yes. The ATS checker, the CV builder, Word and PDF exports and the ATS CV template are free to use.",
+    a: "Yes, for candidates: creating a profile, applying, the CV builder, the ATS checker, Word and PDF exports and the CV template are free to use.",
   },
   {
     q: "Is my CV data private?",
@@ -31,6 +43,18 @@ const FAQS_EN = [
 
 const FAQS_FR = [
   {
+    q: "Comment postuler à une offre sur DZHire ?",
+    a: "Créez un compte gratuit, enregistrez une vidéo de 60 secondes et ajoutez votre CV en PDF. Ouvrez ensuite une offre et envoyez votre candidature. Votre profil est réutilisé : les candidatures suivantes ne prennent qu'un instant.",
+  },
+  {
+    q: "Qui peut voir ma vidéo, mon CV et mon téléphone ?",
+    a: "Uniquement l'entreprise à laquelle vous postulez. Les entreprises ne peuvent pas parcourir les candidats, et vous pouvez retirer une candidature à tout moment.",
+  },
+  {
+    q: "Comment une entreprise publie-t-elle une offre ?",
+    a: "Inscrivez l'entreprise avec son numéro de registre du commerce (RC) ou son NIF. Une fois vérifiée par DZHire, en général sous 1 à 2 jours ouvrables, elle peut publier ses offres et recevoir des candidatures avec vidéo et CV.",
+  },
+  {
     q: "Qu'est-ce qu'un ATS et pourquoi est-ce important ?",
     a: "Un ATS (Applicant Tracking System, ou logiciel de suivi des candidatures) est un logiciel que les recruteurs utilisent pour collecter, lire et classer les CV. Si votre CV utilise des titres inhabituels, des images, des tableaux ou ne contient pas les mots-clés de l'offre, l'ATS peut mal le lire ou le classer en bas de liste avant même qu'un recruteur ne le voie.",
   },
@@ -40,7 +64,7 @@ const FAQS_FR = [
   },
   {
     q: "DZHire est-il gratuit ?",
-    a: "Oui. Le vérificateur ATS, le créateur de CV, les exports Word et PDF et le modèle de CV ATS sont gratuits.",
+    a: "Oui, pour les candidats : créer un profil, postuler, le créateur de CV, le vérificateur ATS, les exports Word et PDF et le modèle de CV sont gratuits.",
   },
   {
     q: "Mes données de CV restent-elles privées ?",

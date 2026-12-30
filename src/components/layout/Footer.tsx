@@ -9,43 +9,54 @@ const T: Record<Lang, { cols: Col[]; tagline: string; rights: string; built: str
   en: {
     cols: [
       {
-        title: "Tools",
+        title: "Jobs",
         links: [
-          { href: "/ats-checker", label: "ATS Resume Checker" },
+          { href: "/jobs", label: "Job offers" },
+          { href: "/video-profile", label: "Apply on video" },
+          { href: "/employers", label: "Hire with DZHire" },
+        ],
+      },
+      {
+        title: "CV tools",
+        links: [
           { href: "/cv-builder", label: "CV Builder" },
+          { href: "/ats-checker", label: "ATS Resume Checker" },
           { href: "/cv-optimizer", label: "AI CV Optimizer" },
           { href: TEMPLATE_FILES.en, label: "Free ATS CV Template", download: true },
           { href: TEMPLATE_FILES.fr, label: "French CV Template (Modèle CV)", download: true },
         ],
       },
       {
-        title: "Company",
+        title: "DZHire",
         links: [
           { href: "/about", label: "About DZHire" },
           { href: "/#faq", label: "FAQ" },
           { href: "/contact", label: "Contact" },
           { href: "/dashboard", label: "Dashboard" },
-        ],
-      },
-      {
-        title: "Legal",
-        links: [
           { href: "/privacy", label: "Privacy Policy" },
           { href: "/terms", label: "Terms of Use" },
         ],
       },
     ],
-    tagline: "AI-powered career tools that help job seekers build stronger CVs and apply with confidence.",
+    tagline: "Jobs and recruitment in Algeria: verified companies, applications with a CV and a 60-second video.",
     rights: "All rights reserved.",
-    built: "Built for job seekers in Algeria and beyond.",
+    built: "Built for candidates and companies in Algeria.",
   },
   fr: {
     cols: [
       {
-        title: "Outils",
+        title: "Emploi",
         links: [
-          { href: "/ats-checker", label: "Vérificateur de CV ATS" },
+          { href: "/jobs", label: "Offres d'emploi" },
+          { href: "/video-profile", label: "Postuler en vidéo" },
+          { href: "/employers", label: "Recruter avec DZHire" },
+        ],
+      },
+      {
+        title: "Outils CV",
+        links: [
           { href: "/cv-builder", label: "Créateur de CV" },
+          { href: "/ats-checker", label: "Vérificateur de CV ATS" },
           { href: "/cv-optimizer", label: "Optimiseur de CV par IA" },
           { href: TEMPLATE_FILES.fr, label: "Modèle de CV ATS gratuit", download: true },
           { href: TEMPLATE_FILES.en, label: "Modèle de CV en anglais", download: true },
@@ -58,19 +69,14 @@ const T: Record<Lang, { cols: Col[]; tagline: string; rights: string; built: str
           { href: "/#faq", label: "FAQ" },
           { href: "/contact", label: "Contact" },
           { href: "/dashboard", label: "Tableau de bord" },
-        ],
-      },
-      {
-        title: "Informations légales",
-        links: [
           { href: "/privacy", label: "Politique de confidentialité" },
           { href: "/terms", label: "Conditions d'utilisation" },
         ],
       },
     ],
-    tagline: "Des outils carrière propulsés par l'IA pour créer un meilleur CV et postuler en toute confiance.",
+    tagline: "Emploi et recrutement en Algérie : des entreprises vérifiées, des candidatures avec CV et vidéo de 60 secondes.",
     rights: "Tous droits réservés.",
-    built: "Conçu pour les candidats en Algérie et ailleurs.",
+    built: "Conçu pour les candidats et les entreprises en Algérie.",
   },
 };
 

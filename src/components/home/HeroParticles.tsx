@@ -8,11 +8,11 @@ import { useT } from "@/i18n/LangProvider";
 import type { ParticleScene } from "./particleScene";
 
 const T = {
-  en: { label: "Your path to a job", items: ["Your CV", "Your video", "The job"] },
-  fr: { label: "Votre chemin vers l'emploi", items: ["Votre CV", "Votre vidéo", "L'emploi"] },
+  en: { label: "Your path to a job", items: ["The job", "Your video", "Your CV"] },
+  fr: { label: "Votre chemin vers l'emploi", items: ["L'emploi", "Votre vidéo", "Votre CV"] },
 };
-const ICONS = [FileText, Video, Briefcase];
-const HREFS = ["/cv-builder", "/video-profile", "/jobs"];
+const ICONS = [Briefcase, Video, FileText];
+const HREFS = ["/jobs", "/video-profile", "/cv-builder"];
 
 /** 2G or data-saver connections, very weak devices and people who prefer less motion keep the still image. */
 function wantsStill(): boolean {

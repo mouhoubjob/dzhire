@@ -1,4 +1,4 @@
-# DZHire — AI CV Builder, ATS Checker & CV Optimizer
+# DZHire — Jobs and recruitment in Algeria, with free CV tools
 
 DZHire is a Next.js 15 web app that helps job seekers:
 

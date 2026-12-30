@@ -2,59 +2,60 @@ import Link from "next/link";
 import {
   ArrowRight,
   BadgeCheck,
-  BarChart3,
   Briefcase,
   Building2,
   Check,
   Download,
   FileSearch,
   FileText,
-  Globe2,
   Lock,
+  MailCheck,
+  MapPin,
   PenLine,
-  Rocket,
-  ScanSearch,
+  PhoneCall,
+  Send,
   ShieldCheck,
-  Sparkles,
-  Upload,
+  Video,
   Wand2,
-  X,
 } from "lucide-react";
 import { HeroParticles } from "@/components/home/HeroParticles";
 import { HeroVisual } from "@/components/home/HeroVisual";
 import { Faq } from "@/components/home/Faq";
+import { JobLink } from "@/components/jobs/JobLink";
+import { latestJobs } from "@/lib/jobs/latest";
 import { Counter, Reveal } from "@/components/ui/motion";
 import { Tilt } from "@/components/ui/Tilt";
 import { FAQS } from "@/lib/faqs";
-import { SITE_TEXT, TEMPLATE_FILES, site } from "@/lib/site";
+import { SITE_TEXT, SLOGAN, TEMPLATE_FILES, site } from "@/lib/site";
 import { alternates, langFromParams, lp } from "@/i18n/config";
 import type { Metadata } from "next";
 
 const ICONS = {
-  steps: [Upload, ScanSearch, Rocket],
-  services: [FileSearch, PenLine, Wand2],
-  reasons: [BarChart3, Sparkles, Globe2, Lock, FileText, ShieldCheck],
+  steps: [Video, Send, PhoneCall],
+  services: [PenLine, FileSearch, Wand2],
+  reasons: [ShieldCheck, Video, Lock, MapPin, MailCheck, BadgeCheck],
 };
-const SERVICE_HREFS = ["/ats-checker", "/cv-builder", "/cv-optimizer"];
+const SERVICE_HREFS = ["/cv-builder", "/ats-checker", "/cv-optimizer"];
 const STAT_VALUES = [
-  { to: 6, suffix: "" },
-  { to: 25, suffix: "" },
-  { to: 2, suffix: "" },
+  { to: 58, suffix: "" },
+  { to: 60, suffix: "" },
+  { to: 1, suffix: "" },
   { to: 100, suffix: "%" },
 ];
 
 const C = {
   en: {
-    eyebrow: "AI-powered career platform",
-    h1a: "Your Next Job Starts With a ",
-    h1b: "Better CV.",
-    lead: "Build an ATS-friendly CV, introduce yourself in a 60-second video, and apply to jobs from verified companies.",
-    analyze: "Analyze My CV",
-    build: "Build My CV",
-    badges: ["No sign-up required", "Word & PDF export", "English & French CVs"],
+    eyebrow: "Jobs and recruitment in Algeria",
+    lead: "Verified companies post their jobs. Candidates apply with a CV and a 60-second video.",
+    seeJobs: "See the jobs",
+    postJob: "Post a job",
+    buildCv: "No CV yet? Build one for free",
+    badges: ["Verified companies", "Free for candidates", "Private applications"],
     glance: "DZHire at a glance",
-    stats: ["ATS criteria scored", "job keywords extracted per posting", "export formats: Word & PDF", "free to get started"],
-    jobsTitle: "Apply with more than a CV",
+    stats: ["wilayas to post and apply in", "seconds of video to stand out", "company sees your application: the one you choose", "free for candidates"],
+    latestTitle: "Latest jobs",
+    latestAll: "All jobs",
+    jobsTitle: "One platform to apply and to hire",
     seekers: {
       title: "You're looking for a job",
       points: ["Record a 60-second video from your phone", "Add your CV and apply in one click", "Only the company you choose sees them"],
@@ -65,68 +66,53 @@ const C = {
       points: ["Post your job, in any wilaya", "Receive each application with a video and a CV", "Call the right candidates, skip the wasted interviews"],
       cta: "Register my company",
     },
-    howEyebrow: "How it works",
-    howTitle: "From CV to interview in three steps",
+    howEyebrow: "How to apply",
+    howTitle: "From profile to interview in three steps",
     steps: [
-      { title: "Upload Your CV", text: "Drop in a PDF or Word file, paste your CV, or start from scratch in the DZHire CV Builder." },
-      { title: "Analyze and Optimize", text: "Get your ATS score, see missing keywords for the job, and apply AI-powered improvements in minutes." },
-      { title: "Apply With Confidence", text: "Export a clean, ATS-friendly CV in Word or PDF that is tailored to the role you want." },
+      { title: "Prepare your profile", text: "Record your 60-second video and add your CV: a PDF you already have, or one made here for free." },
+      { title: "Apply for a job", text: "Choose a job by wilaya and contract, add a short message and send your application." },
+      { title: "Get called back", text: "The company watches your video, reads your CV and contacts you. Follow every answer in your account." },
     ],
-    toolsEyebrow: "Career tools",
-    toolsTitle: "Everything you need to land more interviews",
-    toolsLead: "Three tools that work together, from the first draft to the final tailored application.",
+    whyEyebrow: "Why DZHire?",
+    whyTitle: "More human and safer hiring",
+    whyLead: "A CV alone doesn't show how someone speaks, presents themselves or connects with a customer. A short video does, before the first interview.",
+    reasons: [
+      { title: "Verified companies", text: "We check the commercial register (RC) or NIF of each company before it can post a job." },
+      { title: "A video, not just a CV", text: "Show your energy and your languages, even without a degree or long experience." },
+      { title: "Private applications", text: "Your video, CV and phone number go only to the company you apply to." },
+      { title: "Everywhere in Algeria", text: "Search and post jobs by wilaya and by type of contract." },
+      { title: "Clear answers", text: "Follow the status of each application, and get an email when a company accepts it." },
+      { title: "Free for candidates", text: "Create your profile, build your CV and apply without paying anything." },
+    ],
+    toolsEyebrow: "Free CV tools",
+    toolsTitle: "A better CV for a better application",
+    toolsLead: "Many companies filter CVs with software before reading them. Check yours, improve it, then apply.",
     services: [
-      { title: "ATS Resume Checker", text: "Score your CV out of 100 across six ATS criteria and get a prioritized list of fixes.", cta: "Check my score" },
       { title: "Professional CV Builder", text: "Write your CV with a live preview, reorder sections and download it as Word or PDF.", cta: "Build my CV" },
+      { title: "ATS Resume Checker", text: "Score your CV out of 100 across six ATS criteria and get a prioritized list of fixes.", cta: "Check my score" },
       { title: "AI CV Optimizer", text: "Paste a job description and get a tailored summary, keyword gaps and rewritten bullets.", cta: "Optimize my CV" },
     ],
     templateTitle: "Free ATS-friendly CV template",
     templateText: "An editable Microsoft Word (.docx) template with standard headings and guidance in every section. Anonymous and suitable for any profession.",
     templateCta: "Download Free ATS CV Template",
     templateOther: "French version (Modèle CV)",
-    whyEyebrow: "Why DZHire?",
-    whyTitle: "Built for how hiring really works",
-    whyLead: "Most CVs are filtered by software before a recruiter reads them. DZHire shows you exactly what that software sees — and how to fix it.",
-    reasons: [
-      { title: "Six-point ATS analysis", text: "Contact details, structure, keywords, impact, formatting and language — scored transparently." },
-      { title: "AI that stays honest", text: "Rewrites use only what is in your CV and mark missing numbers for you to fill in." },
-      { title: "English and French", text: "Recognises French and English CV headings, verbs and keywords for the local market." },
-      { title: "Private by design", text: "Your CV builder data stays in your browser. Files uploaded for analysis are not stored." },
-      { title: "Real Word & PDF exports", text: "Genuine .docx and text-based PDFs that recruiters and ATS can read." },
-      { title: "Free to start", text: "Check, build and export without a credit card or an account." },
-    ],
-    helpsEyebrow: "How DZHire helps",
-    helpsTitle: "Turn an overlooked CV into a shortlisted one",
-    beforeLabel: "Before DZHire",
-    afterLabel: "With DZHire",
-    before: [
-      "Generic CV sent to every job",
-      "Creative layout the ATS can't parse",
-      "“Responsible for…” duties with no results",
-      "Missing the keywords recruiters search for",
-    ],
-    after: [
-      "CV tailored to each job description",
-      "Clean single-column ATS-friendly format",
-      "Action verbs with measurable achievements",
-      "Keyword gaps found and closed",
-    ],
     faqTitle: "Frequently asked questions",
-    faqLead: "Everything you need to know about ATS, your CV score and how DZHire handles your data.",
-    ctaTitle: "Ready to see what recruiters see?",
-    ctaLead: "Get your free ATS score in under a minute, then fix what matters most.",
+    faqLead: "Applying, hiring, your CV and your privacy: the essentials.",
+    ctaTitle: "Ready to apply or to hire?",
+    ctaLead: "Candidates prepare their profile in a few minutes. Companies post their job as soon as they're verified.",
   },
   fr: {
-    eyebrow: "Plateforme carrière propulsée par l'IA",
-    h1a: "Votre prochain emploi commence par un ",
-    h1b: "meilleur CV.",
-    lead: "Créez un CV compatible ATS, présentez-vous en 60 secondes de vidéo et postulez aux offres d'entreprises vérifiées.",
-    analyze: "Analyser mon CV",
-    build: "Créer mon CV",
-    badges: ["Sans inscription", "Export Word et PDF", "CV en français et en anglais"],
+    eyebrow: "Emploi et recrutement en Algérie",
+    lead: "Les entreprises vérifiées publient leurs offres. Les candidats postulent avec un CV et une vidéo de 60 secondes.",
+    seeJobs: "Voir les offres",
+    postJob: "Publier une offre",
+    buildCv: "Pas encore de CV ? Créez-le gratuitement",
+    badges: ["Entreprises vérifiées", "Gratuit pour les candidats", "Candidatures privées"],
     glance: "DZHire en bref",
-    stats: ["critères ATS évalués", "mots-clés extraits par offre d'emploi", "formats d'export : Word et PDF", "gratuit pour commencer"],
-    jobsTitle: "Postulez avec plus qu'un CV",
+    stats: ["wilayas où publier et postuler", "secondes de vidéo pour convaincre", "entreprise voit votre candidature : celle que vous choisissez", "gratuit pour les candidats"],
+    latestTitle: "Dernières offres",
+    latestAll: "Toutes les offres",
+    jobsTitle: "Une seule plateforme pour postuler et recruter",
     seekers: {
       title: "Vous cherchez un emploi",
       points: ["Enregistrez une vidéo de 60 secondes avec votre téléphone", "Ajoutez votre CV et postulez en un clic", "Seule l'entreprise que vous choisissez les voit"],
@@ -137,56 +123,40 @@ const C = {
       points: ["Publiez votre offre, dans toutes les wilayas", "Recevez chaque candidature avec une vidéo et un CV", "Appelez les bons candidats, sans entretiens inutiles"],
       cta: "Inscrire mon entreprise",
     },
-    howEyebrow: "Comment ça marche",
-    howTitle: "Du CV à l'entretien en trois étapes",
+    howEyebrow: "Comment postuler",
+    howTitle: "Du profil à l'entretien en trois étapes",
     steps: [
-      { title: "Importez votre CV", text: "Déposez un fichier PDF ou Word, collez votre CV, ou partez de zéro dans le créateur de CV DZHire." },
-      { title: "Analysez et optimisez", text: "Obtenez votre score ATS, repérez les mots-clés manquants pour le poste et appliquez les améliorations de l'IA en quelques minutes." },
-      { title: "Postulez en confiance", text: "Exportez un CV clair et compatible ATS en Word ou en PDF, adapté au poste que vous visez." },
+      { title: "Préparez votre profil", text: "Enregistrez votre vidéo de 60 secondes et ajoutez votre CV : un PDF existant ou un CV créé ici gratuitement." },
+      { title: "Postulez à une offre", text: "Choisissez une offre selon la wilaya et le contrat, ajoutez un court message et envoyez votre candidature." },
+      { title: "Soyez rappelé", text: "L'entreprise regarde votre vidéo, lit votre CV et vous contacte. Suivez chaque réponse depuis votre compte." },
     ],
-    toolsEyebrow: "Outils carrière",
-    toolsTitle: "Tout ce qu'il faut pour décrocher plus d'entretiens",
-    toolsLead: "Trois outils complémentaires, du premier jet à la candidature finale adaptée au poste.",
+    whyEyebrow: "Pourquoi DZHire ?",
+    whyTitle: "Un recrutement plus humain et plus sûr",
+    whyLead: "Un CV seul ne montre pas comment une personne parle, se présente ou accueille un client. Une courte vidéo, si, avant même le premier entretien.",
+    reasons: [
+      { title: "Entreprises vérifiées", text: "Nous contrôlons le registre du commerce (RC) ou le NIF de chaque entreprise avant qu'elle publie une offre." },
+      { title: "Une vidéo, pas seulement un CV", text: "Montrez votre énergie et vos langues, même sans diplôme ni longue expérience." },
+      { title: "Candidatures privées", text: "Votre vidéo, votre CV et votre téléphone ne vont qu'à l'entreprise à laquelle vous postulez." },
+      { title: "Partout en Algérie", text: "Cherchez et publiez des offres par wilaya et par type de contrat." },
+      { title: "Des réponses claires", text: "Suivez l'état de chaque candidature et recevez un e-mail dès qu'une entreprise l'accepte." },
+      { title: "Gratuit pour les candidats", text: "Créez votre profil et votre CV, puis postulez sans rien payer." },
+    ],
+    toolsEyebrow: "Outils CV gratuits",
+    toolsTitle: "Un meilleur CV pour une meilleure candidature",
+    toolsLead: "Beaucoup d'entreprises filtrent les CV avec un logiciel avant de les lire. Vérifiez le vôtre, améliorez-le, puis postulez.",
     services: [
-      { title: "Vérificateur de CV ATS", text: "Obtenez une note sur 100 selon six critères ATS et une liste de corrections classées par priorité.", cta: "Voir mon score" },
       { title: "Créateur de CV professionnel", text: "Rédigez votre CV avec un aperçu en direct, réorganisez les rubriques et téléchargez-le en Word ou en PDF.", cta: "Créer mon CV" },
+      { title: "Vérificateur de CV ATS", text: "Obtenez une note sur 100 selon six critères ATS et une liste de corrections classées par priorité.", cta: "Voir mon score" },
       { title: "Optimiseur de CV par IA", text: "Collez une offre d'emploi et obtenez un profil adapté, les mots-clés manquants et des réalisations reformulées.", cta: "Optimiser mon CV" },
     ],
     templateTitle: "Modèle de CV ATS gratuit",
     templateText: "Un modèle Microsoft Word (.docx) modifiable, avec des rubriques standard et des conseils dans chaque section. Anonyme et adapté à tous les métiers.",
     templateCta: "Télécharger le modèle de CV ATS gratuit",
     templateOther: "Version anglaise (English template)",
-    whyEyebrow: "Pourquoi DZHire ?",
-    whyTitle: "Pensé pour la réalité du recrutement",
-    whyLead: "La plupart des CV sont filtrés par un logiciel avant d'être lus par un recruteur. DZHire vous montre exactement ce que ce logiciel voit — et comment l'améliorer.",
-    reasons: [
-      { title: "Analyse ATS en six points", text: "Coordonnées, structure, mots-clés, résultats, mise en forme et rédaction — notés en toute transparence." },
-      { title: "Une IA honnête", text: "Les reformulations utilisent uniquement le contenu de votre CV et signalent les chiffres manquants à compléter." },
-      { title: "Français et anglais", text: "Reconnaît les rubriques, verbes et mots-clés des CV en français et en anglais, adaptés au marché local." },
-      { title: "Confidentialité intégrée", text: "Les données du créateur de CV restent dans votre navigateur. Les fichiers importés pour analyse ne sont pas conservés." },
-      { title: "Vrais exports Word et PDF", text: "De vrais fichiers .docx et des PDF texte, lisibles par les recruteurs et les ATS." },
-      { title: "Gratuit pour commencer", text: "Analysez, créez et exportez sans carte bancaire ni compte." },
-    ],
-    helpsEyebrow: "Ce que DZHire change",
-    helpsTitle: "Transformez un CV ignoré en CV présélectionné",
-    beforeLabel: "Avant DZHire",
-    afterLabel: "Avec DZHire",
-    before: [
-      "Le même CV envoyé à toutes les offres",
-      "Une mise en page créative que l'ATS ne sait pas lire",
-      "Des missions « Responsable de… » sans résultats",
-      "Les mots-clés recherchés par les recruteurs absents",
-    ],
-    after: [
-      "Un CV adapté à chaque offre d'emploi",
-      "Une mise en page simple, sur une colonne, compatible ATS",
-      "Des verbes d'action et des résultats chiffrés",
-      "Les mots-clés manquants repérés et ajoutés",
-    ],
     faqTitle: "Questions fréquentes",
-    faqLead: "Tout ce qu'il faut savoir sur les ATS, votre score de CV et la façon dont DZHire traite vos données.",
-    ctaTitle: "Prêt à voir ce que voient les recruteurs ?",
-    ctaLead: "Obtenez votre score ATS gratuit en moins d'une minute, puis corrigez l'essentiel.",
+    faqLead: "Postuler, recruter, votre CV et vos données : l'essentiel.",
+    ctaTitle: "Prêt à postuler ou à recruter ?",
+    ctaLead: "Les candidats préparent leur profil en quelques minutes. Les entreprises publient leur offre dès qu'elles sont vérifiées.",
   },
 };
 
@@ -197,8 +167,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: { absolute: SITE_TEXT[lang].title }, alternates: alternates(lang, "/") };
 }
 
+/** The page is cached; new jobs appear on it within five minutes. */
+export const revalidate = 300;
+
 export default async function HomePage({ params }: Props) {
   const lang = await langFromParams(params);
+  const latest = await latestJobs();
   const c = C[lang];
   const other = lang === "fr" ? "en" : "fr";
   const steps = c.steps.map((x, i) => ({ ...x, icon: ICONS.steps[i] }));
@@ -232,12 +206,12 @@ export default async function HomePage({ params }: Props) {
           <div>
             <Reveal className="max-sm:hidden">
               <span className="eyebrow border-fresh/35 bg-fresh/10 text-[#dcebe2]">
-                <Sparkles className="h-3.5 w-3.5" /> {c.eyebrow}
+                <Briefcase className="h-3.5 w-3.5" /> {c.eyebrow}
               </span>
             </Reveal>
             <Reveal delay={0.05}>
-              <h1 className="text-[2.4rem] sm:mt-6 font-extrabold leading-[1.05] text-white sm:text-6xl lg:text-[3.6rem]">
-                {c.h1a}<span className="text-fresh">{c.h1b}</span>
+              <h1 lang="en" className="text-[2.4rem] sm:mt-6 font-extrabold leading-[1.05] text-white sm:text-6xl lg:text-[3.6rem]">
+                {SLOGAN.main} <span className="mt-3 block text-[1.7rem] font-medium leading-tight text-fresh sm:text-4xl">{SLOGAN.sub}</span>
               </h1>
             </Reveal>
             <Reveal delay={0.12}>
@@ -247,16 +221,19 @@ export default async function HomePage({ params }: Props) {
             </Reveal>
             <Reveal delay={0.18}>
               <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row">
-                <Link href={lp(lang, "/ats-checker")} className="btn h-13 bg-fresh px-7 text-base text-deep-900 hover:-translate-y-0.5 hover:bg-[#6cc79b]">
-                  {c.analyze} <ArrowRight className="h-4 w-4" />
+                <Link href={lp(lang, "/jobs")} className="btn h-13 bg-fresh px-7 text-base text-deep-900 hover:-translate-y-0.5 hover:bg-[#6cc79b]">
+                  {c.seeJobs} <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link href={lp(lang, "/cv-builder")} className="btn h-13 border border-white/25 bg-white/5 px-7 text-base text-white hover:border-fresh hover:bg-white/10">
-                  <PenLine className="h-4 w-4" /> {c.build}
+                <Link href={lp(lang, "/employers")} className="btn h-13 border border-white/25 bg-white/5 px-7 text-base text-white hover:border-fresh hover:bg-white/10">
+                  <Building2 className="h-4 w-4" /> {c.postJob}
                 </Link>
               </div>
+              <Link href={lp(lang, "/cv-builder")} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#dcebe2] underline-offset-4 hover:text-white hover:underline">
+                <PenLine className="h-4 w-4 text-gold" /> {c.buildCv}
+              </Link>
             </Reveal>
             <Reveal delay={0.24}>
-              <ul className="mt-8 hidden flex-wrap gap-x-6 gap-y-2 text-sm text-[#dcebe2]/85 sm:flex">
+              <ul className="mt-5 hidden flex-wrap gap-x-6 gap-y-2 text-sm text-[#dcebe2]/85 sm:flex">
                 {c.badges.map((t) => (
                   <li key={t} className="flex items-center gap-1.5">
                     <BadgeCheck className="h-4 w-4 text-fresh" /> {t}
@@ -282,6 +259,23 @@ export default async function HomePage({ params }: Props) {
           ))}
         </div>
       </section>
+
+      {/* LATEST JOBS: only when companies have open ones */}
+      {latest.length > 0 && (
+        <section className="container-page pt-20" aria-labelledby="latest">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2 id="latest" className="text-3xl font-extrabold sm:text-4xl">{c.latestTitle}</h2>
+            <Link href={lp(lang, "/jobs")} className="btn-secondary">
+              {c.latestAll} <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            {latest.map((j) => (
+              <JobLink key={j.id} job={j} lang={lang} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* JOBS: candidates and companies */}
       <section className="container-page pt-24" aria-labelledby="jobs">
@@ -355,16 +349,43 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
+      {/* WHY */}
+      <section className="container-page py-24" aria-labelledby="why">
+        <Reveal className="max-w-2xl">
+          <span className="eyebrow">{c.whyEyebrow}</span>
+          <h2 id="why" className="mt-4 text-3xl font-extrabold sm:text-4xl">
+            {c.whyTitle}
+          </h2>
+          <p className="mt-4 text-muted">
+            {c.whyLead}
+          </p>
+        </Reveal>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {reasons.map((r, i) => (
+            <Reveal key={r.title} delay={(i % 3) * 0.08}>
+              <div className="card group h-full p-6 transition-all duration-300 hover:-translate-y-1 hover:border-fresh/40 hover:shadow-lift">
+                <r.icon className="h-6 w-6 text-forest transition-transform duration-300 group-hover:scale-110" />
+                <h3 className="mt-4 font-bold">{r.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{r.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       {/* SERVICES */}
       <section className="border-y border-line bg-canvas/60 py-24" aria-labelledby="services">
         <div className="container-page">
-          <Reveal className="mx-auto max-w-2xl text-center">
+          <div className="grid items-center gap-16 pb-10 lg:grid-cols-2">
+          <Reveal>
             <span className="eyebrow">{c.toolsEyebrow}</span>
             <h2 id="services" className="mt-4 text-3xl font-extrabold sm:text-4xl">
               {c.toolsTitle}
             </h2>
             <p className="mt-4 text-muted">{c.toolsLead}</p>
           </Reveal>
+          <HeroVisual />
+          </div>
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {services.map((s, i) => (
               <Reveal key={s.title} delay={i * 0.1}>
@@ -411,78 +432,6 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      {/* WHY */}
-      <section className="container-page py-24" aria-labelledby="why">
-        <div className="grid items-center gap-16 pb-10 lg:grid-cols-2">
-        <Reveal>
-          <span className="eyebrow">{c.whyEyebrow}</span>
-          <h2 id="why" className="mt-4 text-3xl font-extrabold sm:text-4xl">
-            {c.whyTitle}
-          </h2>
-          <p className="mt-4 text-muted">
-            {c.whyLead}
-          </p>
-        </Reveal>
-        <HeroVisual />
-        </div>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {reasons.map((r, i) => (
-            <Reveal key={r.title} delay={(i % 3) * 0.08}>
-              <div className="card group h-full p-6 transition-all duration-300 hover:-translate-y-1 hover:border-fresh/40 hover:shadow-lift">
-                <r.icon className="h-6 w-6 text-forest transition-transform duration-300 group-hover:scale-110" />
-                <h3 className="mt-4 font-bold">{r.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">{r.text}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* HELPS */}
-      <section className="border-y border-line bg-canvas/60 py-24" aria-labelledby="helps">
-        <div className="container-page">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <span className="eyebrow">{c.helpsEyebrow}</span>
-            <h2 id="helps" className="mt-4 text-3xl font-extrabold sm:text-4xl">
-              {c.helpsTitle}
-            </h2>
-          </Reveal>
-          <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-2">
-            <Reveal>
-              <div className="h-full rounded-[1.25rem] border border-line bg-canvas p-8">
-                <div className="text-sm font-semibold tracking-wide text-grey uppercase">{c.beforeLabel}</div>
-                <ul className="mt-6 space-y-4">
-                  {c.before.map((b) => (
-                    <li key={b} className="flex gap-3 text-muted">
-                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#FBE9E7] text-[#B42318]">
-                        <X className="h-3 w-3" />
-                      </span>
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <div className="relative h-full overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-forest to-deep p-8 text-white shadow-lift">
-                <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-fresh/25 blur-3xl" />
-                <div className="relative text-sm font-semibold tracking-wide text-gold uppercase">{c.afterLabel}</div>
-                <ul className="relative mt-6 space-y-4">
-                  {c.after.map((a) => (
-                    <li key={a} className="flex gap-3 text-white/90">
-                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-fresh text-deep">
-                        <Check className="h-3 w-3" strokeWidth={3} />
-                      </span>
-                      {a}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
       <section id="faq" className="container-page scroll-mt-24 py-24" aria-labelledby="faq-title">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
@@ -512,11 +461,11 @@ export default async function HomePage({ params }: Props) {
               {c.ctaLead}
             </p>
             <div className="relative mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href={lp(lang, "/ats-checker")} className="btn h-13 bg-white px-7 text-base text-forest hover:-translate-y-0.5 hover:bg-fresh-50">
-                {c.analyze} <ArrowRight className="h-4 w-4" />
+              <Link href={lp(lang, "/jobs")} className="btn h-13 bg-white px-7 text-base text-forest hover:-translate-y-0.5 hover:bg-fresh-50">
+                {c.seeJobs} <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href={lp(lang, "/cv-builder")} className="btn h-13 border border-white/25 px-7 text-base text-white hover:bg-white/10">
-                {c.build}
+              <Link href={lp(lang, "/employers")} className="btn h-13 border border-white/25 px-7 text-base text-white hover:bg-white/10">
+                {c.postJob}
               </Link>
             </div>
           </div>

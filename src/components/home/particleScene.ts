@@ -2,12 +2,12 @@ import { AdditiveBlending, BufferAttribute, BufferGeometry, MathUtils, Perspecti
 import { buildShapes } from "./particleShapes";
 
 /**
- * Thousands of points of light that gather into a CV, then a person on camera, a briefcase and a tick.
+ * Thousands of points of light that gather into a briefcase (the job), then a person on camera, a CV and a tick.
  * The graphics card moves the points; this file only decides which shape comes next.
  * Loaded only in the browser, after the page is usable.
  */
 
-/** Shape → label it belongs to (the tick closes the "job" step), and how long it stays, in seconds. */
+/** Shape → label it belongs to (the tick closes the last step), and how long it stays, in seconds. */
 const STAGES = [
   { label: 0, hold: 4.2 },
   { label: 1, hold: 4.2 },

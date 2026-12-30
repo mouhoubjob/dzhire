@@ -1,10 +1,11 @@
 "use client";
 
-import { Briefcase, Building2, MapPin, Search } from "lucide-react";
+import { Briefcase, Search } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useT } from "@/i18n/LangProvider";
-import { CONTRACTS, CONTRACT_LABELS, jobDate, type Job } from "@/lib/jobs/types";
+import { CONTRACTS, CONTRACT_LABELS, type Job } from "@/lib/jobs/types";
+import { JobLink } from "./JobLink";
 import { WILAYAS, wilayaLabel } from "@/lib/talent/wilayas";
 
 const T = {
@@ -16,7 +17,6 @@ const T = {
     empty: "No jobs published yet. Prepare your video and CV now, so you're ready to apply.",
     prepare: "Prepare my profile",
     none: "No jobs match these filters.",
-    see: "See the job",
   },
   fr: {
     search: "Rechercher un poste ou une entreprise",
@@ -26,7 +26,6 @@ const T = {
     empty: "Aucune offre publiée pour l'instant. Préparez votre vidéo et votre CV dès maintenant pour être prêt à postuler.",
     prepare: "Préparer mon profil",
     none: "Aucune offre ne correspond à ces filtres.",
-    see: "Voir l'offre",
   },
 };
 
@@ -85,21 +84,7 @@ export function JobBoard({ jobs }: { jobs: JobCard[] }) {
       {list.length === 0 && <p className="card mt-3 p-8 text-center text-sm text-muted">{t.none}</p>}
       <div className="mt-3 grid gap-4 md:grid-cols-2">
         {list.map((j) => (
-          <Link key={j.id} href={t.href(`/jobs/${j.id}`)} className="card flex flex-col p-5 transition hover:border-forest">
-            <h2 className="text-lg font-bold break-words text-ink">{j.title}</h2>
-            <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-forest">
-              <Building2 className="h-4 w-4 shrink-0" /> {j.company_name}
-            </p>
-            <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
-              <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4" /> {j.wilaya}</span>
-              <span className="inline-flex items-center gap-1"><Briefcase className="h-4 w-4" /> {CONTRACT_LABELS[t.lang][j.contract]}</span>
-              {j.salary && <span>{j.salary}</span>}
-            </p>
-            <p className="mt-auto flex items-center justify-between pt-4 text-sm">
-              <span className="text-grey">{jobDate(j.created_at, t.lang)}</span>
-              <span className="font-semibold text-forest">{t.see} →</span>
-            </p>
-          </Link>
+          <JobLink key={j.id} job={j} lang={t.lang} />
         ))}
       </div>
     </div>

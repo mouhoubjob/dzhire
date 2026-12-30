@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   BarChart3,
   Bell,
+  Briefcase,
   FileDown,
   FileSearch,
   FileText,
@@ -39,10 +40,10 @@ const T = {
     confirmAccount: "Permanently delete your account, saved CVs and all analyses? This cannot be undone.",
     accountFail: "Could not delete your account.",
     quick: [
-      ["ATS Checker", "Score a CV"],
+      ["Jobs", "Find and apply"],
+      ["Video CV", "Your profile and applications"],
       ["CV Builder", "Write or edit"],
-      ["CV Optimizer", "Tailor to a job"],
-      ["Video CV", "Your 60-second intro"],
+      ["ATS Checker", "Score a CV"],
     ],
     dashboard: "Dashboard",
     welcome: (n: string) => (n ? `Welcome, ${n}` : "Welcome back"),
@@ -79,10 +80,10 @@ const T = {
     confirmAccount: "Supprimer définitivement votre compte, vos CV enregistrés et toutes vos analyses ? Cette action est irréversible.",
     accountFail: "Impossible de supprimer votre compte.",
     quick: [
-      ["Vérificateur ATS", "Noter un CV"],
+      ["Emplois", "Chercher et postuler"],
+      ["CV vidéo", "Votre profil et vos candidatures"],
       ["Créateur de CV", "Rédiger ou modifier"],
-      ["Optimiseur de CV", "Adapter à une offre"],
-      ["CV vidéo", "Votre présentation de 60 s"],
+      ["Vérificateur ATS", "Noter un CV"],
     ],
     dashboard: "Tableau de bord",
     welcome: (n: string) => (n ? `Bienvenue, ${n}` : "Bon retour"),
@@ -217,10 +218,10 @@ export function Dashboard({
   };
 
   const quick = [
-    { href: t.href("/ats-checker"), icon: FileSearch, title: t.quick[0][0], text: t.quick[0][1] },
-    { href: t.href("/cv-builder"), icon: PenLine, title: t.quick[1][0], text: t.quick[1][1] },
-    { href: t.href("/cv-optimizer"), icon: Wand2, title: t.quick[2][0], text: t.quick[2][1] },
-    { href: t.href("/video-profile"), icon: Video, title: t.quick[3][0], text: t.quick[3][1] },
+    { href: t.href("/jobs"), icon: Briefcase, title: t.quick[0][0], text: t.quick[0][1] },
+    { href: t.href("/video-profile"), icon: Video, title: t.quick[1][0], text: t.quick[1][1] },
+    { href: t.href("/cv-builder"), icon: PenLine, title: t.quick[2][0], text: t.quick[2][1] },
+    { href: t.href("/ats-checker"), icon: FileSearch, title: t.quick[3][0], text: t.quick[3][1] },
   ];
 
   return (

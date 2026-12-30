@@ -17,37 +17,40 @@ function siteUrl(): string {
 export const site = {
   name: "DZHire",
   url: siteUrl(),
-  title: "DZHire — AI CV Builder, ATS Resume Checker & CV Optimizer",
+  title: "DZHire — Jobs and Recruitment in Algeria | CV and Video Applications",
   description:
-    "Build an ATS-friendly CV, check your ATS resume score and tailor your CV to every job description with AI. Free ATS CV template included.",
+    "Find a job or hire in Algeria. Verified companies post their jobs, candidates apply with a CV and a 60-second video. Free CV builder and ATS checker included.",
   keywords: [
-    "ATS resume checker",
-    "ATS CV score",
+    "jobs in Algeria",
+    "recruitment Algeria",
+    "job offers Algeria",
+    "video CV",
+    "apply for a job online",
+    "post a job Algeria",
     "CV builder",
-    "resume builder",
-    "CV optimizer",
-    "ATS friendly CV template",
-    "job description keyword match",
-    "AI resume",
+    "ATS resume checker",
   ],
 };
+
+/** Brand slogan: the same English words in every language. */
+export const SLOGAN = { main: "Where Talent Meets Opportunity.", sub: "Hire on video." } as const;
 
 /** Site-wide SEO text per language. */
 export const SITE_TEXT = {
   en: { title: site.title, description: site.description, keywords: site.keywords },
   fr: {
-    title: "DZHire — Créateur de CV IA, vérificateur de CV ATS et optimiseur de CV",
+    title: "DZHire — Emploi et recrutement en Algérie | CV et candidature vidéo",
     description:
-      "Créez un CV compatible ATS, obtenez votre score ATS et adaptez votre CV à chaque offre d'emploi grâce à l'IA. Modèle de CV ATS gratuit inclus.",
+      "Trouvez un emploi ou recrutez en Algérie. Les entreprises vérifiées publient leurs offres, les candidats postulent avec un CV et une vidéo de 60 secondes. Créateur de CV gratuit inclus.",
     keywords: [
-      "CV ATS",
-      "vérificateur de CV ATS",
-      "score ATS CV",
+      "emploi Algérie",
+      "offres d'emploi Algérie",
+      "recrutement Algérie",
+      "CV vidéo",
+      "postuler en ligne",
+      "publier une offre d'emploi",
       "créer un CV",
-      "modèle de CV ATS gratuit",
-      "optimiser son CV",
-      "CV compatible ATS",
-      "CV Algérie",
+      "CV ATS",
     ],
   },
 } as const;
@@ -56,20 +59,20 @@ export const NAV = {
   en: [
     { href: "/", label: "Home" },
     { href: "/jobs", label: "Jobs" },
-    { href: "/ats-checker", label: "ATS Checker" },
-    { href: "/cv-builder", label: "CV Builder" },
-    { href: "/cv-optimizer", label: "CV Optimizer" },
-    { href: "/video-profile", label: "Video CV" },
     { href: "/employers", label: "Employers" },
+    { href: "/video-profile", label: "Video CV" },
+    { href: "/cv-builder", label: "CV Builder" },
+    { href: "/ats-checker", label: "ATS Checker" },
+    { href: "/cv-optimizer", label: "CV Optimizer" },
   ],
   fr: [
     { href: "/", label: "Accueil" },
     { href: "/jobs", label: "Emplois" },
-    { href: "/ats-checker", label: "Vérificateur ATS" },
-    { href: "/cv-builder", label: "Créateur de CV" },
-    { href: "/cv-optimizer", label: "Optimiseur de CV" },
-    { href: "/video-profile", label: "CV vidéo" },
     { href: "/employers", label: "Recruteurs" },
+    { href: "/video-profile", label: "CV vidéo" },
+    { href: "/cv-builder", label: "Créateur de CV" },
+    { href: "/ats-checker", label: "Vérificateur ATS" },
+    { href: "/cv-optimizer", label: "Optimiseur de CV" },
   ],
 } as const;
 
