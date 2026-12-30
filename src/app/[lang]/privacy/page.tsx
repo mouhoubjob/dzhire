@@ -35,7 +35,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
 
 function BodyEn() {
   return (
-      <div className="mt-10 space-y-8 leading-relaxed text-muted [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-ink [&_ul]:mt-3 [&_ul]:space-y-1.5">
+      <div className="mt-10 space-y-8 leading-relaxed text-muted [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-gold [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-ink [&_ul]:mt-3 [&_ul]:space-y-1.5">
         <section>
           <p>
             Your CV contains sensitive personal information. This policy explains what DZHire collects, how it is processed and the choices you
@@ -157,7 +157,7 @@ function BodyEn() {
 
 function BodyFr() {
   return (
-      <div className="mt-10 space-y-8 leading-relaxed text-muted [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-ink [&_ul]:mt-3 [&_ul]:space-y-1.5">
+      <div className="mt-10 space-y-8 leading-relaxed text-muted [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-gold [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-ink [&_ul]:mt-3 [&_ul]:space-y-1.5">
         <section>
           <p>
             Votre CV contient des informations personnelles sensibles. Cette politique explique ce que DZHire collecte, comment ces données sont

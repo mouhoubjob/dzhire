@@ -11,10 +11,11 @@
   --color-canvas: #f7f9f7;
   --color-ink: #182a24;
   --color-muted: #5f6d67;
-  --color-grey: #84918b;
+  --color-grey: #697670;
   --color-line: #e2e8e4;
   --color-warn: #b7791f;
   --color-danger: #b42318;
+  --color-gold: #ffbd4a;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -43,6 +44,34 @@
   }
   ::selection {
     background: rgb(84 184 137 / 0.3);
+  }
+  /*
+   * Pages on the dark star background (see SiteMain): the colour names keep their meaning
+   * ("ink" = main text…) but get light values. White surfaces switch back to the normal ones.
+   */
+  .on-dark {
+    --color-ink: #f3faf6;
+    --color-muted: #bdd0c6;
+    --color-grey: #9db3a8;
+    --color-line: rgb(255 255 255 / 0.14);
+    --color-forest: #7fd3ab;
+    --color-canvas: #071f18;
+    --color-fresh-50: #0d3529;
+    --color-fresh-100: #14493a;
+    --color-danger: #ff9b8e;
+    color: var(--color-ink);
+  }
+  .on-dark :is(.card, .bg-white, .input, .btn-primary, .btn-secondary, .bg-forest, .from-forest) {
+    --color-ink: #182a24;
+    --color-muted: #5f6d67;
+    --color-grey: #697670;
+    --color-line: #e2e8e4;
+    --color-forest: #145a45;
+    --color-canvas: #f7f9f7;
+    --color-fresh-50: #f0f9f4;
+    --color-fresh-100: #e3f4ea;
+    --color-danger: #b42318;
+    color: var(--color-ink);
   }
   :focus-visible {
     outline: 2px solid var(--color-fresh);
@@ -82,12 +111,29 @@
   @apply bg-gradient-to-r from-forest via-forest to-fresh bg-clip-text text-transparent;
 }
 
+/* Gold accents of the dark pages, the same gold as the home page animation */
+.on-dark .text-gradient {
+  background-image: linear-gradient(to right, #ffe3a8, #ffbd4a);
+}
+.on-dark .eyebrow {
+  border-color: rgb(255 189 74 / 0.4);
+  background-color: rgb(255 189 74 / 0.1);
+  color: #ffd98f;
+}
+.on-dark .bg-grid {
+  display: none;
+}
+
 .bg-grid {
   background-image:
     linear-gradient(to right, rgb(20 90 69 / 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(20 90 69 / 0.06) 1px, transparent 1px);
   background-size: 44px 44px;
   mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+}
+
+@keyframes step-progress {
+  from { transform: scaleX(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

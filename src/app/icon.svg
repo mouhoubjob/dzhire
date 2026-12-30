@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 40 40" fill="none">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#145A45"/>
-      <stop offset="1" stop-color="#0B3B30"/>
-    </linearGradient>
-  </defs>
-  <rect width="40" height="40" rx="11" fill="url(#g)"/>
-  <path d="M10 29.5h7.5v-6h6.5v-6.5H30" stroke="#E3F4EA" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="30" cy="11" r="3.4" fill="#54B889"/>
-  <circle cx="30" cy="11" r="1.4" fill="#FFFFFF"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="#06201A"/><g transform="translate(80.7 111.6) scale(3.75)"><path fill="#217A5E" d="M0,0h36c10.92,0 20.42,3.17 27.78,8.63c1.13,6.26 5.59,11.35 11.47,13.4c3.07,5.87 4.75,12.64 4.75,19.97c0,4.58 -0.66,8.94 -1.9,13h-48.44l34,-34h-63.66z"/><path fill="#FFFFFF" d="M74.69 63C67.52 75.76 53.59 84 36 84H0V29H44.34L10.34 63Z"/><circle cx="81" cy="5.5" r="12.5" fill="#FFBD4A"/></g></svg>

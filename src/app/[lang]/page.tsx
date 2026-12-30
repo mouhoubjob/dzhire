@@ -3,6 +3,8 @@ import {
   ArrowRight,
   BadgeCheck,
   BarChart3,
+  Briefcase,
+  Building2,
   Check,
   Download,
   FileSearch,
@@ -18,9 +20,11 @@ import {
   Wand2,
   X,
 } from "lucide-react";
+import { HeroParticles } from "@/components/home/HeroParticles";
 import { HeroVisual } from "@/components/home/HeroVisual";
 import { Faq } from "@/components/home/Faq";
 import { Counter, Reveal } from "@/components/ui/motion";
+import { Tilt } from "@/components/ui/Tilt";
 import { FAQS } from "@/lib/faqs";
 import { SITE_TEXT, TEMPLATE_FILES, site } from "@/lib/site";
 import { alternates, langFromParams, lp } from "@/i18n/config";
@@ -44,12 +48,23 @@ const C = {
     eyebrow: "AI-powered career platform",
     h1a: "Your Next Job Starts With a ",
     h1b: "Better CV.",
-    lead: "Build an ATS-friendly resume, analyze your CV score, and tailor your application to every job opportunity with AI.",
+    lead: "Build an ATS-friendly CV, introduce yourself in a 60-second video, and apply to jobs from verified companies.",
     analyze: "Analyze My CV",
     build: "Build My CV",
     badges: ["No sign-up required", "Word & PDF export", "English & French CVs"],
     glance: "DZHire at a glance",
     stats: ["ATS criteria scored", "job keywords extracted per posting", "export formats: Word & PDF", "free to get started"],
+    jobsTitle: "Apply with more than a CV",
+    seekers: {
+      title: "You're looking for a job",
+      points: ["Record a 60-second video from your phone", "Add your CV and apply in one click", "Only the company you choose sees them"],
+      cta: "See the jobs",
+    },
+    companies: {
+      title: "You're hiring",
+      points: ["Post your job, in any wilaya", "Receive each application with a video and a CV", "Call the right candidates, skip the wasted interviews"],
+      cta: "Register my company",
+    },
     howEyebrow: "How it works",
     howTitle: "From CV to interview in three steps",
     steps: [
@@ -105,12 +120,23 @@ const C = {
     eyebrow: "Plateforme carrière propulsée par l'IA",
     h1a: "Votre prochain emploi commence par un ",
     h1b: "meilleur CV.",
-    lead: "Créez un CV compatible ATS, analysez votre score et adaptez votre candidature à chaque offre d'emploi grâce à l'IA.",
+    lead: "Créez un CV compatible ATS, présentez-vous en 60 secondes de vidéo et postulez aux offres d'entreprises vérifiées.",
     analyze: "Analyser mon CV",
     build: "Créer mon CV",
     badges: ["Sans inscription", "Export Word et PDF", "CV en français et en anglais"],
     glance: "DZHire en bref",
     stats: ["critères ATS évalués", "mots-clés extraits par offre d'emploi", "formats d'export : Word et PDF", "gratuit pour commencer"],
+    jobsTitle: "Postulez avec plus qu'un CV",
+    seekers: {
+      title: "Vous cherchez un emploi",
+      points: ["Enregistrez une vidéo de 60 secondes avec votre téléphone", "Ajoutez votre CV et postulez en un clic", "Seule l'entreprise que vous choisissez les voit"],
+      cta: "Voir les offres",
+    },
+    companies: {
+      title: "Vous recrutez",
+      points: ["Publiez votre offre, dans toutes les wilayas", "Recevez chaque candidature avec une vidéo et un CV", "Appelez les bons candidats, sans entretiens inutiles"],
+      cta: "Inscrire mon entreprise",
+    },
     howEyebrow: "Comment ça marche",
     howTitle: "Du CV à l'entretien en trois étapes",
     steps: [
@@ -199,38 +225,38 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       {/* HERO */}
-      <section className="relative -mt-16 overflow-hidden pt-16">
-        <div className="bg-grid pointer-events-none absolute inset-0 -z-10" />
-        <div className="pointer-events-none absolute -top-32 left-1/2 -z-10 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-b from-fresh/25 to-transparent blur-3xl" />
-        <div className="container-page grid items-center gap-16 pb-28 pt-14 lg:grid-cols-[1.05fr_1fr] lg:pt-24">
+      <section className="relative isolate -mt-16 overflow-hidden pt-16">
+        {/* Quiets the stars behind the text, so it stays easy to read. */}
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(4_19_15/0.72)_45%,transparent_75%)] lg:bg-[linear-gradient(to_right,rgb(4_19_15/0.78)_25%,transparent_56%)]" />
+        <div className="container-page grid items-center gap-4 pb-12 pt-8 sm:gap-8 sm:pb-14 sm:pt-12 lg:grid-cols-[1fr_1.15fr] lg:gap-4 lg:pb-20 lg:pt-14">
           <div>
-            <Reveal>
-              <span className="eyebrow">
+            <Reveal className="max-sm:hidden">
+              <span className="eyebrow border-fresh/35 bg-fresh/10 text-[#dcebe2]">
                 <Sparkles className="h-3.5 w-3.5" /> {c.eyebrow}
               </span>
             </Reveal>
             <Reveal delay={0.05}>
-              <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.05] sm:text-6xl lg:text-[4.1rem]">
-                {c.h1a}<span className="text-gradient">{c.h1b}</span>
+              <h1 className="text-[2.4rem] sm:mt-6 font-extrabold leading-[1.05] text-white sm:text-6xl lg:text-[3.6rem]">
+                {c.h1a}<span className="text-fresh">{c.h1b}</span>
               </h1>
             </Reveal>
             <Reveal delay={0.12}>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#dcebe2]">
                 {c.lead}
               </p>
             </Reveal>
             <Reveal delay={0.18}>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <Link href={lp(lang, "/ats-checker")} className="btn-primary h-13 px-7 text-base">
+              <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row">
+                <Link href={lp(lang, "/ats-checker")} className="btn h-13 bg-fresh px-7 text-base text-deep-900 hover:-translate-y-0.5 hover:bg-[#6cc79b]">
                   {c.analyze} <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link href={lp(lang, "/cv-builder")} className="btn-secondary h-13 px-7 text-base">
+                <Link href={lp(lang, "/cv-builder")} className="btn h-13 border border-white/25 bg-white/5 px-7 text-base text-white hover:border-fresh hover:bg-white/10">
                   <PenLine className="h-4 w-4" /> {c.build}
                 </Link>
               </div>
             </Reveal>
             <Reveal delay={0.24}>
-              <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+              <ul className="mt-8 hidden flex-wrap gap-x-6 gap-y-2 text-sm text-[#dcebe2]/85 sm:flex">
                 {c.badges.map((t) => (
                   <li key={t} className="flex items-center gap-1.5">
                     <BadgeCheck className="h-4 w-4 text-fresh" /> {t}
@@ -239,21 +265,66 @@ export default async function HomePage({ params }: Props) {
               </ul>
             </Reveal>
           </div>
-          <HeroVisual />
+          <HeroParticles />
         </div>
       </section>
 
       {/* STATS */}
-      <section aria-label={c.glance} className="border-y border-line bg-white">
+      <section aria-label={c.glance} className="border-y border-line bg-canvas/60">
         <div className="container-page grid grid-cols-2 gap-8 py-10 md:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="text-center">
-              <div className="font-display text-3xl font-extrabold text-forest sm:text-4xl">
+              <div className="font-display text-3xl font-extrabold text-gold sm:text-4xl">
                 <Counter to={s.to} suffix={s.suffix} />
               </div>
               <div className="mt-1 text-sm text-muted">{s.label}</div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* JOBS: candidates and companies */}
+      <section className="container-page pt-24" aria-labelledby="jobs">
+        <Reveal>
+          <h2 id="jobs" className="text-3xl font-extrabold sm:text-4xl">{c.jobsTitle}</h2>
+        </Reveal>
+        <div className="mt-10 grid gap-6 lg:grid-cols-[1.25fr_1fr]">
+          <Reveal>
+            <Tilt max={4}>
+              <div className="flex h-full flex-col rounded-[1.75rem] bg-gradient-to-br from-forest to-deep p-8 text-white shadow-lift sm:p-10">
+                <Briefcase className="h-8 w-8 text-fresh" aria-hidden />
+                <h3 className="mt-5 text-2xl font-extrabold text-white sm:text-3xl">{c.seekers.title}</h3>
+                <ul className="mt-6 mb-8 space-y-3 text-white/90">
+                  {c.seekers.points.map((x) => (
+                    <li key={x} className="flex gap-3">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-fresh" strokeWidth={3} aria-hidden /> {x}
+                    </li>
+                  ))}
+                </ul>
+                <Link href={lp(lang, "/jobs")} className="btn mt-auto self-start bg-white px-6 text-forest hover:bg-fresh-50">
+                  {c.seekers.cta} <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </Tilt>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <Tilt max={4}>
+              <div className="flex h-full flex-col rounded-[1.75rem] border border-line bg-white p-8 shadow-soft sm:p-10">
+                <Building2 className="h-8 w-8 text-forest" aria-hidden />
+                <h3 className="mt-5 text-2xl font-extrabold sm:text-3xl">{c.companies.title}</h3>
+                <ul className="mt-6 mb-8 space-y-3 text-muted">
+                  {c.companies.points.map((x) => (
+                    <li key={x} className="flex gap-3">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-forest" strokeWidth={3} aria-hidden /> {x}
+                    </li>
+                  ))}
+                </ul>
+                <Link href={lp(lang, "/employers")} className="btn-primary mt-auto self-start px-6">
+                  {c.companies.cta} <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </Tilt>
+          </Reveal>
         </div>
       </section>
 
@@ -272,7 +343,7 @@ export default async function HomePage({ params }: Props) {
               <div className="card group relative h-full p-7 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
                 <div className="relative mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-forest to-deep text-white shadow-glow transition-transform duration-300 group-hover:scale-105">
                   <s.icon className="h-7 w-7" />
-                  <span className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full border-2 border-white bg-fresh text-xs font-bold text-white">
+                  <span className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full border-2 border-white bg-fresh text-xs font-bold text-deep-900">
                     {i + 1}
                   </span>
                 </div>
@@ -285,7 +356,7 @@ export default async function HomePage({ params }: Props) {
       </section>
 
       {/* SERVICES */}
-      <section className="bg-white py-24" aria-labelledby="services">
+      <section className="border-y border-line bg-canvas/60 py-24" aria-labelledby="services">
         <div className="container-page">
           <Reveal className="mx-auto max-w-2xl text-center">
             <span className="eyebrow">{c.toolsEyebrow}</span>
@@ -297,9 +368,10 @@ export default async function HomePage({ params }: Props) {
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {services.map((s, i) => (
               <Reveal key={s.title} delay={i * 0.1}>
+                <Tilt>
                 <Link
                   href={s.href}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-line bg-canvas p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-fresh/50 hover:bg-white hover:shadow-lift"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-line bg-white p-8 transition-all duration-300 hover:border-fresh/50 hover:shadow-lift"
                 >
                   <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-fresh/0 blur-2xl transition-all duration-500 group-hover:bg-fresh/25" />
                   <span className="grid h-13 w-13 place-items-center rounded-xl bg-white text-forest shadow-soft ring-1 ring-line transition-colors duration-300 group-hover:bg-forest group-hover:text-white">
@@ -312,6 +384,7 @@ export default async function HomePage({ params }: Props) {
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
                 </Link>
+                </Tilt>
               </Reveal>
             ))}
           </div>
@@ -340,7 +413,8 @@ export default async function HomePage({ params }: Props) {
 
       {/* WHY */}
       <section className="container-page py-24" aria-labelledby="why">
-        <Reveal className="max-w-2xl">
+        <div className="grid items-center gap-16 pb-10 lg:grid-cols-2">
+        <Reveal>
           <span className="eyebrow">{c.whyEyebrow}</span>
           <h2 id="why" className="mt-4 text-3xl font-extrabold sm:text-4xl">
             {c.whyTitle}
@@ -349,6 +423,8 @@ export default async function HomePage({ params }: Props) {
             {c.whyLead}
           </p>
         </Reveal>
+        <HeroVisual />
+        </div>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {reasons.map((r, i) => (
             <Reveal key={r.title} delay={(i % 3) * 0.08}>
@@ -363,7 +439,7 @@ export default async function HomePage({ params }: Props) {
       </section>
 
       {/* HELPS */}
-      <section className="bg-white py-24" aria-labelledby="helps">
+      <section className="border-y border-line bg-canvas/60 py-24" aria-labelledby="helps">
         <div className="container-page">
           <Reveal className="mx-auto max-w-2xl text-center">
             <span className="eyebrow">{c.helpsEyebrow}</span>
@@ -390,7 +466,7 @@ export default async function HomePage({ params }: Props) {
             <Reveal delay={0.1}>
               <div className="relative h-full overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-forest to-deep p-8 text-white shadow-lift">
                 <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-fresh/25 blur-3xl" />
-                <div className="relative text-sm font-semibold tracking-wide text-fresh uppercase">{c.afterLabel}</div>
+                <div className="relative text-sm font-semibold tracking-wide text-gold uppercase">{c.afterLabel}</div>
                 <ul className="relative mt-6 space-y-4">
                   {c.after.map((a) => (
                     <li key={a} className="flex gap-3 text-white/90">

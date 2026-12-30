@@ -34,6 +34,8 @@ const T = {
   },
 };
 
+const DARK_LINK = "text-white/80! hover:bg-white/10! hover:text-white!";
+
 /** Red badge with the number of applications waiting for the company's answer. */
 function PendingDot({ n, label }: { n: number; label: string }) {
   return (
@@ -101,17 +103,20 @@ export function Navbar() {
   }, [pathname]);
   const account = signedIn ? { href: t.href("/dashboard"), label: t.dashboard } : { href: t.href("/login"), label: t.login };
 
+  // Every page is dark; the bar only turns white while the phone menu is open.
+  const onDark = !open;
+
   const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   const nav = NAV[t.lang];
 
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled ? "border-b border-line/80 bg-white/80 backdrop-blur-xl" : "border-b border-transparent bg-transparent"
+        onDark && scrolled ? "border-b border-white/10 bg-[#04130f]/85 backdrop-blur-xl" : open ? "border-b border-line/80 bg-white" : "border-b border-transparent bg-transparent"
       }`}
     >
       <nav className="container-page flex h-16 items-center justify-between gap-4" aria-label={t.main}>
-        <Logo lang={t.lang} />
+        <Logo lang={t.lang} light={onDark} />
 
         <ul className="hidden items-center gap-1 xl:flex">
           {nav.map((item) => (
@@ -119,7 +124,9 @@ export function Navbar() {
               <Link
                 href={t.href(item.href)}
                 className={`relative rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
-                  isActive(item.href) ? "text-forest" : "text-muted hover:text-ink"
+                  onDark
+                    ? isActive(item.href) ? "text-white" : "text-white/75 hover:text-white"
+                    : isActive(item.href) ? "text-forest" : "text-muted hover:text-ink"
                 }`}
               >
                 {item.label}
@@ -136,8 +143,8 @@ export function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-2 xl:flex">
-          <LangSwitch lang={t.lang} path={path} label={t.switchTo} />
-          <Link href={account.href} className="btn-ghost relative whitespace-nowrap">
+          <LangSwitch lang={t.lang} path={path} label={t.switchTo} className={onDark ? DARK_LINK : ""} />
+          <Link href={account.href} className={`btn-ghost relative whitespace-nowrap ${onDark ? DARK_LINK : ""}`}>
             {account.label}
             {pending > 0 && <PendingDot n={pending} label={t.pending(pending)} />}
           </Link>
@@ -151,10 +158,10 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-1 xl:hidden">
-          <LangSwitch lang={t.lang} path={path} label={t.switchTo} />
+          <LangSwitch lang={t.lang} path={path} label={t.switchTo} className={onDark ? DARK_LINK : ""} />
           <button
             type="button"
-            className="btn-ghost -mr-2 px-3"
+            className={`btn-ghost -mr-2 px-3 ${onDark ? DARK_LINK : ""}`}
             aria-label={open ? t.close : t.open}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}

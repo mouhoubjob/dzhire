@@ -38,7 +38,7 @@ export function SeoBlock({ title, children }: { title: string; children: React.R
         <h2 id={title.replace(/\W+/g, "-").toLowerCase()} className="text-2xl font-extrabold sm:text-3xl">
           {title}
         </h2>
-        <div className="prose-dz mt-5 space-y-4 leading-relaxed text-muted [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-ink [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-ink">
+        <div className="prose-dz mt-5 space-y-4 leading-relaxed text-muted [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-gold [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-ink">
           {children}
         </div>
       </div>

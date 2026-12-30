@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { SiteMain } from "@/components/layout/SiteMain";
 import { ToastProvider } from "@/components/ui/Toast";
 import { SITE_TEXT, site } from "@/lib/site";
 import { LANGS, OG_LOCALE, alternates, langFromParams, lp } from "@/i18n/config";
@@ -82,7 +83,7 @@ export default async function RootLayout({ children, params }: { children: React
         <LangProvider lang={lang}>
           <ToastProvider>
             <Navbar />
-            <main id="main">{children}</main>
+            <SiteMain>{children}</SiteMain>
             <Footer lang={lang} />
           </ToastProvider>
         </LangProvider>

@@ -68,7 +68,7 @@ const T = {
     blank: "Start blank",
     live: "Live preview",
     a4: "A4 · ATS-friendly single column",
-    lang: "CV language",
+    cvLang: "CV language",
     langHint: "Headings and labels inside your CV",
   },
   fr: {
@@ -107,7 +107,7 @@ const T = {
     blank: "Repartir de zéro",
     live: "Aperçu en direct",
     a4: "A4 · une colonne compatible ATS",
-    lang: "Langue du CV",
+    cvLang: "Langue du CV",
     langHint: "Titres et libellés à l'intérieur de votre CV",
   },
 };
@@ -321,10 +321,10 @@ export function CvBuilder() {
         <div className={`space-y-3 ${mobileView === "preview" ? "hidden lg:block" : ""}`}>
           <div className="card flex flex-wrap items-center justify-between gap-3 px-5 py-3">
             <div>
-              <p className="text-sm font-semibold text-ink">{t.lang}</p>
+              <p className="text-sm font-semibold text-ink">{t.cvLang}</p>
               <p className="text-xs text-muted">{t.langHint}</p>
             </div>
-            <div className="grid grid-cols-2 gap-1 rounded-xl bg-canvas p-1 ring-1 ring-line" role="radiogroup" aria-label={t.lang}>
+            <div className="grid grid-cols-2 gap-1 rounded-xl bg-canvas p-1 ring-1 ring-line" role="radiogroup" aria-label={t.cvLang}>
               {(
                 [
                   ["en", "English"],
