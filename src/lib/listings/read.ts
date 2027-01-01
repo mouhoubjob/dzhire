@@ -2,6 +2,7 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { isUuid } from "@/lib/jobs/types";
 import { SUPABASE_ANON_KEY, SUPABASE_URL, isSupabaseConfigured } from "@/lib/supabase/config";
+import { flagCode } from "./flags";
 import type { Country, GulfJob, Scholarship } from "./types";
 
 /** Reads as a signed-out visitor: the database itself leaves out hidden and expired rows. */
@@ -26,8 +27,10 @@ export async function scholarships(limit = 300): Promise<Scholarship[]> {
   const sb = visitor();
   if (!sb) return [];
   const { data } = await sb.from("scholarships").select("*").order("deadline").limit(limit);
-  return (data ?? []) as Scholarship[];
+  return ((data ?? []) as Scholarship[]).map(withFlag);
 }
+
+const withFlag = (s: Scholarship): Scholarship => ({ ...s, flag: flagCode(s.country) });
 
 async function one<T>(table: "gulf_jobs" | "scholarships", id: string): Promise<T | null> {
   const sb = visitor();
@@ -35,4 +38,7 @@ async function one<T>(table: "gulf_jobs" | "scholarships", id: string): Promise<
   return (await sb.from(table).select("*").eq("id", id).maybeSingle()).data as T | null;
 }
 export const gulfJob = (id: string) => one<GulfJob>("gulf_jobs", id);
-export const scholarship = (id: string) => one<Scholarship>("scholarships", id);
+export const scholarship = async (id: string) => {
+  const s = await one<Scholarship>("scholarships", id);
+  return s && withFlag(s);
+};

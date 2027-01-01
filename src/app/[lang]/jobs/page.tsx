@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { ArrowRight, Briefcase, Building2, MapPin } from "lucide-react";
+import { ArrowRight, Briefcase, Building2 } from "lucide-react";
 import Link from "next/link";
+import { Flag } from "@/components/listings/Flag";
 import { GulfJobCard } from "@/components/listings/GulfJobCard";
 import { PageHero } from "@/components/ui/PageHero";
 import { alternates, langFromParams, lp } from "@/i18n/config";
@@ -68,7 +69,7 @@ export default async function JobsPage({ params }: Props) {
         {by.map((x) => (
           <Link key={x.k} href={lp(lang, `/jobs/${x.slug}`)} className="card group flex items-center justify-between gap-3 p-5 transition hover:border-forest">
             <span>
-              <span className="flex items-center gap-2 text-lg font-bold"><MapPin className="h-5 w-5 shrink-0 text-forest" aria-hidden /> {x[lang].name}</span>
+              <span className="flex items-center gap-2 text-lg font-bold"><Flag code={x.k} className="h-6" /> {x[lang].name}</span>
               <span className="mt-1 block text-sm text-muted">{c.count(x.jobs.length)}</span>
             </span>
             <ArrowRight className="h-5 w-5 shrink-0 text-forest transition-transform group-hover:translate-x-1" aria-hidden />
@@ -79,7 +80,7 @@ export default async function JobsPage({ params }: Props) {
       {by.map((x) => (
         <section key={x.k} className="container-page pt-14" aria-labelledby={x.slug}>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id={x.slug} className="text-2xl font-extrabold sm:text-3xl">{x[lang].name}</h2>
+            <h2 id={x.slug} className="flex items-center gap-3 text-2xl font-extrabold sm:text-3xl"><Flag code={x.k} className="h-6" /> {x[lang].name}</h2>
             {x.jobs.length > 4 && (
               <Link href={lp(lang, `/jobs/${x.slug}`)} className="btn-secondary">{c.all} ({x.jobs.length}) <ArrowRight className="h-4 w-4" aria-hidden /></Link>
             )}

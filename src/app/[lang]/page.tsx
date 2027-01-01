@@ -21,9 +21,11 @@ import {
 import { HeroParticles } from "@/components/home/HeroParticles";
 import { HeroVisual } from "@/components/home/HeroVisual";
 import { Faq } from "@/components/home/Faq";
+import { Flag } from "@/components/listings/Flag";
 import { GulfJobCard } from "@/components/listings/GulfJobCard";
 import { ScholarshipCard } from "@/components/listings/ScholarshipBoard";
 import { gulfJobs, scholarships } from "@/lib/listings/read";
+import { COUNTRIES, COUNTRY } from "@/lib/listings/types";
 import { Counter, Reveal } from "@/components/ui/motion";
 import { Tilt } from "@/components/ui/Tilt";
 import { FAQS } from "@/lib/faqs";
@@ -105,6 +107,8 @@ const C = {
     templateText: "An editable Microsoft Word (.docx) template with standard headings and guidance in every section. Anonymous and suitable for any profession.",
     templateCta: "Download Free ATS CV Template",
     templateOther: "French version (Modèle CV)",
+    flagsTitle: "Explore by destination",
+    flags: { jobs: "Jobs", grants: "Scholarships", eu: "European Union", soon: "soon" },
     faqTitle: "Frequently asked questions",
     faqLead: "Jobs, scholarships, your CV and your privacy: the essentials.",
     ctaTitle: "Ready for your next step?",
@@ -170,6 +174,8 @@ const C = {
     templateText: "Un modèle Microsoft Word (.docx) modifiable, avec des rubriques standard et des conseils dans chaque section. Anonyme et adapté à tous les métiers.",
     templateCta: "Télécharger le modèle de CV ATS gratuit",
     templateOther: "Version anglaise (English template)",
+    flagsTitle: "Explorez par destination",
+    flags: { jobs: "Emplois", grants: "Bourses", eu: "Union européenne", soon: "bientôt" },
     faqTitle: "Questions fréquentes",
     faqLead: "Emplois, bourses, votre CV et vos données : l'essentiel.",
     ctaTitle: "Prêt pour la prochaine étape ?",
@@ -194,6 +200,10 @@ export default async function HomePage({ params }: Props) {
   const other = lang === "fr" ? "en" : "fr";
   const steps = c.steps.map((x, i) => ({ ...x, icon: ICONS.steps[i] }));
   const services = c.services.map((x, i) => ({ ...x, icon: ICONS.services[i], href: lp(lang, SERVICE_HREFS[i]) }));
+  const destinations = [
+    ...COUNTRIES.map((k) => ({ code: k as string, name: COUNTRY[k][lang].name, jobs: `/jobs/${COUNTRY[k].slug}` as string | null })),
+    { code: "eu", name: c.flags.eu, jobs: null },
+  ];
   const reasons = c.reasons.map((x, i) => ({ ...x, icon: ICONS.reasons[i] }));
   const stats = STAT_VALUES.map((x, i) => ({ ...x, label: c.stats[i] }));
   const faqJsonLd = {
@@ -523,6 +533,30 @@ export default async function HomePage({ params }: Props) {
             </div>
           </div>
         </Reveal>
+      </section>
+
+      {/* DESTINATIONS */}
+      <section className="container-page pt-20" aria-labelledby="destinations">
+        <h2 id="destinations" className="text-center text-2xl font-extrabold sm:text-3xl">{c.flagsTitle}</h2>
+        <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {destinations.map((d) => (
+            <li key={d.code}>
+              <div className="flex h-full flex-col items-center rounded-2xl border border-white/15 bg-white/5 px-2 pt-6 pb-3 text-center">
+                <Flag code={d.code} className="h-12 sm:h-14" />
+                <h3 className="mt-3 mb-auto text-base font-bold">{d.name}</h3>
+                <p className="mt-1 flex flex-col items-center justify-center text-sm sm:flex-row">
+                  {d.jobs ? (
+                    <Link href={lp(lang, d.jobs)} aria-label={`${c.flags.jobs}: ${d.name}`} className="inline-flex min-h-11 items-center px-2 font-semibold text-forest underline-offset-4 hover:underline">{c.flags.jobs}</Link>
+                  ) : (
+                    <span className="inline-flex min-h-11 items-center px-2 text-muted">{c.flags.jobs} ({c.flags.soon})</span>
+                  )}
+                  <span aria-hidden className="hidden text-muted sm:inline">/</span>
+                  <Link href={lp(lang, `/scholarships?country=${d.code}`)} aria-label={`${c.flags.grants}: ${d.name}`} className="inline-flex min-h-11 items-center px-2 font-semibold text-forest underline-offset-4 hover:underline">{c.flags.grants}</Link>
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />

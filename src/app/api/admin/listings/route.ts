@@ -2,6 +2,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { isAdminEmail } from "@/lib/admin";
 import { json } from "@/lib/http";
+import { flagCode } from "@/lib/listings/flags";
 import { COUNTRIES, LEVELS, today } from "@/lib/listings/types";
 import { getSupabaseAdmin, getSupabaseServer } from "@/lib/supabase/server";
 
@@ -72,5 +73,5 @@ export async function POST(req: Request) {
   }
   if (result.error || !result.data) return json({ error: "Update failed" }, 500);
   revalidatePath("/[lang]", "page"); // the cached home page shows the newest ones
-  return json({ row: result.data });
+  return json({ row: b.table === "scholarships" ? { ...result.data, flag: flagCode(result.data.country) } : result.data });
 }

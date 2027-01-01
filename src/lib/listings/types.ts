@@ -44,6 +44,8 @@ export interface Scholarship {
   title: string;
   provider: string;
   country: string;
+  /** Added when read: two-letter code for the flag, when the name is recognised. */
+  flag?: string | null;
   levels: Level[];
   funding: "full" | "partial";
   covers: string | null;

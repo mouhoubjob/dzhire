@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { useToast } from "@/components/ui/Toast";
 import { useT } from "@/i18n/LangProvider";
 import { COUNTRIES, LEVELS, STALE_DAYS, daysLeft, hostOf, isOnline, type Country, type GulfJob, type Level, type Scholarship } from "@/lib/listings/types";
+import { Flag } from "./Flag";
 
 /* The owner's private page: in Arabic in both site languages. */
 
@@ -32,7 +33,7 @@ const FIELDS: Record<Table, Field[]> = {
   scholarships: [
     { name: "title", label: "اسم المنحة", required: true, min: 3, max: 160 },
     { name: "provider", label: "الجامعة أو الجهة", required: true, min: 2, max: 140 },
-    { name: "country", label: "البلد", required: true, min: 2, max: 60 },
+    { name: "country", label: "البلد", required: true, hint: "اسم بلد واحد، ليظهر علمه أمام المنحة", min: 2, max: 60 },
     { name: "deadline", label: "آخر أجل للتقديم", type: "date", required: true, hint: "خذه من الموقع الرسمي" },
     { name: "apply_url", label: "رابط التقديم الرسمي", type: "url", required: true, hint: "يجب أن يبدأ بـ https://", max: 1000 },
     { name: "funding", label: "التمويل", type: "choice", required: true, options: [["full", "كامل"], ["partial", "جزئي"]] },
@@ -213,9 +214,9 @@ export function AdminListings({ jobs, scholarships, ready }: { jobs: GulfJob[]; 
             <div key={r.id} className="card flex flex-wrap items-center gap-4 p-5">
               <div className="min-w-0 flex-1 basis-72">
                 {s.on ? (
-                  <Link href={t.href(job ? `/jobs/offer/${r.id}` : `/scholarships/${r.id}`)} className="font-bold break-words hover:text-forest"><bdi>{r.title}</bdi></Link>
+                  <Link href={t.href(job ? `/jobs/offer/${r.id}` : `/scholarships/${r.id}`)} className="font-bold break-words hover:text-forest"><Flag code={job ? r.country : r.flag} className="me-2 h-4 align-[-2px]" /><bdi>{r.title}</bdi></Link>
                 ) : (
-                  <span className="font-bold break-words"><bdi>{r.title}</bdi></span>
+                  <span className="font-bold break-words"><Flag code={job ? r.country : r.flag} className="me-2 h-4 align-[-2px]" /><bdi>{r.title}</bdi></span>
                 )}
                 <p className="mt-1 text-sm text-muted">
                   <bdi>{job ? r.company : r.provider}</bdi> · <bdi>{job ? COUNTRY_AR[r.country] : r.country}</bdi> · <a href={r.apply_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-forest underline underline-offset-2"><bdi>{hostOf(r.apply_url)}</bdi></a>

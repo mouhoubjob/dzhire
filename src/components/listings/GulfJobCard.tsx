@@ -2,12 +2,15 @@ import { Building2, MapPin } from "lucide-react";
 import Link from "next/link";
 import { lp, type Lang } from "@/i18n/config";
 import { COUNTRY, listingDate, type GulfJob } from "@/lib/listings/types";
+import { Flag } from "./Flag";
 import { DaysLeft, WhoCanApply } from "./parts";
 
 export function GulfJobCard({ job: j, lang }: { job: GulfJob; lang: Lang }) {
   return (
     <Link href={lp(lang, `/jobs/offer/${j.id}`)} className="card flex h-full flex-col p-5 transition hover:border-forest">
-      <h3 className="text-lg font-bold break-words text-ink" dir="auto">{j.title}</h3>
+      <h3 className="flex items-start gap-2.5 text-lg font-bold text-ink">
+        <Flag code={j.country} className="mt-1 h-5" /> <span className="min-w-0 break-words" dir="auto">{j.title}</span>
+      </h3>
       <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-forest">
         <Building2 className="h-4 w-4 shrink-0" aria-hidden /> {j.company}
       </p>

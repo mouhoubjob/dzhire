@@ -3,6 +3,7 @@ import { ArrowLeft, Banknote, Building2, MapPin } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import { Flag } from "@/components/listings/Flag";
 import { ApplyOutside, TextBlock, WhoCanApply } from "@/components/listings/parts";
 import { PrepareCv } from "@/components/listings/PrepareCv";
 import { alternates, langFromParams, lp } from "@/i18n/config";
@@ -39,7 +40,9 @@ export default async function OfferPage({ params }: Props) {
       <div className="mt-3 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
         <article className="min-w-0 space-y-5">
           <header>
-            <h1 className="text-3xl font-extrabold break-words sm:text-4xl" dir="auto">{job.title}</h1>
+            <h1 className="flex items-start gap-3.5 text-3xl font-extrabold sm:text-4xl">
+              <Flag code={job.country} className="mt-1.5 h-6 sm:h-7" /> <span className="min-w-0 break-words" dir="auto">{job.title}</span>
+            </h1>
             <p className="mt-2 flex items-center gap-2 text-lg font-semibold text-forest"><Building2 className="h-5 w-5 shrink-0" aria-hidden /> {job.company}</p>
             <p className="mt-3 mb-4 flex flex-wrap gap-x-5 gap-y-1 text-muted">
               <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" aria-hidden /> {job.city ? `${job.city}, ` : ""}{country[lang].name}</span>

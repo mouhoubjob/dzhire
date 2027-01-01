@@ -5,6 +5,7 @@ import { ScholarshipBoard } from "@/components/listings/ScholarshipBoard";
 import { PageHero } from "@/components/ui/PageHero";
 import { alternates, langFromParams, lp } from "@/i18n/config";
 import { scholarships } from "@/lib/listings/read";
+import { COUNTRIES } from "@/lib/listings/types";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -39,10 +40,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export const dynamic = "force-dynamic";
 
-export default async function ScholarshipsPage({ params }: Props) {
+export default async function ScholarshipsPage({ params, searchParams }: Props & { searchParams: Promise<{ country?: string | string[] }> }) {
   const lang = await langFromParams(params);
   const c = C[lang];
-  const items = await scholarships();
+  const [items, { country }] = await Promise.all([scholarships(), searchParams]);
+  // ?country=qa, from the flags of the home page; "eu" stands for all its members
+  const known = typeof country === "string" && (country === "eu" || COUNTRIES.some((k) => k === country) || items.some((s) => s.flag === country));
   return (
     <>
       <PageHero
@@ -52,7 +55,7 @@ export default async function ScholarshipsPage({ params }: Props) {
       />
       <section className="container-page">
         {items.length ? (
-          <ScholarshipBoard items={items} />
+          <ScholarshipBoard key={String(country)} items={items} initialCountry={known ? (country as string) : ""} />
         ) : (
           <div className="card mx-auto max-w-xl p-8 text-center">
             <GraduationCap className="mx-auto h-8 w-8 text-forest" aria-hidden />
