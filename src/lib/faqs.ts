@@ -1,11 +1,23 @@
 const FAQS_EN = [
   {
-    q: "How do I apply for a job on DZHire?",
-    a: "Create a free account, record a 60-second video and add your CV as a PDF. Then open a job and send your application. Your profile is reused, so the next applications take only a moment.",
+    q: "How do I apply for a Gulf job or a scholarship?",
+    a: "Open the ad, read the requirements and get your CV ready. The apply button then takes you to the official site, where you send your application. You don't need a DZHire account.",
+  },
+  {
+    q: "Is DZHire the employer or a recruitment agency?",
+    a: "No. We share public ads and link to their official page. The employer or institution decides, and its page is always the reference for requirements and deadlines.",
+  },
+  {
+    q: "How do I spot a fake job offer?",
+    a: "Be wary of anyone who asks you to pay for a job, a contract or a visa, or who only writes from a personal address. Check the offer on the company's official site. If an ad on DZHire looks wrong, tell us from the contact page.",
+  },
+  {
+    q: "How do I apply on video to a company registered on DZHire?",
+    a: "Create a free account, record a 60-second video and add your CV as a PDF. Then open one of these companies' jobs and send your application. Your profile is reused, so the next applications take only a moment.",
   },
   {
     q: "Who can see my video, CV and phone number?",
-    a: "Only the company you apply to. Companies can't browse candidates, and you can withdraw an application at any time.",
+    a: "Only the DZHire company you apply to. Gulf employers and scholarship providers receive nothing from us. Companies can't browse candidates, and you can withdraw an application at any time.",
   },
   {
     q: "How does a company post a job?",
@@ -43,12 +55,24 @@ const FAQS_EN = [
 
 const FAQS_FR = [
   {
-    q: "Comment postuler à une offre sur DZHire ?",
-    a: "Créez un compte gratuit, enregistrez une vidéo de 60 secondes et ajoutez votre CV en PDF. Ouvrez ensuite une offre et envoyez votre candidature. Votre profil est réutilisé : les candidatures suivantes ne prennent qu'un instant.",
+    q: "Comment postuler à un emploi dans le Golfe ou à une bourse ?",
+    a: "Ouvrez l'annonce, lisez les conditions et préparez votre CV. Le bouton vous mène ensuite au site officiel, où vous envoyez votre candidature. Aucun compte DZHire n'est nécessaire.",
+  },
+  {
+    q: "DZHire est-il l'employeur ou une agence de recrutement ?",
+    a: "Non. Nous relayons des annonces publiques avec le lien vers leur page officielle. La décision revient à l'employeur ou à l'établissement, et sa page fait toujours référence pour les conditions et les dates.",
+  },
+  {
+    q: "Comment reconnaître une fausse offre d'emploi ?",
+    a: "Méfiez-vous de toute personne qui vous demande de payer un emploi, un contrat ou un visa, ou qui n'écrit que depuis une adresse personnelle. Vérifiez l'offre sur le site officiel de l'entreprise. Si une annonce sur DZHire vous semble douteuse, signalez-la depuis la page de contact.",
+  },
+  {
+    q: "Comment postuler en vidéo à une entreprise inscrite sur DZHire ?",
+    a: "Créez un compte gratuit, enregistrez une vidéo de 60 secondes et ajoutez votre CV en PDF. Ouvrez ensuite une offre de ces entreprises et envoyez votre candidature. Votre profil est réutilisé : les candidatures suivantes ne prennent qu'un instant.",
   },
   {
     q: "Qui peut voir ma vidéo, mon CV et mon téléphone ?",
-    a: "Uniquement l'entreprise à laquelle vous postulez. Les entreprises ne peuvent pas parcourir les candidats, et vous pouvez retirer une candidature à tout moment.",
+    a: "Uniquement l'entreprise inscrite sur DZHire à laquelle vous postulez. Les employeurs du Golfe et les organismes de bourses ne reçoivent rien de notre part. Les entreprises ne peuvent pas parcourir les candidats, et vous pouvez retirer une candidature à tout moment.",
   },
   {
     q: "Comment une entreprise publie-t-elle une offre ?",

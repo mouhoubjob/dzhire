@@ -9,18 +9,21 @@ const T: Record<Lang, { cols: Col[]; tagline: string; rights: string; built: str
   en: {
     cols: [
       {
-        title: "Jobs",
+        title: "Jobs and studies",
         links: [
-          { href: "/jobs", label: "Job offers" },
-          { href: "/video-profile", label: "Apply on video" },
+          { href: "/jobs/uae", label: "Jobs in the UAE" },
+          { href: "/jobs/qatar", label: "Jobs in Qatar" },
+          { href: "/jobs/saudi-arabia", label: "Jobs in Saudi Arabia" },
+          { href: "/scholarships", label: "Scholarships" },
+          { href: "/video-profile", label: "Video CV" },
           { href: "/employers", label: "Hire with DZHire" },
         ],
       },
       {
         title: "CV tools",
         links: [
-          { href: "/cv-builder", label: "CV Builder" },
-          { href: "/ats-checker", label: "ATS Resume Checker" },
+          { href: "/cv-builder", label: "CV Maker" },
+          { href: "/ats-checker", label: "ATS Score" },
           { href: "/cv-optimizer", label: "AI CV Optimizer" },
           { href: TEMPLATE_FILES.en, label: "Free ATS CV Template", download: true },
           { href: TEMPLATE_FILES.fr, label: "French CV Template (Modèle CV)", download: true },
@@ -38,17 +41,20 @@ const T: Record<Lang, { cols: Col[]; tagline: string; rights: string; built: str
         ],
       },
     ],
-    tagline: "Jobs and recruitment in Algeria: verified companies, applications with a CV and a 60-second video.",
+    tagline: "Gulf jobs and scholarships for Algerians, with official links and free CV tools.",
     rights: "All rights reserved.",
-    built: "Built for candidates and companies in Algeria.",
+    built: "Built for Algerians, at home and abroad.",
   },
   fr: {
     cols: [
       {
-        title: "Emploi",
+        title: "Emploi et études",
         links: [
-          { href: "/jobs", label: "Offres d'emploi" },
-          { href: "/video-profile", label: "Postuler en vidéo" },
+          { href: "/jobs/uae", label: "Emplois aux Émirats" },
+          { href: "/jobs/qatar", label: "Emplois au Qatar" },
+          { href: "/jobs/saudi-arabia", label: "Emplois en Arabie saoudite" },
+          { href: "/scholarships", label: "Bourses d'études" },
+          { href: "/video-profile", label: "CV vidéo" },
           { href: "/employers", label: "Recruter avec DZHire" },
         ],
       },
@@ -56,7 +62,7 @@ const T: Record<Lang, { cols: Col[]; tagline: string; rights: string; built: str
         title: "Outils CV",
         links: [
           { href: "/cv-builder", label: "Créateur de CV" },
-          { href: "/ats-checker", label: "Vérificateur de CV ATS" },
+          { href: "/ats-checker", label: "Score ATS" },
           { href: "/cv-optimizer", label: "Optimiseur de CV par IA" },
           { href: TEMPLATE_FILES.fr, label: "Modèle de CV ATS gratuit", download: true },
           { href: TEMPLATE_FILES.en, label: "Modèle de CV en anglais", download: true },
@@ -74,9 +80,9 @@ const T: Record<Lang, { cols: Col[]; tagline: string; rights: string; built: str
         ],
       },
     ],
-    tagline: "Emploi et recrutement en Algérie : des entreprises vérifiées, des candidatures avec CV et vidéo de 60 secondes.",
+    tagline: "Emplois dans le Golfe et bourses pour les Algériens, avec liens officiels et outils CV gratuits.",
     rights: "Tous droits réservés.",
-    built: "Conçu pour les candidats et les entreprises en Algérie.",
+    built: "Conçu pour les Algériens, au pays et à l'étranger.",
   },
 };
 

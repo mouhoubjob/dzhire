@@ -1,0 +1,5 @@
+{
+  "mode": "review",
+  "approvedHosts": [],
+  "maxPerDay": { "gulf_jobs": 5, "scholarships": 3 }
+}

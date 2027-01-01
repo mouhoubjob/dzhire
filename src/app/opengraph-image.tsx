@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { SLOGAN } from "@/lib/site";
 
-export const alt = "DZHire — Jobs and recruitment in Algeria";
+export const alt = "DZHire — Gulf jobs and scholarships for Algerians";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -32,7 +32,7 @@ export default async function OgImage() {
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 80, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2, maxWidth: 900 }}>{SLOGAN.main}</div>
             <div style={{ fontSize: 48, fontWeight: 500, marginTop: 14, color: "#FFBD4A" }}>{SLOGAN.sub}</div>
-            <div style={{ fontSize: 30, marginTop: 22, color: "#DCEBE2" }}>Emploi et recrutement en Algérie · CV et vidéo de 60 secondes</div>
+            <div style={{ fontSize: 30, marginTop: 22, color: "#DCEBE2" }}>Emplois dans le Golfe · Bourses d'études · CV gratuit</div>
           </div>
         </div>
       </div>

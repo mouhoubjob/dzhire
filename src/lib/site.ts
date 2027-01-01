@@ -17,38 +17,38 @@ function siteUrl(): string {
 export const site = {
   name: "DZHire",
   url: siteUrl(),
-  title: "DZHire — Jobs and Recruitment in Algeria | CV and Video Applications",
+  title: "DZHire — Gulf Jobs and Scholarships for Algerians | Free CV Builder",
   description:
-    "Find a job or hire in Algeria. Verified companies post their jobs, candidates apply with a CV and a 60-second video. Free CV builder and ATS checker included.",
+    "Jobs in the UAE, Qatar and Saudi Arabia, and scholarships open to Algerians, with requirements, deadlines and official links. Free CV builder and ATS checker.",
   keywords: [
-    "jobs in Algeria",
-    "recruitment Algeria",
-    "job offers Algeria",
-    "video CV",
-    "apply for a job online",
-    "post a job Algeria",
+    "Gulf jobs for Algerians",
+    "jobs in UAE for Algerians",
+    "jobs in Qatar for Algerians",
+    "jobs in Saudi Arabia for Algerians",
+    "scholarships for Algerian students",
+    "CV for Gulf jobs",
     "CV builder",
     "ATS resume checker",
   ],
 };
 
 /** Brand slogan: the same English words in every language. */
-export const SLOGAN = { main: "Where Talent Meets Opportunity.", sub: "Hire on video." } as const;
+export const SLOGAN = { main: "Where Talent Meets Opportunity.", sub: "From Algeria to the Gulf." } as const;
 
 /** Site-wide SEO text per language. */
 export const SITE_TEXT = {
   en: { title: site.title, description: site.description, keywords: site.keywords },
   fr: {
-    title: "DZHire — Emploi et recrutement en Algérie | CV et candidature vidéo",
+    title: "DZHire — Emplois dans le Golfe et bourses pour les Algériens | CV gratuit",
     description:
-      "Trouvez un emploi ou recrutez en Algérie. Les entreprises vérifiées publient leurs offres, les candidats postulent avec un CV et une vidéo de 60 secondes. Créateur de CV gratuit inclus.",
+      "Emplois aux Émirats, au Qatar et en Arabie saoudite, et bourses ouvertes aux Algériens : conditions, dates limites et liens officiels. Créateur de CV gratuit.",
     keywords: [
-      "emploi Algérie",
-      "offres d'emploi Algérie",
-      "recrutement Algérie",
-      "CV vidéo",
-      "postuler en ligne",
-      "publier une offre d'emploi",
+      "emploi Golfe Algériens",
+      "emploi Dubaï",
+      "emploi Qatar",
+      "emploi Arabie saoudite",
+      "bourses d'études Algériens",
+      "CV en anglais",
       "créer un CV",
       "CV ATS",
     ],
@@ -59,19 +59,19 @@ export const NAV = {
   en: [
     { href: "/", label: "Home" },
     { href: "/jobs", label: "Jobs" },
-    { href: "/employers", label: "Employers" },
+    { href: "/scholarships", label: "Scholarships" },
     { href: "/video-profile", label: "Video CV" },
-    { href: "/cv-builder", label: "CV Builder" },
-    { href: "/ats-checker", label: "ATS Checker" },
+    { href: "/cv-builder", label: "CV Maker" },
+    { href: "/ats-checker", label: "ATS Score" },
     { href: "/cv-optimizer", label: "CV Optimizer" },
   ],
   fr: [
     { href: "/", label: "Accueil" },
     { href: "/jobs", label: "Emplois" },
-    { href: "/employers", label: "Recruteurs" },
+    { href: "/scholarships", label: "Bourses" },
     { href: "/video-profile", label: "CV vidéo" },
     { href: "/cv-builder", label: "Créateur de CV" },
-    { href: "/ats-checker", label: "Vérificateur ATS" },
+    { href: "/ats-checker", label: "Score ATS" },
     { href: "/cv-optimizer", label: "Optimiseur de CV" },
   ],
 } as const;

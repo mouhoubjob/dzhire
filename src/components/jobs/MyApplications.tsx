@@ -66,7 +66,7 @@ export function MyApplications({ userId }: { userId: string }) {
         {rows?.length === 0 && (
           <div className="card flex flex-wrap items-center justify-between gap-3 p-5">
             <p className="text-sm text-muted">{t.none}</p>
-            <Link href={t.href("/jobs")} className="btn-secondary px-4 text-sm">{t.browse}</Link>
+            <Link href={t.href("/jobs/companies")} className="btn-secondary px-4 text-sm">{t.browse}</Link>
           </div>
         )}
         {rows?.map((r) => (

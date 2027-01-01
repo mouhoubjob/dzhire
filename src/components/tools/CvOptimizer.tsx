@@ -151,6 +151,12 @@ export function CvOptimizer() {
   const top = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // Job ad handed over by a job page
+    const job = sessionStorage.getItem("dzhire.opt.job");
+    if (job) {
+      sessionStorage.removeItem("dzhire.opt.job");
+      setJd(job);
+    }
     const incoming = sessionStorage.getItem("dzhire.opt.import");
     if (!incoming) return;
     sessionStorage.removeItem("dzhire.opt.import");

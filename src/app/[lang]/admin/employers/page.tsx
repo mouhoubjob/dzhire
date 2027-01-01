@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { AdminEmployers, type AdminEmployerRow } from "@/components/talent/AdminEmployers";
 import { AdminJobs, type AdminJobRow } from "@/components/jobs/AdminJobs";
@@ -40,6 +41,7 @@ export default async function AdminEmployersPage({ params }: { params: Promise<{
     <section className="container-page py-10 sm:py-14">
       <p className="text-sm font-semibold text-forest">Admin</p>
       <h1 className="mt-1 text-3xl font-extrabold">{lang === "fr" ? "Employeurs et offres" : "Employers and jobs"}</h1>
+      <Link href={lp(lang, "/admin/listings")} className="btn-primary mt-5" lang="ar" dir="rtl">إضافة وظائف الخليج والمنح</Link>
       <AdminEmployers rows={rows} stats={{ candidates: candidates ?? 0, ready: ready ?? 0 }} />
       <AdminJobs rows={(jobs ?? []) as AdminJobRow[]} />
     </section>

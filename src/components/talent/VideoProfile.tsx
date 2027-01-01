@@ -374,7 +374,7 @@ export function VideoProfile() {
             {busy === "uploading" ? t.uploading : busy === "uploadingCv" ? t.uploadingCv : busy === "saving" ? t.saving : t.save}
           </button>
           {ready && (
-            <Link href={t.href(jobId ? `/jobs/${jobId}` : "/jobs")} className="btn-secondary">
+            <Link href={t.href(jobId ? `/jobs/${jobId}` : "/jobs/companies")} className="btn-secondary">
               {jobId ? t.apply : t.jobs} <ArrowRight className="h-4 w-4" />
             </Link>
           )}

@@ -52,7 +52,7 @@ function LangSwitch({ lang, path, label, className = "" }: { lang: Lang; path: s
   return (
     <a
       href={lp(other, path)}
-      hrefLang={other}
+      hrefLang={other} translate="no"
       lang={other}
       title={label}
       aria-label={label}

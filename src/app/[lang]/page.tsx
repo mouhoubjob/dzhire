@@ -3,16 +3,16 @@ import {
   ArrowRight,
   BadgeCheck,
   Briefcase,
-  Building2,
+  CalendarClock,
   Check,
   Download,
   FileSearch,
   FileText,
+  GraduationCap,
   Lock,
-  MailCheck,
   MapPin,
   PenLine,
-  PhoneCall,
+  Search,
   Send,
   ShieldCheck,
   Video,
@@ -21,8 +21,9 @@ import {
 import { HeroParticles } from "@/components/home/HeroParticles";
 import { HeroVisual } from "@/components/home/HeroVisual";
 import { Faq } from "@/components/home/Faq";
-import { JobLink } from "@/components/jobs/JobLink";
-import { latestJobs } from "@/lib/jobs/latest";
+import { GulfJobCard } from "@/components/listings/GulfJobCard";
+import { ScholarshipCard } from "@/components/listings/ScholarshipBoard";
+import { gulfJobs, scholarships } from "@/lib/listings/read";
 import { Counter, Reveal } from "@/components/ui/motion";
 import { Tilt } from "@/components/ui/Tilt";
 import { FAQS } from "@/lib/faqs";
@@ -31,59 +32,67 @@ import { alternates, langFromParams, lp } from "@/i18n/config";
 import type { Metadata } from "next";
 
 const ICONS = {
-  steps: [Video, Send, PhoneCall],
+  steps: [Search, PenLine, Send],
   services: [PenLine, FileSearch, Wand2],
-  reasons: [ShieldCheck, Video, Lock, MapPin, MailCheck, BadgeCheck],
+  reasons: [BadgeCheck, ShieldCheck, MapPin, CalendarClock, FileText, Lock],
 };
 const SERVICE_HREFS = ["/cv-builder", "/ats-checker", "/cv-optimizer"];
 const STAT_VALUES = [
-  { to: 58, suffix: "" },
+  { to: 3, suffix: "" },
+  { to: 2, suffix: "" },
   { to: 60, suffix: "" },
-  { to: 1, suffix: "" },
   { to: 100, suffix: "%" },
 ];
 
 const C = {
   en: {
-    eyebrow: "Jobs and recruitment in Algeria",
-    lead: "Verified companies post their jobs. Candidates apply with a CV and a 60-second video.",
+    eyebrow: "For Algerians in the Gulf and beyond",
+    lead: "Jobs in the UAE, Qatar and Saudi Arabia, scholarships, and free tools to get your CV ready.",
     seeJobs: "See the jobs",
-    postJob: "Post a job",
+    seeGrants: "See the scholarships",
     buildCv: "No CV yet? Build one for free",
-    badges: ["Verified companies", "Free for candidates", "Private applications"],
+    badges: ["Official links to apply", "Requirements explained", "Free for candidates"],
     glance: "DZHire at a glance",
-    stats: ["wilayas to post and apply in", "seconds of video to stand out", "company sees your application: the one you choose", "free for candidates"],
-    latestTitle: "Latest jobs",
+    stats: ["Gulf countries: UAE, Qatar and Saudi Arabia", "CV languages: English and French", "seconds of video to introduce yourself", "free for candidates"],
+    latestTitle: "Latest jobs in the Gulf",
     latestAll: "All jobs",
-    jobsTitle: "One platform to apply and to hire",
+    grantsTitle: "Scholarships closing soon",
+    grantsAll: "All scholarships",
+    jobsTitle: "Work or study abroad",
     seekers: {
-      title: "You're looking for a job",
-      points: ["Record a 60-second video from your phone", "Add your CV and apply in one click", "Only the company you choose sees them"],
+      title: "You want to work in the Gulf",
+      points: ["Jobs sorted by country: UAE, Qatar, Saudi Arabia", "The description and requirements of each job", "The official link to apply, and no middleman"],
       cta: "See the jobs",
     },
-    companies: {
-      title: "You're hiring",
-      points: ["Post your job, in any wilaya", "Receive each application with a video and a CV", "Call the right candidates, skip the wasted interviews"],
-      cta: "Register my company",
+    students: {
+      title: "You want to study abroad",
+      points: ["What each scholarship covers", "Who can apply, and for which level", "The deadline and the days left"],
+      cta: "See the scholarships",
     },
-    howEyebrow: "How to apply",
-    howTitle: "From profile to interview in three steps",
+    howEyebrow: "How it works",
+    howTitle: "From the ad to your application in three steps",
     steps: [
-      { title: "Prepare your profile", text: "Record your 60-second video and add your CV: a PDF you already have, or one made here for free." },
-      { title: "Apply for a job", text: "Choose a job by wilaya and contract, add a short message and send your application." },
-      { title: "Get called back", text: "The company watches your video, reads your CV and contacts you. Follow every answer in your account." },
+      { title: "Choose a job or a scholarship", text: "Compare countries, requirements and deadlines, all in one place." },
+      { title: "Get your CV ready", text: "Write it in English or French, check its score and adapt it to the ad." },
+      { title: "Apply on the official site", text: "Our link takes you to the employer's or institution's own page." },
     ],
     whyEyebrow: "Why DZHire?",
-    whyTitle: "More human and safer hiring",
-    whyLead: "A CV alone doesn't show how someone speaks, presents themselves or connects with a customer. A short video does, before the first interview.",
+    whyTitle: "A clear and safer way to go abroad",
+    whyLead: "Ads are scattered across dozens of sites, and some are scams. We bring them together, explain them and show you where they come from.",
     reasons: [
-      { title: "Verified companies", text: "We check the commercial register (RC) or NIF of each company before it can post a job." },
-      { title: "A video, not just a CV", text: "Show your energy and your languages, even without a degree or long experience." },
-      { title: "Private applications", text: "Your video, CV and phone number go only to the company you apply to." },
-      { title: "Everywhere in Algeria", text: "Search and post jobs by wilaya and by type of contract." },
-      { title: "Clear answers", text: "Follow the status of each application, and get an email when a company accepts it." },
-      { title: "Free for candidates", text: "Create your profile, build your CV and apply without paying anything." },
+      { title: "Checked sources", text: "Each ad shows its official link and the date we last checked it." },
+      { title: "No fees for a job", text: "We never charge for a job, a contract or a visa. Be wary of anyone who does." },
+      { title: "Three Gulf countries", text: "The UAE, Qatar and Saudi Arabia, each with its own page." },
+      { title: "Up-to-date deadlines", text: "See the days left at a glance. Closed ads leave the site on their own." },
+      { title: "A CV ready for the Gulf", text: "Free tools to write, check and adapt your CV in English or French." },
+      { title: "Your details stay yours", text: "You apply directly on the official site: we don't pass your CV to anyone." },
     ],
+    video: {
+      title: "Introduce yourself in a 60-second video",
+      text: "Some companies also hire directly on DZHire. Record your video from your phone, add your CV, and apply to them in one click.",
+      cta: "Record my video",
+      companies: "You're hiring? Post a job",
+    },
     toolsEyebrow: "Free CV tools",
     toolsTitle: "A better CV for a better application",
     toolsLead: "Many companies filter CVs with software before reading them. Check yours, improve it, then apply.",
@@ -97,50 +106,58 @@ const C = {
     templateCta: "Download Free ATS CV Template",
     templateOther: "French version (Modèle CV)",
     faqTitle: "Frequently asked questions",
-    faqLead: "Applying, hiring, your CV and your privacy: the essentials.",
-    ctaTitle: "Ready to apply or to hire?",
-    ctaLead: "Candidates prepare their profile in a few minutes. Companies post their job as soon as they're verified.",
+    faqLead: "Jobs, scholarships, your CV and your privacy: the essentials.",
+    ctaTitle: "Ready for your next step?",
+    ctaLead: "Find the job or the scholarship that fits you, and get your CV ready today.",
   },
   fr: {
-    eyebrow: "Emploi et recrutement en Algérie",
-    lead: "Les entreprises vérifiées publient leurs offres. Les candidats postulent avec un CV et une vidéo de 60 secondes.",
+    eyebrow: "Pour les Algériens du Golfe et d'ailleurs",
+    lead: "Des emplois aux Émirats, au Qatar et en Arabie saoudite, des bourses d'études et des outils gratuits pour préparer votre CV.",
     seeJobs: "Voir les offres",
-    postJob: "Publier une offre",
+    seeGrants: "Voir les bourses",
     buildCv: "Pas encore de CV ? Créez-le gratuitement",
-    badges: ["Entreprises vérifiées", "Gratuit pour les candidats", "Candidatures privées"],
+    badges: ["Liens officiels pour postuler", "Conditions expliquées", "Gratuit pour les candidats"],
     glance: "DZHire en bref",
-    stats: ["wilayas où publier et postuler", "secondes de vidéo pour convaincre", "entreprise voit votre candidature : celle que vous choisissez", "gratuit pour les candidats"],
-    latestTitle: "Dernières offres",
+    stats: ["pays du Golfe : Émirats, Qatar et Arabie saoudite", "langues de CV : français et anglais", "secondes de vidéo pour vous présenter", "gratuit pour les candidats"],
+    latestTitle: "Dernières offres dans le Golfe",
     latestAll: "Toutes les offres",
-    jobsTitle: "Une seule plateforme pour postuler et recruter",
+    grantsTitle: "Bourses bientôt clôturées",
+    grantsAll: "Toutes les bourses",
+    jobsTitle: "Travailler ou étudier à l'étranger",
     seekers: {
-      title: "Vous cherchez un emploi",
-      points: ["Enregistrez une vidéo de 60 secondes avec votre téléphone", "Ajoutez votre CV et postulez en un clic", "Seule l'entreprise que vous choisissez les voit"],
+      title: "Vous voulez travailler dans le Golfe",
+      points: ["Des offres par pays : Émirats, Qatar, Arabie saoudite", "La description et les conditions de chaque poste", "Le lien officiel pour postuler, sans intermédiaire"],
       cta: "Voir les offres",
     },
-    companies: {
-      title: "Vous recrutez",
-      points: ["Publiez votre offre, dans toutes les wilayas", "Recevez chaque candidature avec une vidéo et un CV", "Appelez les bons candidats, sans entretiens inutiles"],
-      cta: "Inscrire mon entreprise",
+    students: {
+      title: "Vous voulez étudier à l'étranger",
+      points: ["Ce que chaque bourse prend en charge", "Qui peut postuler, et pour quel niveau", "La date limite et les jours restants"],
+      cta: "Voir les bourses",
     },
-    howEyebrow: "Comment postuler",
-    howTitle: "Du profil à l'entretien en trois étapes",
+    howEyebrow: "Comment ça marche",
+    howTitle: "De l'annonce à la candidature en trois étapes",
     steps: [
-      { title: "Préparez votre profil", text: "Enregistrez votre vidéo de 60 secondes et ajoutez votre CV : un PDF existant ou un CV créé ici gratuitement." },
-      { title: "Postulez à une offre", text: "Choisissez une offre selon la wilaya et le contrat, ajoutez un court message et envoyez votre candidature." },
-      { title: "Soyez rappelé", text: "L'entreprise regarde votre vidéo, lit votre CV et vous contacte. Suivez chaque réponse depuis votre compte." },
+      { title: "Choisissez une offre ou une bourse", text: "Comparez les pays, les conditions et les dates limites au même endroit." },
+      { title: "Préparez votre CV", text: "Rédigez-le en français ou en anglais, vérifiez sa note et adaptez-le à l'annonce." },
+      { title: "Postulez sur le site officiel", text: "Notre lien vous mène à la page de l'employeur ou de l'établissement." },
     ],
     whyEyebrow: "Pourquoi DZHire ?",
-    whyTitle: "Un recrutement plus humain et plus sûr",
-    whyLead: "Un CV seul ne montre pas comment une personne parle, se présente ou accueille un client. Une courte vidéo, si, avant même le premier entretien.",
+    whyTitle: "Partir à l'étranger, plus clairement et plus sûrement",
+    whyLead: "Les annonces sont dispersées sur des dizaines de sites, et certaines sont des arnaques. Nous les réunissons, nous les expliquons et nous montrons d'où elles viennent.",
     reasons: [
-      { title: "Entreprises vérifiées", text: "Nous contrôlons le registre du commerce (RC) ou le NIF de chaque entreprise avant qu'elle publie une offre." },
-      { title: "Une vidéo, pas seulement un CV", text: "Montrez votre énergie et vos langues, même sans diplôme ni longue expérience." },
-      { title: "Candidatures privées", text: "Votre vidéo, votre CV et votre téléphone ne vont qu'à l'entreprise à laquelle vous postulez." },
-      { title: "Partout en Algérie", text: "Cherchez et publiez des offres par wilaya et par type de contrat." },
-      { title: "Des réponses claires", text: "Suivez l'état de chaque candidature et recevez un e-mail dès qu'une entreprise l'accepte." },
-      { title: "Gratuit pour les candidats", text: "Créez votre profil et votre CV, puis postulez sans rien payer." },
+      { title: "Sources vérifiées", text: "Chaque annonce affiche son lien officiel et la date de notre dernière vérification." },
+      { title: "Aucun frais pour un emploi", text: "Nous ne faisons jamais payer un emploi, un contrat ou un visa. Méfiez-vous de ceux qui le font." },
+      { title: "Trois pays du Golfe", text: "Les Émirats, le Qatar et l'Arabie saoudite, chacun avec sa page." },
+      { title: "Dates limites à jour", text: "Les jours restants en un coup d'œil. Les annonces closes disparaissent d'elles-mêmes." },
+      { title: "Un CV prêt pour le Golfe", text: "Des outils gratuits pour rédiger, vérifier et adapter votre CV en français ou en anglais." },
+      { title: "Vos données restent à vous", text: "Vous postulez directement sur le site officiel : nous ne transmettons votre CV à personne." },
     ],
+    video: {
+      title: "Présentez-vous dans une vidéo de 60 secondes",
+      text: "Certaines entreprises recrutent aussi directement sur DZHire. Enregistrez votre vidéo avec votre téléphone, ajoutez votre CV et postulez en un clic.",
+      cta: "Enregistrer ma vidéo",
+      companies: "Vous recrutez ? Publiez une offre",
+    },
     toolsEyebrow: "Outils CV gratuits",
     toolsTitle: "Un meilleur CV pour une meilleure candidature",
     toolsLead: "Beaucoup d'entreprises filtrent les CV avec un logiciel avant de les lire. Vérifiez le vôtre, améliorez-le, puis postulez.",
@@ -154,9 +171,9 @@ const C = {
     templateCta: "Télécharger le modèle de CV ATS gratuit",
     templateOther: "Version anglaise (English template)",
     faqTitle: "Questions fréquentes",
-    faqLead: "Postuler, recruter, votre CV et vos données : l'essentiel.",
-    ctaTitle: "Prêt à postuler ou à recruter ?",
-    ctaLead: "Les candidats préparent leur profil en quelques minutes. Les entreprises publient leur offre dès qu'elles sont vérifiées.",
+    faqLead: "Emplois, bourses, votre CV et vos données : l'essentiel.",
+    ctaTitle: "Prêt pour la prochaine étape ?",
+    ctaLead: "Trouvez l'offre ou la bourse qui vous correspond et préparez votre CV dès aujourd'hui.",
   },
 };
 
@@ -172,7 +189,7 @@ export const revalidate = 300;
 
 export default async function HomePage({ params }: Props) {
   const lang = await langFromParams(params);
-  const latest = await latestJobs();
+  const [latest, grants] = await Promise.all([gulfJobs(undefined, 4), scholarships(2)]);
   const c = C[lang];
   const other = lang === "fr" ? "en" : "fr";
   const steps = c.steps.map((x, i) => ({ ...x, icon: ICONS.steps[i] }));
@@ -224,8 +241,8 @@ export default async function HomePage({ params }: Props) {
                 <Link href={lp(lang, "/jobs")} className="btn h-13 bg-fresh px-7 text-base text-deep-900 hover:-translate-y-0.5 hover:bg-[#6cc79b]">
                   {c.seeJobs} <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link href={lp(lang, "/employers")} className="btn h-13 border border-white/25 bg-white/5 px-7 text-base text-white hover:border-fresh hover:bg-white/10">
-                  <Building2 className="h-4 w-4" /> {c.postJob}
+                <Link href={lp(lang, "/scholarships")} className="btn h-13 border border-white/25 bg-white/5 px-7 text-base text-white hover:border-fresh hover:bg-white/10">
+                  <GraduationCap className="h-4 w-4" /> {c.seeGrants}
                 </Link>
               </div>
               <Link href={lp(lang, "/cv-builder")} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#dcebe2] underline-offset-4 hover:text-white hover:underline">
@@ -260,7 +277,7 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      {/* LATEST JOBS: only when companies have open ones */}
+      {/* LATEST JOBS: only when there are open ones */}
       {latest.length > 0 && (
         <section className="container-page pt-20" aria-labelledby="latest">
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -271,13 +288,30 @@ export default async function HomePage({ params }: Props) {
           </div>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {latest.map((j) => (
-              <JobLink key={j.id} job={j} lang={lang} />
+              <GulfJobCard key={j.id} job={j} lang={lang} />
             ))}
           </div>
         </section>
       )}
 
-      {/* JOBS: candidates and companies */}
+      {/* SCHOLARSHIPS: the closest deadlines */}
+      {grants.length > 0 && (
+        <section className="container-page pt-20" aria-labelledby="grants">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2 id="grants" className="text-3xl font-extrabold sm:text-4xl">{c.grantsTitle}</h2>
+            <Link href={lp(lang, "/scholarships")} className="btn-secondary">
+              {c.grantsAll} <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            {grants.map((x) => (
+              <ScholarshipCard key={x.id} item={x} lang={lang} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* WORK OR STUDY */}
       <section className="container-page pt-24" aria-labelledby="jobs">
         <Reveal>
           <h2 id="jobs" className="text-3xl font-extrabold sm:text-4xl">{c.jobsTitle}</h2>
@@ -304,17 +338,17 @@ export default async function HomePage({ params }: Props) {
           <Reveal delay={0.1}>
             <Tilt max={4}>
               <div className="flex h-full flex-col rounded-[1.75rem] border border-line bg-white p-8 shadow-soft sm:p-10">
-                <Building2 className="h-8 w-8 text-forest" aria-hidden />
-                <h3 className="mt-5 text-2xl font-extrabold sm:text-3xl">{c.companies.title}</h3>
+                <GraduationCap className="h-8 w-8 text-forest" aria-hidden />
+                <h3 className="mt-5 text-2xl font-extrabold sm:text-3xl">{c.students.title}</h3>
                 <ul className="mt-6 mb-8 space-y-3 text-muted">
-                  {c.companies.points.map((x) => (
+                  {c.students.points.map((x) => (
                     <li key={x} className="flex gap-3">
                       <Check className="mt-1 h-4 w-4 shrink-0 text-forest" strokeWidth={3} aria-hidden /> {x}
                     </li>
                   ))}
                 </ul>
-                <Link href={lp(lang, "/employers")} className="btn-primary mt-auto self-start px-6">
-                  {c.companies.cta} <ArrowRight className="h-4 w-4" />
+                <Link href={lp(lang, "/scholarships")} className="btn-primary mt-auto self-start px-6">
+                  {c.students.cta} <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </Tilt>
@@ -347,6 +381,25 @@ export default async function HomePage({ params }: Props) {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      {/* VIDEO */}
+      <section className="container-page" aria-labelledby="video">
+        <Reveal>
+          <div className="flex flex-col gap-6 rounded-[1.75rem] border border-white/15 bg-white/5 p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex max-w-2xl gap-5">
+              <Video className="mt-1 h-8 w-8 shrink-0 text-gold" aria-hidden />
+              <div>
+                <h2 id="video" className="text-2xl font-extrabold">{c.video.title}</h2>
+                <p className="mt-2 leading-relaxed text-muted">{c.video.text}</p>
+              </div>
+            </div>
+            <div className="flex shrink-0 flex-col items-start gap-1 lg:items-center">
+              <Link href={lp(lang, "/video-profile")} className="btn bg-fresh px-6 text-deep-900 hover:bg-[#6cc79b]">{c.video.cta}</Link>
+              <Link href={lp(lang, "/employers")} className="inline-flex min-h-11 items-center text-sm font-semibold text-forest underline-offset-4 hover:underline">{c.video.companies}</Link>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* WHY */}
@@ -464,8 +517,8 @@ export default async function HomePage({ params }: Props) {
               <Link href={lp(lang, "/jobs")} className="btn h-13 bg-white px-7 text-base text-forest hover:-translate-y-0.5 hover:bg-fresh-50">
                 {c.seeJobs} <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href={lp(lang, "/employers")} className="btn h-13 border border-white/25 px-7 text-base text-white hover:bg-white/10">
-                {c.postJob}
+              <Link href={lp(lang, "/scholarships")} className="btn h-13 border border-white/25 px-7 text-base text-white hover:bg-white/10">
+                {c.seeGrants}
               </Link>
             </div>
           </div>

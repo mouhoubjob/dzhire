@@ -55,7 +55,7 @@ export default async function JobPage({ params }: Props) {
 
   return (
     <section className="container-page py-10 sm:py-14">
-      <Link href={lp(lang, "/jobs")} className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest">
+      <Link href={lp(lang, "/jobs/companies")} className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest">
         <ArrowLeft className="h-4 w-4" /> {fr ? "Toutes les offres" : "All jobs"}
       </Link>
       <div className="mt-5 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">

@@ -8,7 +8,7 @@ import { splitPath } from "@/i18n/config";
  * First-impression pages: their stars move and react to the pointer. Everywhere else the stars
  * are a still picture, so nothing moves behind forms and long texts, or slows down video recording.
  */
-const LIVE_PAGES = ["/", "/jobs", "/employers", "/about"];
+const LIVE_PAGES = ["/", "/jobs", "/scholarships", "/employers", "/about"];
 
 /**
  * Page content, on the dark star background (one sky behind the whole page); the "on-dark" rules

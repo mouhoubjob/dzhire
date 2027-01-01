@@ -11,8 +11,8 @@ const META = {
 };
 
 const HEAD = {
-  en: { legal: "Legal", updated: "Last updated: 5 December 2026" },
-  fr: { legal: "Mentions légales", updated: "Dernière mise à jour : 15 décembre 2026" },
+  en: { legal: "Legal", updated: "Last updated: 1 January 2027" },
+  fr: { legal: "Mentions légales", updated: "Dernière mise à jour : 1er janvier 2027" },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -78,7 +78,13 @@ function BodyEn() {
           </p>
         </section>
         <section>
-          <h2>7. Contact</h2>
+          <h2>7. Job ads and scholarships</h2>
+          <p>
+            DZHire shares public ads from other organisations with a link to their official page. We are not the employer, the institution or a recruitment agency, and we never charge for a job, a contract or a visa. Ads can change or close: always check the official page before you apply.
+          </p>
+        </section>
+        <section>
+          <h2>8. Contact</h2>
           <p>
             Questions about these terms? Reach us through the{" "}
             <Link href="/contact" className="text-forest underline">
@@ -149,7 +155,13 @@ function BodyFr() {
           </p>
         </section>
         <section>
-          <h2>7. Contact</h2>
+          <h2>7. Offres d&apos;emploi et bourses</h2>
+          <p>
+            DZHire relaie des annonces publiques d&apos;autres organismes avec un lien vers leur page officielle. Nous ne sommes ni l&apos;employeur, ni l&apos;établissement, ni une agence de recrutement, et nous ne faisons jamais payer un emploi, un contrat ou un visa. Une annonce peut changer ou être clôturée : vérifiez toujours la page officielle avant de postuler.
+          </p>
+        </section>
+        <section>
+          <h2>8. Contact</h2>
           <p>
             Des questions sur ces conditions ? Écrivez-nous via la{" "}
             <Link href="/fr/contact" className="text-forest underline">

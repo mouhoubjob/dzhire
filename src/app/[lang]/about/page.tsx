@@ -13,15 +13,15 @@ const C = {
   en: {
     metaTitle: "About DZHire",
     metaDescription:
-      "DZHire is a recruitment platform in Algeria: verified companies post jobs, and candidates apply with a CV and a 60-second video.",
+      "DZHire helps Algerians find jobs in the UAE, Qatar and Saudi Arabia, scholarships, and get their CV ready for free.",
     eyebrow: "About DZHire",
-    titleA: "Helping job seekers get ",
-    titleB: "seen",
-    description: "DZHire is a recruitment platform in Algeria that connects verified companies with candidates who apply with a CV and a short video.",
+    titleA: "From Algeria ",
+    titleB: "to the world",
+    description: "DZHire helps Algerians, at home and abroad, find a job in the Gulf or a scholarship, and prepare a strong application.",
     story: [
       "Too many qualified candidates are filtered out before a recruiter ever reads their CV — because of an unreadable layout, a missing section, or simply not using the words the job description asks for.",
-      "DZHire was created to close that gap. Companies post their jobs and receive each application with a 60-second video and a CV. Candidates also get free tools to write their CV, check it and adapt it to each job, while keeping every fact true.",
-      "We built DZHire for Algeria: jobs by wilaya, companies checked before they post, and applications that only the chosen company can see.",
+      "DZHire was created to close that gap. We gather job ads from the UAE, Qatar and Saudi Arabia, and scholarships open to Algerians, with their requirements, their deadlines and the official link to apply. Free tools help you write your CV, check it and adapt it to each ad, while keeping every fact true.",
+      "We are not an employer or a recruitment agency, and we never charge for a job, a contract or a visa. Companies can also register on DZHire and receive applications with a CV and a 60-second video.",
     ],
     values: [
       { title: "Clarity", text: "We show you exactly how your CV is evaluated, with transparent criteria instead of black-box numbers." },
@@ -34,15 +34,15 @@ const C = {
   fr: {
     metaTitle: "À propos de DZHire",
     metaDescription:
-      "DZHire est une plateforme de recrutement en Algérie : les entreprises vérifiées publient leurs offres et les candidats postulent avec un CV et une vidéo de 60 secondes.",
+      "DZHire aide les Algériens à trouver un emploi aux Émirats, au Qatar ou en Arabie saoudite, une bourse d'études, et à préparer leur CV gratuitement.",
     eyebrow: "À propos de DZHire",
-    titleA: "Aider les candidats à se faire ",
-    titleB: "remarquer",
-    description: "DZHire est une plateforme de recrutement en Algérie qui relie les entreprises vérifiées aux candidats, avec un CV et une courte vidéo.",
+    titleA: "De l'Algérie ",
+    titleB: "vers le monde",
+    description: "DZHire aide les Algériens, au pays et à l'étranger, à trouver un emploi dans le Golfe ou une bourse et à préparer une bonne candidature.",
     story: [
       "Trop de candidats qualifiés sont écartés avant même qu'un recruteur lise leur CV — à cause d'une mise en page illisible, d'une rubrique manquante ou simplement parce qu'ils n'utilisent pas les mots demandés dans l'offre d'emploi.",
-      "DZHire a été créé pour combler cet écart. Les entreprises publient leurs offres et reçoivent chaque candidature avec une vidéo de 60 secondes et un CV. Les candidats disposent aussi d'outils gratuits pour rédiger leur CV, le vérifier et l'adapter à chaque offre, en gardant chaque information fidèle à leur parcours.",
-      "Nous avons conçu DZHire pour l'Algérie : des offres par wilaya, des entreprises vérifiées avant de publier et des candidatures que seule l'entreprise choisie peut voir.",
+      "DZHire a été créé pour combler cet écart. Nous réunissons des offres d'emploi aux Émirats, au Qatar et en Arabie saoudite, et des bourses ouvertes aux Algériens, avec leurs conditions, leurs dates limites et le lien officiel pour postuler. Des outils gratuits vous aident à rédiger votre CV, à le vérifier et à l'adapter à chaque annonce, en gardant chaque information fidèle à votre parcours.",
+      "Nous ne sommes ni un employeur ni une agence de recrutement, et nous ne faisons jamais payer un emploi, un contrat ou un visa. Les entreprises peuvent aussi s'inscrire sur DZHire et recevoir des candidatures avec un CV et une vidéo de 60 secondes.",
     ],
     values: [
       { title: "Clarté", text: "Nous vous montrons exactement comment votre CV est évalué, avec des critères transparents plutôt que des notes opaques." },

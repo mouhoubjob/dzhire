@@ -29,17 +29,22 @@ export function Reveal({
   );
 }
 
+/**
+ * The real number is in the page from the start; counting up is only decoration.
+ * translate="no": browser translation replaces the text React updates, which froze the number at 0.
+ */
 export function Counter({ to, suffix = "", duration = 1.6 }: { to: number; suffix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
-  const [val, setVal] = useState(0);
+  const reduce = useReducedMotion();
+  const [val, setVal] = useState(to);
   useEffect(() => {
-    if (!inView) return;
+    if (!inView || reduce) return;
     const c = animate(0, to, { duration, ease: "easeOut", onUpdate: (v) => setVal(Math.round(v)) });
     return () => c.stop();
-  }, [inView, to, duration]);
+  }, [inView, to, duration, reduce]);
   return (
-    <span ref={ref} className="tabular-nums">
+    <span ref={ref} className="tabular-nums" translate="no">
       {val.toLocaleString()}
       {suffix}
     </span>
@@ -104,7 +109,7 @@ export function ScoreRing({
       </svg>
       <div className="absolute inset-0 grid place-items-center text-center">
         <div>
-          <div className="font-display text-4xl font-extrabold text-ink tabular-nums" style={{ fontSize: size * 0.24 }}>
+          <div className="font-display text-4xl font-extrabold text-ink tabular-nums" translate="no" style={{ fontSize: size * 0.24 }}>
             {display}
           </div>
           <div className="text-xs font-medium text-muted">{label}</div>
