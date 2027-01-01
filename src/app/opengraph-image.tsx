@@ -32,7 +32,7 @@ export default async function OgImage() {
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 80, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2, maxWidth: 900 }}>{SLOGAN.main}</div>
             <div style={{ fontSize: 48, fontWeight: 500, marginTop: 14, color: "#FFBD4A" }}>{SLOGAN.sub}</div>
-            <div style={{ fontSize: 30, marginTop: 22, color: "#DCEBE2" }}>Emplois dans le Golfe · Bourses d'études · CV gratuit</div>
+            <div style={{ fontSize: 30, marginTop: 22, color: "#DCEBE2" }}>Gulf jobs · Scholarships · Free CV builder</div>
           </div>
         </div>
       </div>
