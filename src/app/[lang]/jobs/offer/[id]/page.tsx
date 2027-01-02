@@ -6,7 +6,7 @@ import { cache } from "react";
 import { Flag } from "@/components/listings/Flag";
 import { ApplyOutside, TextBlock, WhoCanApply } from "@/components/listings/parts";
 import { PrepareCv } from "@/components/listings/PrepareCv";
-import { alternates, langFromParams, lp } from "@/i18n/config";
+import { alternates, langFromParams, lp, pick } from "@/i18n/config";
 import { gulfJob } from "@/lib/listings/read";
 import { COUNTRY } from "@/lib/listings/types";
 
@@ -28,14 +28,13 @@ export const dynamic = "force-dynamic";
 
 export default async function OfferPage({ params }: Props) {
   const lang = await langFromParams(params);
-  const fr = lang === "fr";
   const job = await getJob((await params).id);
   if (!job) notFound();
   const country = COUNTRY[job.country];
   return (
     <section className="container-page py-10 sm:py-14">
       <Link href={lp(lang, `/jobs/${country.slug}`)} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-forest">
-        <ArrowLeft className="h-4 w-4" aria-hidden /> {fr ? "Emplois" : "Jobs"} {country[lang].in}
+        <ArrowLeft className="h-4 w-4" aria-hidden /> {pick(lang, "Jobs", "Emplois", "وظائف")} {country[lang].in}
       </Link>
       <div className="mt-3 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
         <article className="min-w-0 space-y-5">
@@ -45,13 +44,13 @@ export default async function OfferPage({ params }: Props) {
             </h1>
             <p className="mt-2 flex items-center gap-2 text-lg font-semibold text-forest"><Building2 className="h-5 w-5 shrink-0" aria-hidden /> {job.company}</p>
             <p className="mt-3 mb-4 flex flex-wrap gap-x-5 gap-y-1 text-muted">
-              <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" aria-hidden /> {job.city ? `${job.city}, ` : ""}{country[lang].name}</span>
+              <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4" aria-hidden /> <span>{job.city ? <><bdi>{job.city}</bdi>{pick(lang, ", ", ", ", "، ")}</> : null}{country[lang].name}</span></span>
               {job.salary && <span className="inline-flex items-center gap-1.5"><Banknote className="h-4 w-4" aria-hidden /> {job.salary}</span>}
             </p>
             <WhoCanApply job={job} lang={lang} />
           </header>
-          <TextBlock title={fr ? "Description du poste" : "Job description"} text={job.description} />
-          <TextBlock title={fr ? "Conditions" : "Requirements"} text={job.requirements} />
+          <TextBlock title={pick(lang, "Job description", "Description du poste", "وصف الوظيفة")} text={job.description} />
+          <TextBlock title={pick(lang, "Requirements", "Conditions", "الشروط")} text={job.requirements} list />
         </article>
         <aside className="lg:sticky lg:top-24">
           <ApplyOutside url={job.apply_url} deadline={job.deadline} checked={job.checked_on} lang={lang}>

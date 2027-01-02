@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { ApplyBox } from "@/components/jobs/ApplyBox";
-import { alternates, langFromParams, lp } from "@/i18n/config";
+import { alternates, langFromParams, lp, pick } from "@/i18n/config";
 import { CONTRACT_LABELS, isUuid, jobDate, type ApplicationStatus, type Job } from "@/lib/jobs/types";
 import { getSupabaseServer } from "@/lib/supabase/server";
 
@@ -33,7 +33,6 @@ export const dynamic = "force-dynamic";
 export default async function JobPage({ params }: Props) {
   const lang = await langFromParams(params);
   const { id } = await params;
-  const fr = lang === "fr";
   const [job, sb] = await Promise.all([getJob(id), getSupabaseServer()]);
   if (!job || !sb) notFound();
   const {
@@ -56,7 +55,7 @@ export default async function JobPage({ params }: Props) {
   return (
     <section className="container-page py-10 sm:py-14">
       <Link href={lp(lang, "/jobs/companies")} className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest">
-        <ArrowLeft className="h-4 w-4" /> {fr ? "Toutes les offres" : "All jobs"}
+        <ArrowLeft className="h-4 w-4" /> {pick(lang, "All jobs", "Toutes les offres", "كل الوظائف")}
       </Link>
       <div className="mt-5 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
         <article className="min-w-0">

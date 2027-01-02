@@ -4,7 +4,7 @@ import { Building2, GraduationCap, MapPin, Search } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useT } from "@/i18n/LangProvider";
-import { lp, type Lang } from "@/i18n/config";
+import { arCount, lp, type Lang } from "@/i18n/config";
 import { COUNTRIES, COUNTRY, FUNDING_LABELS, LEVELS, LEVEL_LABELS, type Scholarship } from "@/lib/listings/types";
 import { Flag } from "./Flag";
 import { fold } from "./GulfBoard";
@@ -31,6 +31,16 @@ const T = {
     results: (n: number) => `${n} bourse${n > 1 ? "s" : ""}, date limite la plus proche en premier`,
     none: "Aucune bourse ouverte ici pour le moment.",
   },
+  ar: {
+    search: "ابحث عن منحة أو بلد",
+    countries: "كل البلدان",
+    eu: "الاتحاد الأوروبي",
+    all: "عرض كل المنح",
+    levels: "كل المستويات",
+    full: "التمويل الكامل فقط",
+    results: (n: number) => (n ? `${arCount(n, "منحة واحدة", "منحتان", "منح", "منحة")}، الأقرب أجلًا أولًا` : "لا توجد منح"),
+    none: "لا توجد منح مفتوحة هنا حاليًا.",
+  },
 };
 
 const EU = "at be bg hr cy cz dk ee fi fr de gr hu ie it lv lt lu mt nl pl pt ro sk si es se eu".split(" ");
@@ -44,8 +54,8 @@ export function ScholarshipCard({ item: s, lang }: { item: Scholarship; lang: La
       </h3>
       <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-forest"><Building2 className="h-4 w-4 shrink-0" aria-hidden /> {s.provider}</p>
       <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
-        <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4" aria-hidden /> {s.country}</span>
-        <span className="inline-flex items-center gap-1"><GraduationCap className="h-4 w-4" aria-hidden /> {s.levels.map((l) => LEVEL_LABELS[lang][l]).join(", ")}</span>
+        <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4" aria-hidden /> {s.countryName?.[lang] ?? s.country}</span>
+        <span className="inline-flex items-center gap-1"><GraduationCap className="h-4 w-4" aria-hidden /> {s.levels.map((l) => LEVEL_LABELS[lang][l]).join(lang === "ar" ? "، " : ", ")}</span>
       </p>
       <p className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4 text-sm">
         <span className="font-semibold text-ink">{FUNDING_LABELS[lang][s.funding]}</span>
@@ -61,7 +71,7 @@ export function ScholarshipBoard({ items, initialCountry = "" }: { items: Schola
   const [country, setCountry] = useState(initialCountry);
   const [level, setLevel] = useState("");
   const countries = useMemo(() => {
-    const m = new Map<string, string>(items.map((s) => [keyOf(s), s.country]));
+    const m = new Map<string, string>(items.map((s) => [keyOf(s), s.countryName?.[t.lang] ?? s.country]));
     for (const k of COUNTRIES) m.set(k, COUNTRY[k][t.lang].name);
     m.delete("eu");
     return [...m].sort((a, b) => a[1].localeCompare(b[1], t.lang));
@@ -70,7 +80,7 @@ export function ScholarshipBoard({ items, initialCountry = "" }: { items: Schola
   const list = useMemo(
     () =>
       items.filter(
-        (s) => (!country || (country === "eu" ? EU.includes(keyOf(s)) : keyOf(s) === country)) && (!level || s.levels.some((l) => l === level)) && (!full || s.funding === "full") && fold(`${s.title} ${s.provider} ${s.country}`).includes(fold(q.trim())),
+        (s) => (!country || (country === "eu" ? EU.includes(keyOf(s)) : keyOf(s) === country)) && (!level || s.levels.some((l) => l === level)) && (!full || s.funding === "full") && fold(`${s.title} ${s.provider} ${Object.values(s.countryName ?? {}).join(" ")} ${s.country}`).includes(fold(q.trim())),
       ),
     [items, q, country, level, full],
   );
@@ -79,8 +89,8 @@ export function ScholarshipBoard({ items, initialCountry = "" }: { items: Schola
       <div className="card grid items-center gap-3 p-4 md:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_1fr_1fr_auto]">
         <label className="relative">
           <span className="sr-only">{t.search}</span>
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-grey" />
-          <input className="input pl-9" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.search} />
+          <Search className="pointer-events-none absolute top-1/2 start-3 h-4 w-4 -translate-y-1/2 text-grey" />
+          <input className="input ps-9" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.search} />
         </label>
         <select className="input" value={country} onChange={(e) => setCountry(e.target.value)} aria-label={t.countries}>
           <option value="">{t.countries}</option>

@@ -48,6 +48,25 @@ const T = {
     buildFail: "Impossible de préparer ce CV. Veuillez réessayer.",
     openFail: "Impossible d'ouvrir le CV. Veuillez réessayer.",
   },
+  ar: {
+    intro: "تصل سيرتك إلى الشركة عندما تقدّم طلبك. أضف ملف PDF، أو اختر سيرة حفظتها في أداة إنشاء السيرة.",
+    current: "سيرتك الحالية",
+    pending: "جاهزة. احفظ ملفك في أسفل الصفحة لإرسالها",
+    view: "عرض",
+    remove: "حذف السيرة",
+    cancel: "إلغاء",
+    upload: "رفع ملف PDF",
+    replace: "رفع ملف PDF آخر",
+    limits: "ملف PDF فقط، 5 ميغابايت على الأكثر",
+    fromBuilder: "أو استعمل سيرة أنشأتها هنا",
+    choose: "اختر…",
+    noSaved: "لا توجد سيرة محفوظة في حسابك بعد.",
+    openBuilder: "أنشئ سيرتك الآن",
+    notPdf: "هذا ليس ملف PDF.",
+    tooBig: "حجم الملف أكبر من 5 ميغابايت.",
+    buildFail: "تعذّر تجهيز هذه السيرة. حاول مرة أخرى.",
+    openFail: "تعذّر فتح السيرة. حاول مرة أخرى.",
+  },
 };
 
 export interface PendingCv {

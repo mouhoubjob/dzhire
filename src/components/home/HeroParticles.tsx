@@ -1,6 +1,6 @@
 "use client";
 
-import { Briefcase, FileText, Video } from "lucide-react";
+import { Briefcase, FileText, GraduationCap } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -8,11 +8,12 @@ import { useT } from "@/i18n/LangProvider";
 import type { ParticleScene } from "./particleScene";
 
 const T = {
-  en: { label: "Your path to a job", items: ["The job", "Your video", "Your CV"] },
-  fr: { label: "Votre chemin vers l'emploi", items: ["L'emploi", "Votre vidéo", "Votre CV"] },
+  en: { label: "Jobs, scholarships and CV", items: ["Jobs", "Scholarships", "Your CV"] },
+  fr: { label: "Emplois, bourses et CV", items: ["Emplois", "Bourses", "Votre CV"] },
+  ar: { label: "الوظائف والمنح والسيرة الذاتية", items: ["الوظائف", "المنح الدراسية", "السيرة الذاتية"] },
 };
-const ICONS = [Briefcase, Video, FileText];
-const HREFS = ["/jobs", "/video-profile", "/cv-builder"];
+const ICONS = [Briefcase, GraduationCap, FileText];
+const HREFS = ["/jobs", "/scholarships", "/cv-builder"];
 
 /** 2G or data-saver connections, very weak devices and people who prefer less motion keep the still image. */
 function wantsStill(): boolean {

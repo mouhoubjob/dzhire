@@ -1,5 +1,6 @@
 "use client";
 
+import { pick } from "@/i18n/config";
 import { useLang } from "@/i18n/LangProvider";
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
@@ -93,7 +94,7 @@ export function ScoreRing({
   const color = scoreColor(score);
   return (
     <div className="relative inline-grid place-items-center" style={{ width: size, height: size }}>
-      <svg ref={ref} width={size} height={size} className="-rotate-90" role="img" aria-label={`${label}: ${score} ${lang === "fr" ? "sur" : "out of"} 100`}>
+      <svg ref={ref} width={size} height={size} className="-rotate-90" role="img" aria-label={`${label}: ${score} ${pick(lang, "out of", "sur", "من")} 100`}>
         <circle cx={size / 2} cy={size / 2} r={r} stroke="#E3F4EA" strokeWidth={stroke} fill="none" />
         <motion.circle
           cx={size / 2}

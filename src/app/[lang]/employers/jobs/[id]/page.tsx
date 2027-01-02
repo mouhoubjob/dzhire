@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Applicants, type Applicant } from "@/components/jobs/Applicants";
-import { langFromParams, lp } from "@/i18n/config";
+import { arCount, langFromParams, lp } from "@/i18n/config";
 import { isUuid } from "@/lib/jobs/types";
 import { getSupabaseServer } from "@/lib/supabase/server";
 
@@ -45,11 +45,11 @@ export default async function ApplicantsPage({ params }: { params: Promise<{ lan
   return (
     <section className="container-page py-10 sm:py-14">
       <Link href={lp(lang, "/employers/jobs")} className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest">
-        <ArrowLeft className="h-4 w-4" /> {fr ? "Mes offres" : "My jobs"}
+        <ArrowLeft className="h-4 w-4" /> {lang === "ar" ? "وظائفي" : fr ? "Mes offres" : "My jobs"}
       </Link>
       <h1 className="mt-3 text-3xl font-extrabold break-words sm:text-4xl">{job.title}</h1>
       <p className="mt-2 mb-8 text-muted">
-        {fr ? `${rows.length} candidature${rows.length > 1 ? "s" : ""}` : `${rows.length} application${rows.length === 1 ? "" : "s"}`}
+        {lang === "ar" ? (rows.length ? arCount(rows.length, "طلب واحد", "طلبان", "طلبات", "طلبًا", "طلب") : "لا توجد طلبات") : fr ? `${rows.length} candidature${rows.length > 1 ? "s" : ""}` : `${rows.length} application${rows.length === 1 ? "" : "s"}`}
       </p>
       <Applicants rows={rows} />
     </section>

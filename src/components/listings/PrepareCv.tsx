@@ -5,8 +5,9 @@ import Link from "next/link";
 import { useT } from "@/i18n/LangProvider";
 
 const T = {
-  en: { title: "Get your CV ready first", build: "Build my CV", adapt: "Adapt my CV to this job", hint: "An English CV is usually expected in the Gulf." },
-  fr: { title: "Préparez d'abord votre CV", build: "Créer mon CV", adapt: "Adapter mon CV à cette offre", hint: "Un CV en anglais est généralement attendu dans le Golfe." },
+  en: { title: "Get your CV ready first", build: "Build my CV", adapt: "Adapt my CV to this job", hint: "Write your CV in the language of the ad." },
+  fr: { title: "Préparez d'abord votre CV", build: "Créer mon CV", adapt: "Adapter mon CV à cette offre", hint: "Rédigez votre CV dans la langue de l'annonce." },
+  ar: { title: "جهّز سيرتك الذاتية أولًا", build: "أنشئ سيرتي الذاتية", adapt: "طابق السيرة الذاتية مع الوظيفة", hint: "اكتب سيرتك بلغة الإعلان." },
 };
 
 /** `job` is handed to the CV optimizer, so the visitor doesn't have to copy the ad. */

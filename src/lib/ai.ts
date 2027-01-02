@@ -114,11 +114,13 @@ async function parse<T extends z.ZodType>(schema: T, prompt: string, maxTokens =
   return (response.parsed_output as z.infer<T> | null) ?? null;
 }
 
-/** The French site asks for feedback in French; CV content itself always stays in the CV's language. */
+/** The French and Arabic sites ask for feedback in their language; CV content itself always stays in the CV's language. */
 const feedbackLang = (lang: Lang) =>
   lang === "fr"
     ? "\n\nThe user is browsing the French version of DZHire: write all of your feedback and explanations (verdicts, strengths, improvements, reasons, recommendations, alignment summaries, requirements) in French. Keep CV content (summary, bullets, skills) in the CV's own language."
-    : "";
+    : lang === "ar"
+      ? "\n\nThe user is browsing the Arabic version of DZHire: write all of your feedback and explanations (verdicts, strengths, improvements, reasons, recommendations, alignment summaries, requirements) in clear, natural Modern Standard Arabic, not a word-for-word translation. Keep CV content (summary, bullets, skills) in the CV's own language, never in Arabic."
+      : "";
 
 export async function aiAnalyze(cv: string, jd?: string, lang: Lang = "en"): Promise<AiInsightsResult | null> {
   return parse(

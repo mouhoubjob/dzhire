@@ -31,6 +31,17 @@ const C = {
     privacyText:
       "Les utilisateurs connectés peuvent supprimer leurs documents et leur compte depuis le tableau de bord. Pour toute autre demande, utilisez ce formulaire avec l'objet « Confidentialité ».",
   },
+  ar: {
+    metaTitle: "اتصل بنا",
+    metaDescription: "لديك سؤال أو ملاحظة أو فكرة شراكة؟ تواصل مع فريق DZHire.",
+    eyebrow: "اتصل بنا",
+    title: "يسعدنا أن نسمع منك",
+    description: "أرسل إلينا سؤالك عن سيرتك الذاتية، أو رأيك في DZHire، أو فكرة شراكة.",
+    support: "المساعدة",
+    supportText: "نرد عادةً خلال يومي عمل.",
+    privacy: "طلبات الخصوصية",
+    privacyText: "يمكنك حذف ملفاتك وحسابك من صفحة «حسابي». ولأي طلب آخر، استعمل هذه الاستمارة واكتب «الخصوصية» في خانة الموضوع.",
+  },
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

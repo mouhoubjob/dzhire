@@ -48,6 +48,26 @@ const T = {
     language: "Langue", level: "Niveau", levelPh: "Courant (C1)", removeLang: "Retirer la langue", addLang: "Ajouter une langue",
     entryN: (i: number) => `Élément ${i}`, heading: "Titre", subheading: "Sous-titre", description: "Description", addEntry: "Ajouter un élément",
   },
+  ar: {
+    up: "نقل إلى الأعلى", down: "نقل إلى الأسفل", del: "حذف",
+    fullName: "الاسم الكامل", title: "المسمى المهني", titlePh: "مثال: الوظيفة التي تستهدفها", email: "البريد الإلكتروني", phone: "الهاتف",
+    location: "مكان الإقامة", locationPh: "المدينة، البلد", linkedinPh: "linkedin.com/in/you", website: "الموقع أو معرض الأعمال",
+    summary: "الملخص", summaryPh: "من 3 إلى 4 أسطر: مهنتك، وسنوات خبرتك، وأهم مهاراتك، وإنجاز واحد بالأرقام.",
+    summaryHint: (n: number) => `عدد الكلمات: ${n}. الأفضل بين 40 و80.`,
+    expN: (i: number) => `الخبرة ${i}`, jobTitle: "المسمى الوظيفي", company: "الشركة", start: "البداية", end: "النهاية",
+    startPh: "Mar 2021", endPh: "Jun 2024", present: "حتى الآن", current: "ما زلت أعمل هنا", achievements: "المهام والإنجازات",
+    achN: (i: number) => `الإنجاز ${i}`, achPh: "ابدأ بفعل قوي واذكر نتيجة، مثل: Reduced costs by 15%…",
+    removeAch: "حذف الإنجاز", addAch: "+ إضافة إنجاز", addExp: "إضافة خبرة مهنية",
+    eduN: (i: number) => `الدراسة ${i}`, degree: "الشهادة أو المؤهل", school: "المدرسة أو الجامعة",
+    details: "تفاصيل (اختياري)", addEdu: "إضافة دراسة",
+    prof: "المهارات المهنية", profHint: "مهارات العمل والتواصل، مثل: Project Management, Negotiation, Team Leadership.",
+    tech: "المهارات التقنية", techHint: "الأدوات والبرامج والأساليب التقنية، مثل: SQL, Power BI, AutoCAD, Python.",
+    skillsTip: "نصيحة: اذكر من 8 إلى 15 مهارة ترد في إعلانات الوظائف التي تستهدفها.",
+    remove: (s: string) => `حذف ${s}`, addLabel: (s: string) => `إضافة إلى ${s}`, skillsPh: "اكتب المهارات وافصل بينها بفاصلة", add: "إضافة",
+    certN: (i: number) => `الشهادة ${i}`, name: "الاسم", issuer: "الجهة المانحة", year: "السنة", addCert: "إضافة شهادة",
+    language: "اللغة", level: "المستوى", levelPh: "Fluent (C1)", removeLang: "حذف اللغة", addLang: "إضافة لغة",
+    entryN: (i: number) => `العنصر ${i}`, heading: "العنوان", subheading: "العنوان الفرعي", description: "الوصف", addEntry: "إضافة عنصر",
+  },
 };
 
 type Update = (fn: (d: CVData) => CVData) => void;
@@ -292,7 +312,7 @@ function SkillList({
   const [draft, setDraft] = useState("");
   const t = useT(T);
   const add = () => {
-    const parts = draft.split(/[,;\n]/).map((s) => s.trim()).filter(Boolean);
+    const parts = draft.split(/[,;،؛\n]/).map((s) => s.trim()).filter(Boolean);
     if (!parts.length) return;
     set((list) => [...list, ...parts.filter((p) => !list.includes(p))]);
     setDraft("");
@@ -302,7 +322,7 @@ function SkillList({
       <p className="label mb-2">{label}</p>
       <div className="flex flex-wrap gap-2">
         {items.map((s, i) => (
-          <span key={s + i} className="inline-flex items-center gap-1 rounded-lg bg-fresh-100 py-1 pr-1 pl-2.5 text-sm font-medium text-forest">
+          <span key={s + i} className="inline-flex items-center gap-1 rounded-lg bg-fresh-100 py-1 pe-1 ps-2.5 text-sm font-medium text-forest">
             {s}
             <button
               type="button"

@@ -4,6 +4,7 @@ import { EyeOff, Loader2, Pencil, Plus, Users } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { useToast } from "@/components/ui/Toast";
+import { arCount } from "@/i18n/config";
 import { useT } from "@/i18n/LangProvider";
 import { CONTRACTS, CONTRACT_LABELS, jobDate, type Contract, type Job } from "@/lib/jobs/types";
 import { getSupabaseBrowser } from "@/lib/supabase/client";
@@ -65,6 +66,34 @@ const T = {
     edit: "Modifier",
     close: "Fermer l'offre",
     reopen: "Rouvrir",
+  },
+  ar: {
+    add: "انشر وظيفة",
+    none: "لم تنشر أي وظيفة بعد. انشر واحدة ليقدّم المترشحون طلباتهم بالفيديو والسيرة الذاتية.",
+    title: "اسم الوظيفة",
+    titlePh: "مثال: بائع في محل",
+    wilaya: "الولاية",
+    contract: "نوع العقد",
+    choose: "اختر…",
+    salary: "الراتب (اختياري)",
+    salaryPh: "مثال: 50000 – 60000 دج",
+    description: "وصف الوظيفة",
+    descriptionPh: "المهام، والمؤهلات المطلوبة، وأوقات العمل، ومكان العمل بالتحديد…",
+    required: "اكتب اسم الوظيفة والولاية ونوع العقد ووصفًا من 30 حرفًا على الأقل.",
+    publish: "نشر الوظيفة",
+    save: "حفظ التعديلات",
+    cancel: "إلغاء",
+    published: "نُشرت الوظيفة",
+    saved: "حُفظت التعديلات",
+    fail: "حدث خطأ. حاول مرة أخرى.",
+    open: "مفتوحة",
+    closed: "مغلقة",
+    hidden: "أخفاها فريق DZHire. اتصل بنا",
+    applicants: (n: number) => (n ? arCount(n, "طلب واحد", "طلبان", "طلبات", "طلبًا", "طلب") : "لا توجد طلبات"),
+    fresh: (n: number) => arCount(n, "طلب جديد", "طلبان جديدان", "طلبات جديدة", "طلبًا جديدًا", "طلب جديد"),
+    edit: "تعديل",
+    close: "إغلاق الوظيفة",
+    reopen: "إعادة الفتح",
   },
 };
 

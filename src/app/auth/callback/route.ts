@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { lp, splitPath } from "@/i18n/config";
 import { getSupabaseServer } from "@/lib/supabase/server";
 
 /** Handles email confirmation and password-recovery links from Supabase. */
@@ -15,5 +16,5 @@ export async function GET(request: Request) {
       if (!error) return NextResponse.redirect(new URL(next, url.origin));
     }
   }
-  return NextResponse.redirect(new URL(next.startsWith("/fr") ? "/fr/login?error=link" : "/login?error=link", url.origin));
+  return NextResponse.redirect(new URL(`${lp(splitPath(next).lang, "/login")}?error=link`, url.origin));
 }

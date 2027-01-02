@@ -2,7 +2,7 @@ import { AdditiveBlending, BufferAttribute, BufferGeometry, MathUtils, Perspecti
 import { buildShapes } from "./particleShapes";
 
 /**
- * Thousands of points of light that gather into a briefcase (the job), then a person on camera, a CV and a tick.
+ * Thousands of points of light that gather into a briefcase (jobs), then a graduation cap (scholarships), a CV and a tick.
  * The graphics card moves the points; this file only decides which shape comes next.
  * Loaded only in the browser, after the page is usable.
  */

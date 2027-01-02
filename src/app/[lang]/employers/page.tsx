@@ -19,6 +19,11 @@ const META = {
       "Recrutez plus vite en Algérie : publiez une offre et recevez des candidatures avec une vidéo de 60 secondes et un CV. Entreprises vérifiées uniquement.",
     og: "Recrutez avec les profils vidéo | DZHire recruteurs",
   },
+  ar: {
+    title: "للشركات: تعرّف على المترشحين في فيديو من 60 ثانية",
+    description: "انشر وظيفتك في الجزائر واستقبل طلبات مرفقة بفيديو من 60 ثانية وسيرة ذاتية. الخدمة للشركات التي تحققنا منها فقط.",
+    og: "وظّف عبر الفيديو | DZHire للشركات",
+  },
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -45,6 +50,12 @@ const STEPS = {
     { icon: Megaphone, title: "Publiez votre offre", text: "Intitulé, wilaya, contrat et description : votre offre est en ligne immédiatement." },
     { icon: PlayCircle, title: "Recevez les candidatures", text: "Regardez la vidéo, ouvrez le CV et appelez le candidat. Vous seul voyez vos candidatures." },
   ],
+  ar: [
+    { icon: Building2, title: "سجّل شركتك", text: "أضف اسم الشركة ورقم السجل التجاري (RC) أو NIF." },
+    { icon: ShieldCheck, title: "نتحقق منها", text: "نتحقق من كل شركة قبل أن تنشر وظائفها، وذلك عادةً خلال يوم أو يومي عمل." },
+    { icon: Megaphone, title: "انشر وظيفتك", text: "اكتب اسم الوظيفة والولاية ونوع العقد والوصف، فتظهر على الموقع فورًا." },
+    { icon: PlayCircle, title: "استقبل الطلبات", text: "شاهد الفيديو، وافتح السيرة الذاتية، واتصل بالمترشح. لا يرى طلباتك أحد غيرك." },
+  ],
 };
 
 export default async function EmployersPage({ params }: Props) {
@@ -55,11 +66,11 @@ export default async function EmployersPage({ params }: Props) {
       <PageHero
         eyebrow={
           <>
-            <Building2 className="h-3.5 w-3.5" /> {fr ? "Pour les recruteurs" : "For employers"}
+            <Building2 className="h-3.5 w-3.5" /> {lang === "ar" ? "للشركات" : fr ? "Pour les recruteurs" : "For employers"}
           </>
         }
         title={
-          fr ? (
+          lang === "ar" ? (<>تعرّف على المترشح <span className="text-gradient">قبل المقابلة</span></>) : fr ? (
             <>
               Voyez le candidat <span className="text-gradient">avant l&apos;entretien.</span>
             </>
@@ -70,13 +81,13 @@ export default async function EmployersPage({ params }: Props) {
           )
         }
         description={
-          fr
+          lang === "ar" ? "في 60 ثانية ترى كيف يقدّم المترشح نفسه وكيف يتواصل وما اللغات التي يتكلمها. مقابلات أقل بلا فائدة، وتوظيف أسرع." : fr
             ? "En 60 secondes, jugez la présentation, la communication et les langues d'un candidat. Moins d'entretiens inutiles, des recrutements plus rapides."
             : "In 60 seconds, see how a candidate presents, communicates and which languages they speak. Fewer wasted interviews, faster hiring."
         }
       />
 
-      <section className="container-page" aria-label={fr ? "Comment ça marche" : "How it works"}>
+      <section className="container-page" aria-label={lang === "ar" ? "كيف تعمل الخدمة" : fr ? "Comment ça marche" : "How it works"}>
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS[lang].map((s, i) => (
             <li key={s.title} className="card p-5">
@@ -91,7 +102,7 @@ export default async function EmployersPage({ params }: Props) {
         </ol>
       </section>
 
-      <section id="register" className="container-page mt-14 scroll-mt-24" aria-label={fr ? "Inscription entreprise" : "Company registration"}>
+      <section id="register" className="container-page mt-14 scroll-mt-24" aria-label={lang === "ar" ? "تسجيل الشركة" : fr ? "Inscription entreprise" : "Company registration"}>
         <EmployerSignup />
       </section>
     </>

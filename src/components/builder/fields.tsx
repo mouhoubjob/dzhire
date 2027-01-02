@@ -30,6 +30,7 @@ export function Field({
         type={type}
         className="input"
         value={value}
+        dir={value ? "auto" : undefined}
         placeholder={placeholder}
         autoComplete={autoComplete}
         onChange={(e) => onChange(e.target.value)}
@@ -64,6 +65,7 @@ export function Area({
         rows={rows}
         className="input resize-y leading-relaxed"
         value={value}
+        dir={value ? "auto" : undefined}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
       />

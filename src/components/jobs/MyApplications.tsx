@@ -29,6 +29,16 @@ const T = {
     withdrawn: "Candidature retirée",
     fail: "Une erreur est survenue. Veuillez réessayer.",
   },
+  ar: {
+    title: "طلباتي",
+    none: "لم تقدّم أي طلب بعد.",
+    browse: "تصفح الوظائف",
+    statuses: { sent: "في انتظار الرد", accepted: "مقبول، وستتصل بك الشركة", declined: "لم يُقبل الطلب" } as Record<ApplicationStatus, string>,
+    withdraw: "سحب الطلب",
+    confirm: "هل تريد سحب هذا الطلب؟ لن ترى الشركة بعدها معلوماتك ولا الفيديو ولا سيرتك الذاتية على DZHire.",
+    withdrawn: "سُحب الطلب",
+    fail: "حدث خطأ. حاول مرة أخرى.",
+  },
 };
 
 type Row = Pick<Application, "id" | "job_id" | "status" | "created_at"> & { jobs: { title: string; company_name: string } | null };

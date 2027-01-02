@@ -30,6 +30,15 @@ const C = {
       "Pas de compte ? Vous pouvez voir les offres et utiliser les outils CV en mode invité. Les CV invités sont enregistrés uniquement dans votre navigateur, et les analyses invitées ne sont pas conservées.",
     welcome: "Bienvenue sur DZHire",
   },
+  ar: {
+    title: "تسجيل الدخول أو إنشاء حساب",
+    description: "ادخل إلى DZHire لتقدّم طلباتك وتتابعها، وتنشر الوظائف، وتحفظ سيرك الذاتية.",
+    h1: "قدّم طلباتك، أو وظّف، وتابع كل شيء في مكان واحد.",
+    lead: "حساب مجاني واحد للمترشحين والشركات.",
+    perks: ["قدّم طلبك بالفيديو والسيرة الذاتية", "تابع الرد على كل طلب", "انشر الوظائف واستقبل الطلبات", "احفظ سيرك الذاتية، واحذف حسابك متى شئت"],
+    guest: "ليس لديك حساب؟ يمكنك تصفح الوظائف واستعمال أدوات السيرة الذاتية من دونه. تُحفظ سيرتك عندئذ في متصفحك فقط، ولا نحتفظ بنتائج التحليل.",
+    welcome: "مرحبًا بك في DZHire",
+  },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {

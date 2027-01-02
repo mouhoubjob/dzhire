@@ -29,6 +29,7 @@ import { setActiveRemoteCv } from "@/lib/account-client";
 import { useToast } from "@/components/ui/Toast";
 import { scoreColor } from "@/components/ui/motion";
 import { AtsResults } from "@/components/tools/AtsResults";
+import { arCount, DATE_LOCALE, type Lang } from "@/i18n/config";
 import { useT } from "@/i18n/LangProvider";
 
 const T = {
@@ -112,6 +113,46 @@ const T = {
     requestsText: "Des candidats ont postulé à vos offres. Regardez leurs vidéos et répondez-leur.",
     seeRequests: "Voir les candidatures",
   },
+  ar: {
+    confirmDel: "هل تريد حذف هذا العنصر نهائيًا؟ لا يمكن التراجع عن ذلك.",
+    delFail: "تعذّر الحذف. حاول مرة أخرى.",
+    deleted: "تم الحذف",
+    dlFail: "تعذّر التحميل.",
+    confirmAccount: "هل تريد حذف حسابك وسيرك المحفوظة وكل نتائج التحليل نهائيًا؟ لا يمكن التراجع عن ذلك.",
+    accountFail: "تعذّر حذف حسابك.",
+    quick: [
+      ["الوظائف", "تصفح الوظائف وقدّم"],
+      ["السيرة بالفيديو", "ملفك وطلباتك"],
+      ["إنشاء سيرة ذاتية", "اكتب سيرتك أو عدّلها"],
+      ["تقييم السيرة الذاتية", "اعرف نتيجة سيرتك"],
+    ],
+    dashboard: "حسابي",
+    welcome: (n: string) => (n ? `مرحبًا، ${n}` : "مرحبًا بعودتك"),
+    workspace: "مساحتك على DZHire",
+    logout: "تسجيل الخروج",
+    notConfigured: "خدمة الحسابات غير مفعّلة على هذا الخادم بعد، لذلك لا يمكن حفظ نتائجك. تبقى كل الأدوات متاحة من دون حساب. خطوات الإعداد في DEPLOYMENT.md.",
+    stats: ["سير ذاتية حُللت", "آخر نتيجة", "مرات التحسين", "سير محفوظة"],
+    savedCvs: "السير المحفوظة",
+    noCvsA: "لا توجد سير محفوظة بعد. افتح أداة",
+    builder: "إنشاء سيرة ذاتية",
+    noCvsB: " واضغط «حفظ» لتظهر سيرتك هنا.",
+    updated: (d: string) => `آخر تعديل: ${d}`,
+    edit: "تعديل",
+    del: (s: string) => `حذف ${s}`,
+    history: "نتائج التحليل والتحسين",
+    noHistory: "تظهر هنا نتائج التقييم والتحسين التي تجريها وأنت داخل حسابك.",
+    atsCheck: "تقييم السيرة",
+    optRun: "تحسين لوظيفة · نسبة الملاءمة",
+    view: "عرض",
+    privacy: "الخصوصية والبيانات",
+    privacyText: "لا نحتفظ أبدًا بالملفات التي ترفعها للتحليل. ولا يرى سيرك المحفوظة ونتائجك أحد غيرك. يمكنك حذف أي عنصر أعلاه، أو حذف حسابك وكل بياناته.",
+    deleteAccount: "حذف حسابي وبياناتي",
+    report: "تقرير التحليل",
+    close: "إغلاق",
+    requests: (n: number) => arCount(n, "طلب جديد واحد", "طلبان جديدان", "طلبات جديدة", "طلبًا جديدًا", "طلب جديد"),
+    requestsText: "قدّم مترشحون طلباتهم لوظائفك. شاهد فيديوهاتهم وردّ عليهم.",
+    seeRequests: "عرض الطلبات",
+  },
 };
 
 export interface SavedCvRow {
@@ -132,7 +173,7 @@ export interface AnalysisRow {
   created_at: string;
 }
 
-const fmtDate = (d: string, lang: string) => new Date(d).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
+const fmtDate = (d: string, lang: Lang) => new Date(d).toLocaleDateString(DATE_LOCALE[lang], { day: "numeric", month: "short", year: "numeric" });
 
 export function Dashboard({
   configured,
@@ -213,7 +254,7 @@ export function Dashboard({
     if (!res.ok) return toast.error(data.error || t.accountFail);
     localStorage.removeItem("dzhire.cv.v1");
     setActiveRemoteCv(null);
-    router.replace(t.lang === "fr" ? "/fr?deleted=1" : "/?deleted=1");
+    router.replace(t.href("/?deleted=1"));
     router.refresh();
   };
 
@@ -254,7 +295,7 @@ export function Dashboard({
         >
           <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-forest text-white">
             <Bell className="h-5 w-5" />
-            <span className="absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#F04438] px-1 text-xs font-bold">{newApplications}</span>
+            <span className="absolute -top-1.5 -end-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#F04438] px-1 text-xs font-bold">{newApplications}</span>
           </span>
           <span className="min-w-0 flex-1">
             <span className="block font-bold text-ink">{t.requests(newApplications)}</span>

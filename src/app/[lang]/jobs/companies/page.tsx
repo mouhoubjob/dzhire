@@ -16,6 +16,10 @@ const META = {
     title: "Offres d'emploi en Algérie — Postulez avec une vidéo et votre CV",
     description: "Offres d'entreprises vérifiées par DZHire, dans toutes les wilayas. Postulez avec une vidéo de 60 secondes et votre CV : seule l'entreprise qui recrute les voit.",
   },
+  ar: {
+    title: "وظائف الشركات المسجلة في DZHire",
+    description: "وظائف من شركات تحقق منها DZHire في مختلف الولايات. قدّم طلبك بفيديو من 60 ثانية وسيرتك الذاتية، ولا تراهما إلا الشركة التي نشرت الوظيفة.",
+  },
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -45,11 +49,11 @@ export default async function JobsPage({ params }: Props) {
       <PageHero
         eyebrow={
           <>
-            <Briefcase className="h-3.5 w-3.5" /> {fr ? "Offres d'emploi" : "Jobs"}
+            <Briefcase className="h-3.5 w-3.5" /> {lang === "ar" ? "وظائف الشركات المسجلة" : fr ? "Offres d'emploi" : "Jobs"}
           </>
         }
         title={
-          fr ? (
+          lang === "ar" ? (<>قدّم طلبك <span className="text-gradient">بالفيديو</span></>) : fr ? (
             <>
               Postulez <span className="text-gradient">en vidéo.</span>
             </>
@@ -60,12 +64,12 @@ export default async function JobsPage({ params }: Props) {
           )
         }
         description={
-          fr
+          lang === "ar" ? "وظائف من شركات تحققنا منها. لا يصل الفيديو ولا سيرتك الذاتية إلا إلى الشركة التي تختارها." : fr
             ? "Des offres d'entreprises vérifiées. Votre vidéo et votre CV ne sont envoyés qu'à l'entreprise que vous choisissez."
             : "Jobs from verified companies. Your video and CV go only to the company you choose."
         }
       />
-      <section className="container-page" aria-label={fr ? "Liste des offres" : "Job list"}>
+      <section className="container-page" aria-label={lang === "ar" ? "قائمة الوظائف" : fr ? "Liste des offres" : "Job list"}>
         <JobBoard jobs={(data ?? []) as JobCard[]} />
       </section>
     </>

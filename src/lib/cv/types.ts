@@ -1,4 +1,4 @@
-import type { Lang } from "@/i18n/config";
+import type { CvLang as Lang } from "@/i18n/config";
 
 export type SectionKey =
   | "summary"

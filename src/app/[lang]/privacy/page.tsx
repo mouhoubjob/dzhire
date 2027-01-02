@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { alternates, langFromParams, OG_LOCALE } from "@/i18n/config";
+import { alternates, langFromParams, OG_LOCALE, pick } from "@/i18n/config";
 
 const META = {
   en: { title: "Privacy Policy", description: "How DZHire processes, stores and protects your CV and personal data." },
@@ -8,11 +8,13 @@ const META = {
     title: "Politique de confidentialité",
     description: "Comment DZHire traite, conserve et protège votre CV et vos données personnelles.",
   },
+  ar: { title: "سياسة الخصوصية", description: "كيف يعالج DZHire سيرتك الذاتية وبياناتك الشخصية، وكيف يحفظها ويحميها." },
 };
 
 const HEAD = {
   en: { legal: "Legal", updated: "Last updated: 27 December 2026" },
   fr: { legal: "Mentions légales", updated: "Dernière mise à jour : 27 décembre 2026" },
+  ar: { legal: "معلومات قانونية", updated: "آخر تحديث: 27 ديسمبر 2026" },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -28,14 +30,14 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
       <p className="text-sm font-semibold text-forest">{HEAD[lang].legal}</p>
       <h1 className="mt-2 text-4xl font-extrabold">{META[lang].title}</h1>
       <p className="mt-2 text-sm text-muted">{HEAD[lang].updated}</p>
-      {lang === "fr" ? <BodyFr /> : <BodyEn />}
+      {pick(lang, <BodyEn />, <BodyFr />, <BodyAr />)}
     </article>
   );
 }
 
 function BodyEn() {
   return (
-      <div className="mt-10 space-y-8 leading-relaxed text-muted [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-gold [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-ink [&_ul]:mt-3 [&_ul]:space-y-1.5">
+      <div className="mt-10 space-y-8 leading-relaxed text-muted [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-gold [&_li]:ms-5 [&_li]:list-disc [&_strong]:text-ink [&_ul]:mt-3 [&_ul]:space-y-1.5">
         <section>
           <p>
             Your CV contains sensitive personal information. This policy explains what DZHire collects, how it is processed and the choices you
@@ -157,7 +159,7 @@ function BodyEn() {
 
 function BodyFr() {
   return (
-      <div className="mt-10 space-y-8 leading-relaxed text-muted [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-gold [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-ink [&_ul]:mt-3 [&_ul]:space-y-1.5">
+      <div className="mt-10 space-y-8 leading-relaxed text-muted [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-gold [&_li]:ms-5 [&_li]:list-disc [&_strong]:text-ink [&_ul]:mt-3 [&_ul]:space-y-1.5">
         <section>
           <p>
             Votre CV contient des informations personnelles sensibles. Cette politique explique ce que DZHire collecte, comment ces données sont
@@ -297,6 +299,85 @@ function BodyFr() {
             Nous pouvons mettre à jour cette politique. Toute modification importante sera indiquée sur cette page avec une nouvelle date de mise à
             jour.
           </p>
+        </section>
+      </div>
+  );
+}
+
+function BodyAr() {
+  return (
+      <div className="mt-10 space-y-8 leading-relaxed text-muted [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-gold [&_li]:ms-5 [&_li]:list-disc [&_strong]:text-ink [&_ul]:mt-3 [&_ul]:space-y-1.5">
+        <section>
+          <p>تحتوي سيرتك الذاتية على معلومات شخصية حساسة. تشرح هذه السياسة ما يجمعه DZHire من بيانات، وكيف يعالجها، وما الخيارات المتاحة لك. باختصار: <strong>لا نبيع بياناتك أبدًا، ولا نستعمل سيرتك لتدريب الذكاء الاصطناعي، ولا نحتفظ بالملفات التي ترفعها للتحليل. أما الفيديو والسيرة الذاتية اللذان تضيفهما إلى ملفك، فنحفظهما في مكان خاص ولا تراهما إلا الشركات التي تقدّم لوظائفها.</strong></p>
+        </section>
+
+        <section>
+          <h2>1. استعمال DZHire من دون حساب</h2>
+          <ul>
+            <li><strong>إنشاء السيرة الذاتية:</strong> تُحفظ سيرتك في متصفحك فقط، ولا تصل إلى خوادمنا إلا إذا حمّلتها أو قيّمتها أو حفظتها في حساب.</li>
+            <li><strong>تقييم السيرة وتحسينها:</strong> نعالج الملفات التي ترفعها (PDF وDOCX وTXT، حتى 5 ميغابايت) في ذاكرة الخادم لاستخراج نصها، ثم نتخلص من الملف فورًا من دون حفظه.</li>
+            <li>لا نحتفظ بنتائج التحليل بعد مغادرتك الصفحة.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>2. إذا أنشأت حسابًا</h2>
+          <ul>
+            <li>نحفظ بريدك الإلكتروني واسمك وكلمة مرور مشفرة لدى مزوّد خدمة الحسابات (Supabase).</li>
+            <li>نحفظ السير التي تختار حفظها ونتائج التقييم والتحسين، لتجدها في حسابك.</li>
+            <li>بياناتك محمية بقواعد وصول صارمة: أنت وحدك من يستطيع قراءتها أو تعديلها أو حذفها.</li>
+            <li>يمكنك حذف أي عنصر محفوظ، أو حذف حسابك وكل بياناته، في أي وقت من صفحة <Link href="/ar/dashboard" className="text-forest underline">حسابي</Link>.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3. الفيديو والوظائف والشركات</h2>
+          <ul>
+            <li>إذا أنشأت <strong>ملفًا بالفيديو</strong>، فإننا نحفظ الفيديو ومعلومات ملفك، وكذلك سيرتك الذاتية ورقم هاتفك إذا أضفتهما. يبقى الفيديو في مكان خاص، ولا يُنشر للعموم ولا يظهر في محركات البحث ولا يُستعمل لتدريب الذكاء الاصطناعي.</li>
+            <li>لا يُنشر ملفك ولا الفيديو ولا سيرتك ولا بريدك ولا هاتفك للعموم، ولا تستطيع الشركات تصفحها. وعندما <strong>تقدّم لوظيفة</strong> لشركة مسجلة في DZHire، تصل هذه المعلومات إلى الشركة التي نشرتها وحدها. ونتحقق من الشركات قبل أن تنشر وظائفها.</li>
+            <li>ترى الشركة النسخة الحالية من ملفك عبر روابط تنتهي صلاحيتها بعد دقائق. وإذا سحبت طلبك، فلن تتمكن من رؤيته على DZHire، لكنها قد تكون سجّلت معلوماتك أو حمّلت سيرتك قبل ذلك.</li>
+            <li>يمكنك في أي وقت سحب طلبك، أو حذف الفيديو أو السيرة الذاتية، أو حذف حسابك، وهو ما يحذفها كلها.</li>
+            <li>إذا سجّلت <strong>شركة</strong>، فإننا نحفظ معلوماتها (الاسم ورقم RC أو NIF ومجال النشاط والولاية والهاتف والموقع) للتحقق منها، والوظائف التي تنشرها. يظهر اسم الشركة ووظائفها للعموم، ولا تظهر المعلومات الأخرى. وتلتزم الشركات باستعمال بيانات المترشحين لغرض التوظيف فقط.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>4. المعالجة بالذكاء الاصطناعي</h2>
+          <p>عندما تكون ميزات الذكاء الاصطناعي مفعّلة، نرسل نص سيرتك وإعلان الوظيفة الذي أضفته إلى مزوّد الخدمة (Anthropic) لإعداد نتائجك فقط. ووفق شروطه التجارية، لا تُستعمل هذه البيانات لتدريب نماذجه. ونحن أيضًا لا نستعمل سيرتك لتدريب أي نموذج.</p>
+        </section>
+
+        <section>
+          <h2>5. مزوّدو الخدمات</h2>
+          <ul>
+            <li>الاستضافة: Vercel (استضافة الموقع وتشغيله).</li>
+            <li>قاعدة البيانات والحسابات: Supabase ‏(PostgreSQL).</li>
+            <li>الذكاء الاصطناعي: Anthropic ‏(Claude API)، عند استعمال ميزاته فقط.</li>
+            <li>إحصاءات الزيارات: Vercel Web Analytics. تحسب بشكل إجمالي عدد الصفحات المشاهدة، والمواقع التي جاء منها الزوار، والبلد، ونوع المتصفح والجهاز. ولا تستعمل ملفات تعريف الارتباط، ولا تتتبعك في مواقع أخرى، ولا تسجل محتوى سيرتك.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>6. الأمان</h2>
+          <ul>
+            <li>كل الاتصالات مشفرة ببروتوكول HTTPS.</li>
+            <li>نتحقق من نوع الملفات وحجمها ونعالجها على الخادم، ولا تظهر المفاتيح السرية في المتصفح أبدًا.</li>
+            <li>نحدد عدد الطلبات المسموح بها لمنع إساءة الاستعمال.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>7. ملفات تعريف الارتباط</h2>
+          <p>نستعمل فقط الملفات الضرورية لإبقائك داخل حسابك. ولا تعتمد إحصاءات الزيارات عليها. وإذا أضفنا يومًا إحصاءات تستعملها، فسنحدّث هذه السياسة ونطلب موافقتك متى كان ذلك لازمًا.</p>
+        </section>
+
+        <section>
+          <h2>8. حقوقك</h2>
+          <p>يمكنك الاطلاع على بياناتك وتصحيحها وتحميلها وحذفها. معظم هذه الإجراءات متاح مباشرة في حسابك، ولأي طلب آخر استعمل <Link href="/ar/contact" className="text-forest underline">استمارة الاتصال</Link>.</p>
+        </section>
+
+        <section>
+          <h2>9. تحديث السياسة</h2>
+          <p>قد نحدّث هذه السياسة. وسنعلن عن كل تغيير مهم في هذه الصفحة مع تاريخ التحديث الجديد.</p>
         </section>
       </div>
   );

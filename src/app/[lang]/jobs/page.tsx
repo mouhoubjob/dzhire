@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Flag } from "@/components/listings/Flag";
 import { GulfJobCard } from "@/components/listings/GulfJobCard";
 import { PageHero } from "@/components/ui/PageHero";
-import { alternates, langFromParams, lp } from "@/i18n/config";
+import { arCount, alternates, langFromParams, lp } from "@/i18n/config";
 import { latestJobs } from "@/lib/jobs/latest";
 import { gulfJobs } from "@/lib/listings/read";
 import { COUNTRIES, COUNTRY } from "@/lib/listings/types";
@@ -41,6 +41,21 @@ const C = {
     local: "Des entreprises inscrites sur DZHire recrutent aussi",
     localText: "Postulez directement avec votre CV et votre vidéo de 60 secondes.",
     localCta: "Voir leurs offres",
+  },
+  ar: {
+    title: "وظائف في الإمارات وقطر والسعودية للجزائريين",
+    description: "عروض عمل في الإمارات وقطر والسعودية، مع وصف الوظيفة وشروطها ورابط التقديم الرسمي.",
+    eyebrow: "وظائف الخليج",
+    h1a: "وظيفتك القادمة",
+    h1b: "في الخليج",
+    lead: "إعلانات توظيف في الإمارات وقطر والسعودية، مع شروطها ورابط التقديم الرسمي.",
+    count: (n: number) => (n ? arCount(n, "وظيفة واحدة متاحة", "وظيفتان متاحتان", "وظائف متاحة", "وظيفة متاحة") : "وظائف جديدة قريبًا"),
+    all: "عرض الكل",
+    empty: "لا توجد وظائف متاحة هنا حاليًا. جهّز سيرتك الذاتية في انتظار الجديد.",
+    cv: "أنشئ سيرتي الذاتية",
+    local: "شركات مسجلة في DZHire توظف أيضًا",
+    localText: "قدّم لها طلبك مباشرة بسيرتك الذاتية وفيديو من 60 ثانية.",
+    localCta: "تصفح وظائفها",
   },
 };
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { alternates, langFromParams, OG_LOCALE } from "@/i18n/config";
+import { alternates, langFromParams, OG_LOCALE, pick } from "@/i18n/config";
 
 const META = {
   en: { title: "Terms and Conditions", description: "The terms that apply when you use DZHire's CV builder, ATS checker and CV optimizer." },
@@ -8,11 +8,13 @@ const META = {
     title: "Conditions d'utilisation",
     description: "Les conditions applicables à l'utilisation du créateur de CV, du vérificateur ATS et de l'optimiseur de CV DZHire.",
   },
+  ar: { title: "شروط الاستخدام", description: "الشروط المطبقة على استعمال موقع DZHire وأدوات السيرة الذاتية والإعلانات المنشورة فيه." },
 };
 
 const HEAD = {
   en: { legal: "Legal", updated: "Last updated: 1 January 2027" },
   fr: { legal: "Mentions légales", updated: "Dernière mise à jour : 1er janvier 2027" },
+  ar: { legal: "معلومات قانونية", updated: "آخر تحديث: 1 جانفي 2027" },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -28,14 +30,14 @@ export default async function TermsPage({ params }: { params: Promise<{ lang: st
       <p className="text-sm font-semibold text-forest">{HEAD[lang].legal}</p>
       <h1 className="mt-2 text-4xl font-extrabold">{META[lang].title}</h1>
       <p className="mt-2 text-sm text-muted">{HEAD[lang].updated}</p>
-      {lang === "fr" ? <BodyFr /> : <BodyEn />}
+      {pick(lang, <BodyEn />, <BodyFr />, <BodyAr />)}
     </article>
   );
 }
 
 function BodyEn() {
   return (
-      <div className="mt-10 space-y-8 leading-relaxed text-muted [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-gold [&_li]:ml-5 [&_li]:list-disc [&_ul]:mt-3 [&_ul]:space-y-1.5">
+      <div className="mt-10 space-y-8 leading-relaxed text-muted [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-gold [&_li]:ms-5 [&_li]:list-disc [&_ul]:mt-3 [&_ul]:space-y-1.5">
         <section>
           <h2>1. The service</h2>
           <p>
@@ -99,7 +101,7 @@ function BodyEn() {
 
 function BodyFr() {
   return (
-      <div className="mt-10 space-y-8 leading-relaxed text-muted [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-gold [&_li]:ml-5 [&_li]:list-disc [&_ul]:mt-3 [&_ul]:space-y-1.5">
+      <div className="mt-10 space-y-8 leading-relaxed text-muted [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-gold [&_li]:ms-5 [&_li]:list-disc [&_ul]:mt-3 [&_ul]:space-y-1.5">
         <section>
           <h2>1. Le service</h2>
           <p>
@@ -169,6 +171,56 @@ function BodyFr() {
             </Link>
             .
           </p>
+        </section>
+      </div>
+  );
+}
+
+function BodyAr() {
+  return (
+      <div className="mt-10 space-y-8 leading-relaxed text-muted [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-gold [&_li]:ms-5 [&_li]:list-disc [&_ul]:mt-3 [&_ul]:space-y-1.5">
+        <section>
+          <h2>1. الخدمة</h2>
+          <p>يوفر DZHire أدوات على الإنترنت لإنشاء السير الذاتية، وتقييم توافقها مع أنظمة الفرز (ATS)، ومطابقتها مع إعلانات الوظائف. باستعمالك DZHire، فأنت توافق على هذه الشروط.</p>
+        </section>
+
+        <section>
+          <h2>2. النتائج واقتراحات الذكاء الاصطناعي</h2>
+          <ul>
+            <li>نتيجة السيرة تقييم من DZHire يعتمد على معايير معلنة، وليست نتيجة صادرة عن برنامج فرز محدد.</li>
+            <li>نسبة الملاءمة تقدير لمدى قرب سيرتك من الإعلان، ولا تضمن الحصول على مقابلة أو وظيفة.</li>
+            <li>قد تتضمن اقتراحات الذكاء الاصطناعي أخطاء. أنت مسؤول عن مراجعة سيرتك والتأكد من صحة كل ما فيها.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3. المحتوى الذي تضيفه</h2>
+          <p>تبقى كل حقوق سيرتك وما تضيفه من محتوى ملكًا لك. وتسمح لنا بمعالجته لتقديم الخدمة لك فقط. ولا يجوز لك رفع محتوى لا تملك حق استعماله أو محتوى مخالف للقانون.</p>
+        </section>
+
+        <section>
+          <h2>4. الحسابات</h2>
+          <p>حافظ على سرية معلومات الدخول إلى حسابك. يمكنك حذف حسابك في أي وقت من صفحة «حسابي». ويمكننا إيقاف الحسابات التي تسيء استعمال الخدمة، مثل جمع البيانات آليًا أو محاولة تعطيل الموقع.</p>
+        </section>
+
+        <section>
+          <h2>5. المجانية وحدود الاستعمال</h2>
+          <p>الأدوات الأساسية مجانية. ولكي تبقى الخدمة متاحة للجميع، نضع حدودًا معقولة للاستعمال، مثل عدد مرات التحليل في الدقيقة.</p>
+        </section>
+
+        <section>
+          <h2>6. المسؤولية</h2>
+          <p>نقدّم DZHire كما هو. وفي حدود ما يسمح به القانون، لا نتحمل المسؤولية عن الأضرار غير المباشرة ولا عن نتائج طلبات التوظيف.</p>
+        </section>
+
+        <section>
+          <h2>7. إعلانات الوظائف والمنح</h2>
+          <p>ينقل DZHire إعلانات منشورة للعموم تخص جهات أخرى، مع رابط صفحتها الرسمية. لسنا أصحاب العمل ولا المؤسسة المانحة ولا وكالة توظيف، ولا نطلب أبدًا مالًا مقابل وظيفة أو عقد أو تأشيرة. وقد يتغير الإعلان أو يُغلق، لذلك راجع الصفحة الرسمية دائمًا قبل التقديم.</p>
+        </section>
+
+        <section>
+          <h2>8. الاتصال بنا</h2>
+          <p>لديك سؤال عن هذه الشروط؟ راسلنا من <Link href="/ar/contact" className="text-forest underline">صفحة الاتصال</Link>.</p>
         </section>
       </div>
   );

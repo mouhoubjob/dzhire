@@ -70,6 +70,35 @@ const T = {
       "Préparation de vos recommandations",
     ],
   },
+  ar: {
+    fromBuilder: "سيرة من أداة DZHire",
+    fromChecker: "سيرة من أداة التقييم",
+    uploadFirst: "ارفع سيرتك الذاتية أولًا.",
+    pasteMore: "الصق النص الكامل لسيرتك الذاتية (30 كلمة على الأقل).",
+    failed: "تعذّر التحليل.",
+    done: (n: number) => `انتهى التحليل: نتيجتك ${n} من 100`,
+    analysisTitle: "تحليل السيرة الذاتية",
+    generic: "حدث خطأ. حاول مرة أخرى.",
+    how: "طريقة إضافة سيرتك الذاتية",
+    upload: "رفع ملف",
+    paste: "لصق النص",
+    yourText: "نص سيرتك الذاتية",
+    pastePh: "الصق هنا النص الكامل لسيرتك الذاتية…",
+    addJd: "أضف إعلان الوظيفة",
+    addJdHint: "(اختياري، لمقارنة دقيقة للكلمات المفتاحية)",
+    jd: "إعلان الوظيفة",
+    jdPh: "الصق هنا إعلان الوظيفة كاملًا: المهام والشروط والمؤهلات والمهارات المطلوبة…",
+    secure: "يُعالج ملفك بأمان، ولا نحتفظ به ولا نستعمله لتدريب الذكاء الاصطناعي.",
+    analyze: "حلّل سيرتي الذاتية",
+    steps: (jd: boolean) => [
+      "قراءة سيرتك الذاتية",
+      "فحص معلومات الاتصال وترتيب الأقسام",
+      "تقييم الملخص والخبرة",
+      jd ? "مقارنة الكلمات المفتاحية مع إعلان الوظيفة" : "تحليل المهارات والكلمات المفتاحية",
+      "تقييم التنسيق وسهولة القراءة",
+      "إعداد التوصيات",
+    ],
+  },
 };
 
 export function AtsChecker() {
@@ -177,7 +206,7 @@ export function AtsChecker() {
               type="button"
               aria-expanded={jdOpen}
               onClick={() => setJdOpen((v) => !v)}
-              className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 px-4 text-left text-sm font-semibold text-ink"
+              className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 px-4 text-start text-sm font-semibold text-ink"
             >
               <span>
                 {t.addJd} <span className="font-normal text-muted">{t.addJdHint}</span>
@@ -194,6 +223,7 @@ export function AtsChecker() {
                       className="input resize-y"
                       placeholder={t.jdPh}
                       value={jd}
+            dir={jd ? "auto" : undefined}
                       onChange={(e) => setJd(e.target.value)}
                     />
                   </div>

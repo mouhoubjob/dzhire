@@ -19,6 +19,11 @@ const META = {
       "Importez votre CV, collez une offre d'emploi et laissez l'IA de DZHire adapter votre candidature : score de correspondance, mots-clés manquants, profil reformulé et réalisations renforcées. Téléchargement en Word ou PDF.",
     og: "Optimiseur de CV par IA | DZHire",
   },
+  ar: {
+    title: "تحسين السيرة الذاتية بالذكاء الاصطناعي حسب الوظيفة",
+    description: "ارفع سيرتك الذاتية والصق إعلان الوظيفة، لتعرف مدى ملاءمتك لها والكلمات الناقصة، وتحصل على ملخص وإنجازات بصياغة أقوى، ثم حمّلها بصيغة Word أو PDF.",
+    og: "تحسين السيرة الذاتية بالذكاء الاصطناعي | DZHire",
+  },
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -40,11 +45,11 @@ export default async function CvOptimizerPage({ params }: Props) {
       <PageHero
         eyebrow={
           <>
-            <Wand2 className="h-3.5 w-3.5" /> {fr ? "Optimiseur de CV par IA" : "AI CV Optimizer"}
+            <Wand2 className="h-3.5 w-3.5" /> {lang === "ar" ? "تحسين السيرة بالذكاء الاصطناعي" : fr ? "Optimiseur de CV par IA" : "AI CV Optimizer"}
           </>
         }
         title={
-          fr ? (
+          lang === "ar" ? (<>طابق سيرتك الذاتية <span className="text-gradient">مع كل وظيفة</span></>) : fr ? (
             <>
               Adaptez votre CV <span className="text-gradient">au poste visé.</span>
             </>
@@ -55,16 +60,35 @@ export default async function CvOptimizerPage({ params }: Props) {
           )
         }
         description={
-          fr
+          lang === "ar" ? "ارفع سيرتك والصق إعلان الوظيفة، ليطابقها الذكاء الاصطناعي مع الوظيفة التي تريدها." : fr
             ? "Importez votre CV, collez l'offre d'emploi et laissez l'IA de DZHire adapter votre CV au poste."
             : "Upload your CV, paste the job description, and let DZHire AI tailor your resume to the position."
         }
       />
-      <section className="container-page" aria-label={fr ? "Optimiseur de CV" : "CV optimizer"}>
+      <section className="container-page" aria-label={lang === "ar" ? "أداة تحسين السيرة الذاتية" : fr ? "Optimiseur de CV" : "CV optimizer"}>
         <CvOptimizer />
       </section>
 
-      {fr ? (
+      {lang === "ar" ? (
+        <SeoBlock title="كيف نقارن سيرتك بإعلان الوظيفة؟">
+          <p>
+            يقارن مسؤولو التوظيف وأنظمة الفرز سيرتك بإعلان الوظيفة. يستخرج DZHire أهم المهارات والأدوات والمؤهلات من الإعلان، ويتحقق مما هو موجود منها
+            في سيرتك، ثم يبيّن لك ما ينقصها أو لا يظهر فيها بوضوح.
+          </p>
+          <h3>ما الذي يغيّره الذكاء الاصطناعي؟</h3>
+          <ul>
+            <li>يكتب ملخصًا مهنيًا موجهًا إلى الوظيفة المطلوبة.</li>
+            <li>يعيد صياغة إنجازاتك بأفعال قوية وبكلمات الإعلان، متى كانت تصف عملك بصدق.</li>
+            <li>يقدّم مهاراتك وإنجازاتك الأنسب للوظيفة.</li>
+            <li>يسلّمك سيرة واضحة ومتوافقة مع أنظمة الفرز، تحمّلها بصيغة Word أو PDF أو تواصل تعديلها هنا.</li>
+          </ul>
+          <h3>وما الذي لا يفعله أبدًا؟</h3>
+          <p>
+            لا يختلق DZHire شركات أو وظائف أو تواريخ أو شهادات أو إنجازات أو مهارات. وإذا طلب الإعلان شيئًا لا يظهر في سيرتك، نبيّنه لك لتقرر بنفسك، ولا
+            نضيفه من دون علمك.
+          </p>
+        </SeoBlock>
+      ) : fr ? (
         <SeoBlock title="Comment fonctionne la correspondance entre CV et offre d'emploi">
           <p>
             Les recruteurs et les logiciels ATS comparent votre CV à l&apos;offre d&apos;emploi. DZHire extrait les compétences, outils et

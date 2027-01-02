@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const AUTH_PATHS = /^(\/fr)?\/(dashboard|login|reset-password|video-profile|jobs|employers|talent|admin)(\/|$)|^\/api\/account\/|^\/auth\//;
+const AUTH_PATHS = /^(\/(?:fr|ar))?\/(dashboard|login|reset-password|video-profile|jobs|employers|talent|admin)(\/|$)|^\/api\/account\/|^\/auth\//;
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -15,8 +15,8 @@ export async function middleware(request: NextRequest) {
 
   // English pages keep their original URLs and are served from app/[lang] with lang = "en".
   const isPage = !/^\/(api|auth)\/|^\/(opengraph-image|twitter-image|icon)(\/|$|-)/.test(pathname);
-  const isFr = pathname === "/fr" || pathname.startsWith("/fr/");
-  const rewriteTo = isPage && !isFr ? new URL(`/en${pathname === "/" ? "" : pathname}${request.nextUrl.search}`, request.url) : null;
+  const hasPrefix = /^\/(fr|ar)(\/|$)/.test(pathname);
+  const rewriteTo = isPage && !hasPrefix ? new URL(`/en${pathname === "/" ? "" : pathname}${request.nextUrl.search}`, request.url) : null;
   const pass = () => (rewriteTo ? NextResponse.rewrite(rewriteTo, { request }) : NextResponse.next({ request }));
 
   let response = pass();
@@ -42,7 +42,7 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const dash = /^(\/fr)?\/dashboard(\/|$)/.exec(pathname);
+  const dash = /^(\/(?:fr|ar))?\/dashboard(\/|$)/.exec(pathname);
   if (!user && dash) {
     const prefix = dash[1] ?? "";
     const login = request.nextUrl.clone();

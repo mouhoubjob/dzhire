@@ -3,6 +3,7 @@
 import { Check, Loader2, RotateCcw, X } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/components/ui/Toast";
+import { DATE_LOCALE } from "@/i18n/config";
 import { useT } from "@/i18n/LangProvider";
 import type { Employer, EmployerStatus } from "@/lib/talent/types";
 
@@ -33,6 +34,19 @@ const T = {
     notTold: "Approuvée, mais l'e-mail n'est pas parti : appelez l'entreprise.",
     rc: "RC / NIF",
   },
+  ar: {
+    stats: ["ملفات المترشحين", "جاهزون للتقديم (فيديو + سيرة)", "شركات في الانتظار", "شركات مقبولة"],
+    tabs: { pending: "في الانتظار", approved: "مقبولة", rejected: "مرفوضة" } as Record<EmployerStatus, string>,
+    none: "لا يوجد شيء هنا.",
+    approve: "قبول",
+    reject: "رفض",
+    reset: "إعادة إلى الانتظار",
+    fail: "تعذّر الحفظ.",
+    done: "تم",
+    told: "قُبلت الشركة ووصلها بريد إلكتروني",
+    notTold: "قُبلت الشركة، لكن تعذّر إرسال البريد: اتصل بها هاتفيًا.",
+    rc: "RC / NIF",
+  },
 };
 
 export type AdminEmployerRow = Employer & { email: string | null };
@@ -61,7 +75,7 @@ export function AdminEmployers({ rows: initial, stats }: { rows: AdminEmployerRo
 
   const count = (s: EmployerStatus) => rows.filter((r) => r.status === s).length;
   const shown = rows.filter((r) => r.status === tab);
-  const fmt = (d: string) => new Date(d).toLocaleDateString(t.lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const fmt = (d: string) => new Date(d).toLocaleDateString(DATE_LOCALE[t.lang], { day: "numeric", month: "short", year: "numeric" });
 
   return (
     <div className="mt-8">

@@ -81,6 +81,38 @@ const T = {
     discMatch:
       "Le score de correspondance estime la pertinence de votre CV pour cette offre à partir des mots-clés et du contenu. Ce n'est pas une prédiction de réussite au recrutement.",
   },
+  ar: {
+    outOf: "من 100",
+    assessment: "تقييم DZHire للتوافق مع أنظمة الفرز (ATS)",
+    yourScore: "نتيجة سيرتك:",
+    rating: "التقدير:",
+    meta: (w: number, b: number, s: number) => `الكلمات: ${w} · الإنجازات: ${b} · الأقسام: ${s}`,
+    optimize: "حسّنها لوظيفة محددة",
+    another: "حلّل سيرة أخرى",
+    breakdown: "تفاصيل النتيجة",
+    breakdownLead: "يُقيَّم كل محور من 0 إلى 100، وتُحسب النتيجة النهائية حسب وزن كل محور.",
+    weight: (w: number) => `الوزن: ${w}%`,
+    details: "عرض التفاصيل",
+    working: "نقاط القوة",
+    nothing: "لم تظهر نقاط قوة واضحة بعد. ابدأ بالتوصيات أدناه.",
+    improve: "ما يحتاج إلى تحسين",
+    kwTitle: "الكلمات المفتاحية للوظيفة",
+    kwLead: "أهم الكلمات المستخرجة من إعلان الوظيفة الذي أضفته.",
+    found: "موجودة في سيرتك",
+    missing: "غائبة أو قليلة الظهور",
+    none: "لا شيء",
+    recs: "التوصيات",
+    prio: { high: "أولوية عالية", medium: "أولوية متوسطة", low: "أولوية منخفضة" },
+    great: "أحسنت! لم نجد مشكلات كبيرة.",
+    ai: "اقتراحات الذكاء الاصطناعي",
+    aiSummary: "ملخص مهني مقترح",
+    aiBullets: "صياغة أقوى للإنجازات",
+    placeholder: "ضع أرقامك الحقيقية مكان كل [خانة بين قوسين]. لا يختلق DZHire أي معلومة.",
+    discAts:
+      "هذه النتيجة تقييم من DZHire لتوافق سيرتك مع أنظمة الفرز، ويعتمد على فحوص معلنة لمحتواها وترتيبها. وهي ليست نتيجة مضمونة في برنامج محدد، لأن كل شركة تضبط نظامها بطريقتها.",
+    discMatch:
+      "نسبة الملاءمة تقدير لمدى قرب سيرتك من هذا الإعلان، بناءً على الكلمات المفتاحية والمحتوى. وهي لا تضمن قبولك في الوظيفة.",
+  },
 };
 
 const prioStyle = {
@@ -119,7 +151,7 @@ export function AtsResults({
             </p>
             {report.ai?.summary && (
               <p className="mt-4 rounded-xl bg-fresh-50 p-4 text-[15px] leading-relaxed text-ink">
-                <Sparkles className="mr-1.5 inline h-4 w-4 text-forest" />
+                <Sparkles className="me-1.5 inline h-4 w-4 text-forest" />
                 {report.ai.summary}
               </p>
             )}

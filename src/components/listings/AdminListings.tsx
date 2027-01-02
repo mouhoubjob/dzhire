@@ -26,8 +26,8 @@ const FIELDS: Record<Table, Field[]> = {
     { name: "apply_url", label: "رابط التقديم الرسمي", type: "url", required: true, hint: "يجب أن يبدأ بـ https://", max: 1000 },
     { name: "deadline", label: "آخر أجل للتقديم", type: "date", hint: `اتركه فارغًا إذا لم يُذكر: تختفي الوظيفة بعد ${STALE_DAYS} يومًا من آخر تحقق` },
     { name: "salary", label: "الراتب", hint: "اختياري، فقط إذا ذكره الإعلان", max: 100 },
-    { name: "description", label: "وصف الوظيفة", type: "area", required: true, hint: "ملخص بكلماتك، 30 حرفًا على الأقل", min: 30, max: 5000 },
-    { name: "requirements", label: "الشروط", type: "area", required: true, hint: "شرط في كل سطر", min: 5, max: 4000 },
+    { name: "description", label: "وصف الوظيفة", type: "area", required: true, hint: "اذكر كل المهام بكلماتك. ابدأ كل نقطة بشرطة - في سطر جديد، وأنهِ كل عنوان فرعي بنقطتين :", min: 30, max: 5000 },
+    { name: "requirements", label: "الشروط", type: "area", required: true, hint: "شرط في كل سطر، وتُضاف الشرطة تلقائيًا", min: 5, max: 4000 },
     { name: "from_abroad", label: "من يستطيع التقديم؟", type: "yesno", required: true, hint: "إذا لم يذكر الإعلان ذلك، تأكد من الموقع الرسمي قبل النشر", options: [["yes", "التقديم من خارج البلد ممكن"], ["no", "يشترط التقديم من داخل البلد فقط"]] },
   ],
   scholarships: [
@@ -39,8 +39,8 @@ const FIELDS: Record<Table, Field[]> = {
     { name: "funding", label: "التمويل", type: "choice", required: true, options: [["full", "كامل"], ["partial", "جزئي"]] },
     { name: "levels", label: "المستوى (واحد أو أكثر)", type: "levels", required: true },
     { name: "covers", label: "ماذا تغطي؟", hint: "اختياري، مثل: الرسوم، السكن، راتب شهري", max: 400 },
-    { name: "description", label: "وصف المنحة", type: "area", required: true, hint: "ملخص بكلماتك، 30 حرفًا على الأقل", min: 30, max: 5000 },
-    { name: "requirements", label: "الشروط", type: "area", required: true, hint: "شرط في كل سطر", min: 5, max: 4000 },
+    { name: "description", label: "وصف المنحة", type: "area", required: true, hint: "اذكر كل المهام بكلماتك. ابدأ كل نقطة بشرطة - في سطر جديد، وأنهِ كل عنوان فرعي بنقطتين :", min: 30, max: 5000 },
+    { name: "requirements", label: "الشروط", type: "area", required: true, hint: "شرط في كل سطر، وتُضاف الشرطة تلقائيًا", min: 5, max: 4000 },
   ],
 };
 
@@ -54,7 +54,7 @@ function status(r: Row): { text: string; on: boolean } {
 }
 
 export function AdminListings({ jobs, scholarships, ready }: { jobs: GulfJob[]; scholarships: Scholarship[]; ready: boolean }) {
-  const t = useT({ en: {}, fr: {} });
+  const t = useT({ en: {}, fr: {}, ar: {} });
   const toast = useToast();
   const [rows, setRows] = useState<Record<Table, Row[]>>({ gulf_jobs: jobs, scholarships });
   const [table, setTable] = useState<Table>("gulf_jobs");
@@ -152,7 +152,7 @@ export function AdminListings({ jobs, scholarships, ready }: { jobs: GulfJob[]; 
                   {x.label} {x.required && <span className="text-danger">*</span>}
                 </Label>
                 {x.type === "area" ? (
-                  <textarea {...common} className={cls} rows={6} minLength={x.min} maxLength={x.max} defaultValue={value} dir="auto" />
+                  <textarea {...common} className={cls} rows={10} minLength={x.min} maxLength={x.max} defaultValue={value} dir="auto" />
                 ) : x.type === "choice" ? (
                   <select {...common} className={cls} defaultValue={value}>
                     <option value="" disabled>اختر</option>

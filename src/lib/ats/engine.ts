@@ -1,6 +1,6 @@
 import { ACTION_VERBS, KNOWN_PHRASES, SECTION_RULES, STOPWORDS, WEAK_PHRASES, type SectionRule } from "./lexicon";
 import type { AtsReport, CategoryResult, Finding, KeywordReport, Recommendation, Status } from "./types";
-import type { Lang } from "@/i18n/config";
+import { pick, type Lang } from "@/i18n/config";
 
 /* ------------------------------------------------------------------ */
 /* Report wording (English / French)                                   */
@@ -14,6 +14,16 @@ const SECTION_LABELS_FR: Record<string, string> = {
   certifications: "Certifications",
   languages: "Langues",
   projects: "Projets",
+};
+
+const SECTION_LABELS_AR: Record<string, string> = {
+  summary: "الملخص المهني",
+  experience: "الخبرة المهنية",
+  education: "الدراسة",
+  skills: "المهارات",
+  certifications: "الشهادات المهنية",
+  languages: "اللغات",
+  projects: "المشاريع",
 };
 
 const MSG = {
@@ -130,6 +140,63 @@ const MSG = {
     recGeneric: ["Remplacez les formules génériques", (l: string) => `Remplacez « ${l} » par des actions et des résultats concrets.`] as const,
     recVary: ["Variez vos verbes d'action", (v: string) => `Plusieurs réalisations commencent par « ${v} ». Alternez avec des verbes comme Réalisé, Simplifié, Coordonné ou Amélioré.`] as const,
     quoteJoin: " », « ",
+  },
+  ar: {
+    cat: { structure: "ترتيب السيرة", summary: "الملخص المهني", experience: "جودة عرض الخبرة", keywords: "المهارات والكلمات المفتاحية", formatting: "التنسيق", content: "جودة المحتوى" },
+    grade: ["ممتاز", "جيد", "مقبول", "يحتاج إلى عمل"],
+    email: (ok: boolean) => (ok ? "البريد الإلكتروني واضح" : "لم نجد بريدًا إلكترونيًا"),
+    phone: (ok: boolean) => (ok ? "رقم الهاتف موجود" : "لم نجد رقم هاتف"),
+    linkedin: (ok: boolean) => (ok ? "رابط LinkedIn موجود" : "لا يوجد رابط LinkedIn"),
+    location: (ok: boolean) => (ok ? "مكان الإقامة مذكور" : "لم نجد المدينة والبلد"),
+    sectionFound: (l: string) => `قسم «${l}» واضح`,
+    sectionMissing: (l: string) => `لا يوجد قسم واضح بعنوان «${l}»`,
+    recContact: ["أكمل معلومات الاتصال", "اكتب بريدك ورقم هاتفك نصًا عاديًا في أعلى السيرة، لا داخل ترويسة الصفحة أو صورة أو مربع نص، لأن كثيرًا من أنظمة الفرز تتجاهلها."],
+    recHeadings: (l: string) => `أضف عناوين الأقسام المعروفة: ${l}`,
+    recHeadingsDetail: "تتعرف أنظمة الفرز على سيرتك من عناوينها المعتادة. اكتب كل عنوان في سطر مستقل، مثل «Work Experience» و«Education» و«Skills».",
+    recLinkedin: ["أضف رابط LinkedIn", "اكتب الرابط المختصر linkedin.com/in/yourname بجانب بريدك ورقم هاتفك."],
+    noSummary: "لم نجد ملخصًا مهنيًا",
+    recSummary: ["أضف ملخصًا مهنيًا", "ابدأ سيرتك بثلاثة أو أربعة أسطر: المهنة التي تستهدفها، وسنوات خبرتك، ومهارتان أو ثلاث من إعلان الوظيفة، وإنجاز واحد بالأرقام."],
+    sumLen: (ok: boolean, n: number) => (ok ? `طول الملخص مناسب (${n} كلمة)` : n < 30 ? `الملخص قصير (عدد الكلمات: ${n})، والأفضل بين 40 و80 كلمة` : `الملخص طويل (عدد الكلمات: ${n})، فاجعله أقل من 100 كلمة`),
+    years: (ok: boolean) => (ok ? "سنوات الخبرة مذكورة" : "اذكر عدد سنوات خبرتك"),
+    metric: (ok: boolean) => (ok ? "يتضمن إنجازًا بالأرقام" : "أضف إنجازًا واحدًا بالأرقام"),
+    voice: (ok: boolean) => (ok ? "أسلوب موجز ومهني" : "احذف ضمائر المتكلم (I, my, je, mon)"),
+    recSummaryStrong: ["قوِّ ملخصك المهني", "اكتب من 40 إلى 80 كلمة تذكر فيها الوظيفة المستهدفة وسنوات خبرتك وأهم مهاراتك ونتيجة واحدة بالأرقام."],
+    bullets: (n: number) => `عدد الإنجازات المكتشفة: ${n}`,
+    quantified: (a: number, b: number) => `إنجازات تتضمن نتائج بالأرقام: ${a} من ${b}`,
+    actioned: (a: number, b: number) => `إنجازات تبدأ بفعل قوي: ${a} من ${b}`,
+    dates: (ok: boolean) => (ok ? "تواريخ الوظائف مذكورة" : "أضف تاريخ البداية والنهاية لكل وظيفة"),
+    recQuantify: ["عبّر عن إنجازاتك بالأرقام", "أضف أرقامًا إلى نصف إنجازاتك على الأقل: نسبة نمو، أو مبلغ، أو وقت موفَّر، أو حجم الفريق، أو عدد الزبائن أو المشاريع."],
+    recVerbs: ["ابدأ كل إنجاز بفعل قوي", "استبدل عبارة «Responsible for…» بأفعال مثل Led وBuilt وIncreased وReduced وLaunched وNegotiated وOptimized."],
+    recMore: ["أضف إنجازات أخرى", "اذكر من 3 إلى 5 إنجازات لكل وظيفة حديثة، وركّز على النتائج أكثر من المهام."],
+    skillsListed: (n: number) => (n ? `عدد المهارات في قسمها الخاص: ${n}` : "لم نجد قائمة مستقلة للمهارات"),
+    knownSkills: (n: number) => `مهارات وأدوات معروفة في المجال: ${n}`,
+    jdFound: (a: number, b: number) => `كلمات الإعلان الموجودة في سيرتك: ${a} من ${b}`,
+    recGap: ["أضف الكلمات الناقصة من إعلان الوظيفة", (l: string) => `أضف هذه الكلمات حيث تصف خبرتك بصدق: ${l}.`] as const,
+    addJd: "أضف إعلان الوظيفة لقياس توافق الكلمات المفتاحية",
+    recSkills: ["وسّع قسم المهارات", "اذكر من 8 إلى 15 مهارة وأداة ترد في الوظائف التي تستهدفها، وافصل بينها بفواصل."],
+    veryShort: (n: number) => `السيرة قصيرة جدًا (عدد الكلمات: ${n})`,
+    long: (n: number) => `السيرة طويلة (عدد الكلمات: ${n})، والأفضل صفحة أو صفحتان`,
+    goodLen: (n: number) => `طول السيرة مناسب (عدد الكلمات: ${n})`,
+    symbols: "رموز زخرفية قد لا تقرؤها أنظمة الفرز القديمة",
+    clean: "النص نظيف وسهل القراءة آليًا",
+    dense: "فقرات طويلة ومتراصة، فاستعمل نقاطًا قصيرة",
+    scan: "فقرات ونقاط سهلة القراءة",
+    longSent: (n: number) => `جمل طويلة (المعدل: ${n} كلمة)`,
+    sentOk: "طول الجمل مناسب",
+    tables: "قد توجد جداول أو أعمدة، ويمكن أن تخلط أنظمة الفرز ترتيبها",
+    dateFmt: "التواريخ مكتوبة بصيغ مختلفة",
+    recLayout: ["بسّط التنسيق", "استعمل عمودًا واحدًا، وتجنّب الجداول ومربعات النص، وقسّم الفقرات الطويلة إلى نقاط من سطر أو سطرين."],
+    recSubstance: ["أضف محتوى أكثر", (n: number) => `عدد كلمات سيرتك ${n}، بينما تضم معظم السير القوية بين 300 و700 كلمة. أضف إنجازات بالأرقام لكل وظيفة وقسمًا كاملًا للمهارات.`] as const,
+    generic: (w: string) => `عبارة عامة: «${w}»`,
+    noWeak: "لا توجد عبارات ضعيفة أو مستهلكة",
+    tone: (ok: boolean) => (ok ? "أسلوب مهني وموجز" : "ضمائر المتكلم كثيرة"),
+    repeated: (l: string) => `أفعال مكررة: ${l}`,
+    varied: "الأفعال متنوعة",
+    edu: (ok: boolean) => (ok ? "تفاصيل الدراسة مذكورة" : "تفاصيل الدراسة ناقصة"),
+    cert: (ok: boolean) => (ok ? "الشهادات المهنية تدعم سيرتك" : "فكّر في إضافة شهادات مهنية مناسبة"),
+    recGeneric: ["استبدل العبارات العامة", (l: string) => `اكتب أفعالًا ونتائج ملموسة بدل «${l}».`] as const,
+    recVary: ["نوّع الأفعال", (v: string) => `تبدأ عدة إنجازات بالفعل «${v}». نوّعها بأفعال مثل Delivered وStreamlined وCoordinated وImproved.`] as const,
+    quoteJoin: "»، «",
   },
 };
 
@@ -279,7 +346,7 @@ export const WEIGHTS = { experience: 25, keywords: 20, structure: 20, formatting
 
 export function analyzeCv(cvText: string, jobDescription?: string, lang: Lang = "en"): AtsReport {
   const M = MSG[lang];
-  const label = (r: SectionRule) => (lang === "fr" ? SECTION_LABELS_FR[r.key] ?? r.label : r.label);
+  const label = (r: SectionRule) => pick(lang, r.label, SECTION_LABELS_FR[r.key] ?? r.label, SECTION_LABELS_AR[r.key] ?? r.label);
   const text = cvText.replace(/ /g, " ").replace(/\r/g, "").trim();
   const lower = norm(text);
   const words = wordsOf(text).length;

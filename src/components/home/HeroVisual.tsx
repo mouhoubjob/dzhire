@@ -8,6 +8,7 @@ import { useT } from "@/i18n/LangProvider";
 const T = {
   en: { score: "ATS score", after: "+31 after optimization", rewrite: "AI rewrite applied", bullets: "5 bullets strengthened", match: "Job match", kw: "Keywords", exp: "Experience", skills: "Skills", matched: "18 of 21 keywords matched", chips: ["Organization", "Teamwork", "Excel", "Languages"] },
   fr: { score: "Score ATS", after: "+31 après optimisation", rewrite: "Reformulation IA appliquée", bullets: "5 réalisations renforcées", match: "Correspondance", kw: "Mots-clés", exp: "Expérience", skills: "Compétences", matched: "18 mots-clés sur 21 trouvés", chips: ["Organisation", "Travail en équipe", "Excel", "Langues"] },
+  ar: { score: "تقييم السيرة", after: "‎+31 بعد التحسين", rewrite: "أُعيدت الصياغة بالذكاء الاصطناعي", bullets: "تحسين 5 نقاط", match: "مدى الملاءمة", kw: "الكلمات المفتاحية", exp: "الخبرة", skills: "المهارات", matched: "18 كلمة مفتاحية من 21", chips: ["التنظيم", "العمل الجماعي", "Excel", "اللغات"] },
 };
 
 const float = (reduce: boolean | null, d = 0) =>

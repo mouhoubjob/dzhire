@@ -25,6 +25,15 @@ const T = {
     pw2: "Confirmer le mot de passe",
     submit: "Mettre à jour le mot de passe",
   },
+  ar: {
+    short: "اكتب 8 أحرف على الأقل.",
+    mismatch: "كلمتا المرور غير متطابقتين.",
+    notConfigured: "خدمة الحسابات غير مفعّلة.",
+    title: "اختر كلمة مرور جديدة",
+    pw: "كلمة المرور الجديدة",
+    pw2: "تأكيد كلمة المرور",
+    submit: "تغيير كلمة المرور",
+  },
 };
 
 export default function ResetPasswordPage() {
@@ -58,8 +67,8 @@ export default function ResetPasswordPage() {
             {t.pw}
           </label>
           <div className="relative">
-            <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-grey" />
-            <input id="pw" type="password" className="input pl-10" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" />
+            <Lock className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2 text-grey" />
+            <input id="pw" type="password" className="input ps-10" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" />
           </div>
         </div>
         <div>
@@ -67,8 +76,8 @@ export default function ResetPasswordPage() {
             {t.pw2}
           </label>
           <div className="relative">
-            <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-grey" />
-            <input id="pw2" type="password" className="input pl-10" value={pw2} onChange={(e) => setPw2(e.target.value)} autoComplete="new-password" />
+            <Lock className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2 text-grey" />
+            <input id="pw2" type="password" className="input ps-10" value={pw2} onChange={(e) => setPw2(e.target.value)} autoComplete="new-password" />
           </div>
         </div>
         {error && (

@@ -20,7 +20,7 @@ export function AnalyzingState({ steps }: { steps: string[] }) {
         />
         <div className="absolute inset-3 rounded-full bg-gradient-to-br from-fresh/30 to-forest/10" />
       </div>
-      <ul className="mt-8 space-y-3 text-left">
+      <ul className="mt-8 space-y-3 text-start">
         {steps.map((s, j) => (
           <li key={s} className={`flex items-center gap-3 text-sm transition-colors ${j <= i ? "text-ink" : "text-grey"}`}>
             {j < i ? (

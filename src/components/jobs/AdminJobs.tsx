@@ -10,6 +10,7 @@ import { jobDate, type Job } from "@/lib/jobs/types";
 const T = {
   en: { title: "Jobs", none: "No jobs yet.", hide: "Hide", show: "Show again", open: "Open", closed: "Closed", hidden: "Hidden", fail: "Update failed." },
   fr: { title: "Offres d'emploi", none: "Aucune offre pour l'instant.", hide: "Masquer", show: "Réafficher", open: "Ouverte", closed: "Fermée", hidden: "Masquée", fail: "La mise à jour a échoué." },
+  ar: { title: "وظائف الشركات المسجلة", none: "لا توجد وظائف بعد.", hide: "إخفاء", show: "إظهار", open: "مفتوحة", closed: "مغلقة", hidden: "مخفية", fail: "تعذّر الحفظ." },
 };
 
 export type AdminJobRow = Pick<Job, "id" | "title" | "company_name" | "wilaya" | "status" | "hidden" | "description" | "created_at">;

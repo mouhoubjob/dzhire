@@ -41,7 +41,7 @@ export function HighlightedCv({ cv, compareTo, keywords = [] }: { cv: CVData; co
   );
 
   return (
-    <div className="text-[13px] leading-relaxed text-ink">
+    <div dir="ltr" className="text-[13px] leading-relaxed text-ink">
       <p className="font-display text-lg font-bold">{cv.personal.fullName}</p>
       {cv.personal.title && (
         <p className={`text-forest ${compareTo && compareTo.personal.title !== cv.personal.title ? "font-semibold" : ""}`}>{cv.personal.title}</p>

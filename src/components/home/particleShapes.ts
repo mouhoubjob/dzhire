@@ -1,5 +1,5 @@
 /**
- * The four shapes of the home page animation, as clouds of points: a briefcase, a person on camera, a CV, a tick.
+ * The four shapes of the home page animation, as clouds of points: a briefcase, a graduation cap, a CV, a tick.
  * Units: about 3.2 high, centred on 0. Each point is x, y, z and a tone.
  */
 export const GREEN = 0;
@@ -88,29 +88,36 @@ function cv(): Part[] {
   return parts;
 }
 
-function person(): Part[] {
-  const [bw, bh, arm] = [1.42, 1.52, 0.42];
-  const corner = (sx: number, sy: number): Part[] => [
-    [1.7, segment(sx * bw, sy * bh, sx * (bw - arm), sy * bh, 0.014, LIGHT, 0.35)],
-    [1.7, segment(sx * bw, sy * bh, sx * bw, sy * (bh - arm), 0.014, LIGHT, 0.35)],
-  ];
+function cap(): Part[] {
+  // The board is a square seen from a little above: a wide diamond, with one corner towards the viewer.
+  const [W, H, D, Y] = [1.62, 0.6, 0.85, 0.55];
+  const board = (u: number, v: number, dy: number, tone: number): Point => [((u - v) / 2) * W, Y + dy - ((u + v) / 2) * H, ((u + v) / 2) * D, tone];
+  const edge = (dy: number, tone: number) => (): Point => {
+    const s = spread(1);
+    const side = R() < 0.5 ? -1 : 1;
+    const [x, y, z] = R() < 0.5 ? board(s, side, dy, tone) : board(side, s, dy, tone);
+    return [x + spread(0.014), y + spread(0.014), z, tone];
+  };
+  // The part worn on the head, under the board
+  const [rx, rz, top, low] = [0.86, 0.5, 0.2, -0.72];
+  const ring = (y: number, tone: number) => (): Point => {
+    const a = R() * TAU;
+    return [Math.cos(a) * rx + spread(0.014), y - Math.sin(a) * 0.18 + spread(0.014), Math.sin(a) * rz, tone];
+  };
+  const tx = 1.2;
+  const ty = Y - 0.13;
   return [
-    [30, ellipsoid(0, 0.52, 0, 0.5, 0.63, 0.52, LIGHT)],
-    [4, ellipsoid(0, -0.2, 0, 0.23, 0.35, 0.23, GREEN, (_x, y) => Math.abs(y) < 0.75)],
-    // shoulders, thinning out towards the bottom of the picture
-    [38, ellipsoid(0, -1.45, 0, 1.2, 1.02, 0.55, GREEN, (_x, y) => y > R() * 0.45)],
-    // voice
-    [11, () => {
-      const i = Math.floor(R() * 25) - 12;
-      const h = 0.05 + 0.2 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)) * (1 - Math.abs(i) / 15);
-      return [i * 0.075 + spread(0.012), -1.33 + spread(h), 0.62, GOLD];
-    }],
-    // recording dot
-    [3, () => { const a = R() * TAU; const r = Math.sqrt(R()) * 0.085; return [-bw + 0.24 + Math.cos(a) * r, bh - 0.24 + Math.sin(a) * r, 0.35, GOLD]; }],
-    ...corner(-1, 1),
-    ...corner(1, 1),
-    ...corner(-1, -1),
-    ...corner(1, -1),
+    [20, edge(0, LIGHT)],
+    [7, edge(-0.09, GREEN)],
+    [22, () => board(spread(1), spread(1), 0, GREEN)],
+    [20, () => { const a = R() * Math.PI; return [Math.cos(a) * rx, low + R() * (top - low) - Math.sin(a) * 0.18, Math.sin(a) * rz, GREEN]; }],
+    [8, ring(low, LIGHT)],
+    // button, cord and tassel
+    [3, ellipsoid(0, Y + 0.04, 0, 0.09, 0.06, 0.09, GOLD)],
+    [5, segment(0, Y + 0.03, tx, ty, 0.014, GOLD, 0.2)],
+    [5, segment(tx, ty, tx, -0.5, 0.014, GOLD, 0.3)],
+    [2, ellipsoid(tx, -0.5, 0.3, 0.08, 0.08, 0.08, GOLD)],
+    [8, () => { const t = R(); return [tx + spread(0.05 + t * 0.09), -0.55 - t * 0.5, 0.3 + spread(0.05), GOLD]; }],
   ];
 }
 
@@ -173,4 +180,4 @@ function build(parts: Part[], n: number) {
   return { position, tone };
 }
 
-export const buildShapes = (n: number) => [briefcase(), person(), cv(), tick()].map((s) => build(s, n));
+export const buildShapes = (n: number) => [briefcase(), cap(), cv(), tick()].map((s) => build(s, n));

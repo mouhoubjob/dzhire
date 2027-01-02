@@ -49,6 +49,27 @@ const T = {
     alignment: "Adéquation de l'expérience",
     recs: "Recommandations d'amélioration",
   },
+  ar: {
+    ring: "مدى الملاءمة",
+    section: "مقارنة سيرتك بإعلان الوظيفة",
+    title: "مدى الملاءمة:",
+    target: "الوظيفة المستهدفة:",
+    kw: "الكلمات المفتاحية",
+    expAlign: "توافق الخبرة",
+    expQuality: "جودة عرض الخبرة",
+    ats: "تقييم السيرة",
+    skills: "المهارات والكلمات المفتاحية",
+    matched: (n: number) => `الكلمات الموجودة في سيرتك (${n})`,
+    noneMatched: "لا توجد كلمات مشتركة بعد.",
+    added: "أُضيفت في سيرتك المحسّنة",
+    missing: "غائبة أو قليلة الظهور",
+    required: "مهارات مطلوبة لا تظهر في سيرتك",
+    notAdded: "لم نضفها إلى سيرتك. أضفها بنفسك إذا كنت تملكها فعلًا.",
+    relevant: "المهارات المناسبة للوظيفة",
+    keyReq: "أهم شروط الوظيفة",
+    alignment: "توافق الخبرة",
+    recs: "توصيات للتحسين",
+  },
 };
 
 export function overallMatch(r: OptimizeResponse): number {

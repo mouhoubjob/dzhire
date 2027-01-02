@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { TEMPLATE_FILES } from "@/lib/site";
-import { lp, type Lang } from "@/i18n/config";
+import { LANGS, LANG_NAMES, lp, type Lang } from "@/i18n/config";
 
 type Col = { title: string; links: { href: string; label: string; download?: true; hrefLang?: Lang }[] };
 
@@ -84,6 +84,45 @@ const T: Record<Lang, { cols: Col[]; tagline: string; rights: string; built: str
     rights: "Tous droits réservés.",
     built: "Conçu pour les Algériens, au pays et à l'étranger.",
   },
+  ar: {
+    cols: [
+      {
+        title: "العمل والدراسة",
+        links: [
+          { href: "/jobs/uae", label: "وظائف الإمارات" },
+          { href: "/jobs/qatar", label: "وظائف قطر" },
+          { href: "/jobs/saudi-arabia", label: "وظائف السعودية" },
+          { href: "/scholarships", label: "المنح الدراسية" },
+          { href: "/video-profile", label: "السيرة بالفيديو" },
+          { href: "/employers", label: "للشركات" },
+        ],
+      },
+      {
+        title: "أدوات السيرة الذاتية",
+        links: [
+          { href: "/cv-builder", label: "إنشاء سيرة ذاتية" },
+          { href: "/ats-checker", label: "تقييم السيرة الذاتية" },
+          { href: "/cv-optimizer", label: "تحسين السيرة الذاتية" },
+          { href: TEMPLATE_FILES.en, label: "نموذج مجاني بالإنجليزية", download: true },
+          { href: TEMPLATE_FILES.fr, label: "نموذج مجاني بالفرنسية", download: true },
+        ],
+      },
+      {
+        title: "DZHire",
+        links: [
+          { href: "/about", label: "من نحن" },
+          { href: "/#faq", label: "أسئلة شائعة" },
+          { href: "/contact", label: "اتصل بنا" },
+          { href: "/dashboard", label: "حسابي" },
+          { href: "/privacy", label: "سياسة الخصوصية" },
+          { href: "/terms", label: "شروط الاستخدام" },
+        ],
+      },
+    ],
+    tagline: "وظائف في الخليج ومنح دراسية للجزائريين، مع الروابط الرسمية وأدوات مجانية للسيرة الذاتية.",
+    rights: "جميع الحقوق محفوظة.",
+    built: "صُمم للجزائريين، في الوطن وخارجه.",
+  },
 };
 
 export function Footer({ lang }: { lang: Lang }) {
@@ -95,14 +134,12 @@ export function Footer({ lang }: { lang: Lang }) {
         <div className="max-w-sm">
           <Logo light lang={lang} />
           <p className="mt-4 text-sm leading-relaxed text-white/65">{t.tagline}</p>
-          <p className="mt-5 flex gap-3 text-sm">
-            <a href="/" hrefLang="en" lang="en" className={lang === "en" ? "font-semibold text-fresh" : "hover:text-fresh"}>
-              English
-            </a>
-            <span className="text-white/30">|</span>
-            <a href="/fr" hrefLang="fr" lang="fr" className={lang === "fr" ? "font-semibold text-fresh" : "hover:text-fresh"}>
-              Français
-            </a>
+          <p className="mt-3 flex gap-5 text-sm">
+            {LANGS.map((l) => (
+              <a key={l} href={lp(l, "/")} hrefLang={l} lang={l} translate="no" className={`inline-flex min-h-11 items-center ${lang === l ? "font-semibold text-fresh" : "hover:text-fresh"}`}>
+                {LANG_NAMES[l]}
+              </a>
+            ))}
           </p>
         </div>
         {t.cols.map((c) => (

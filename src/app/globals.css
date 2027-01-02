@@ -27,6 +27,12 @@
 }
 
 @layer base {
+  /* Arabic: its own font (Latin letters stay in Inter), no letter spacing, which would break the joined letters. */
+  [lang="ar"] {
+    --font-sans: var(--font-arabic), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-arabic), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-sans);
+  }
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -130,6 +136,30 @@
     linear-gradient(to bottom, rgb(20 90 69 / 0.06) 1px, transparent 1px);
   background-size: 44px 44px;
   mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+}
+
+/* After the utilities, which would win otherwise */
+[lang="ar"] * {
+  letter-spacing: 0 !important;
+}
+[lang="ar"] :is(h1, h2, h3) {
+  line-height: 1.35 !important;
+}
+/* Titles in another language keep their own word order but stay on the side of the page where reading starts */
+[dir="rtl"] :is(h1, h2, h3) > [dir="auto"] {
+  text-align: right;
+}
+/* Addresses, links and numbers are written from left to right, even in an Arabic form */
+[dir="rtl"] input:is([type="email"], [type="url"], [type="tel"], [type="password"]) {
+  direction: ltr;
+  text-align: right;
+}
+/* Arrows point the other way when reading from right to left */
+[dir="rtl"] :is(.lucide-arrow-right, .lucide-arrow-left, .lucide-send) {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .group:hover .group-hover\:translate-x-1 {
+  translate: -0.25rem 0;
 }
 
 @keyframes step-progress {

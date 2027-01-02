@@ -5,7 +5,7 @@ import { lp, type Lang } from "@/i18n/config";
 import { CONTRACT_LABELS, jobDate } from "@/lib/jobs/types";
 import type { JobCard } from "./JobBoard";
 
-const SEE: Record<Lang, string> = { en: "See the job", fr: "Voir l'offre" };
+const SEE: Record<Lang, string> = { en: "See the job →", fr: "Voir l'offre →", ar: "تفاصيل الوظيفة ←" };
 
 /** One job in a list, linking to its page. */
 export function JobLink({ job: j, lang }: { job: JobCard; lang: Lang }) {
@@ -24,7 +24,7 @@ export function JobLink({ job: j, lang }: { job: JobCard; lang: Lang }) {
       </p>
       <p className="mt-auto flex items-center justify-between pt-4 text-sm">
         <span className="text-grey">{jobDate(j.created_at, lang)}</span>
-        <span className="font-semibold text-forest">{SEE[lang]} →</span>
+        <span className="font-semibold text-forest">{SEE[lang]}</span>
       </p>
     </Link>
   );

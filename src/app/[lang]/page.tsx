@@ -29,8 +29,8 @@ import { COUNTRIES, COUNTRY } from "@/lib/listings/types";
 import { Counter, Reveal } from "@/components/ui/motion";
 import { Tilt } from "@/components/ui/Tilt";
 import { FAQS } from "@/lib/faqs";
-import { SITE_TEXT, SLOGAN, TEMPLATE_FILES, site } from "@/lib/site";
-import { alternates, langFromParams, lp } from "@/i18n/config";
+import { SITE_TEXT, SLOGAN, SLOGAN_AR, TEMPLATE_FILES, site } from "@/lib/site";
+import { alternates, cvLangOf, langFromParams, lp } from "@/i18n/config";
 import type { Metadata } from "next";
 
 const ICONS = {
@@ -44,6 +44,7 @@ const STAT_VALUES = [
   { to: 2, suffix: "" },
   { to: 60, suffix: "" },
   { to: 100, suffix: "%" },
+  { to: 200, suffix: "" }, // written by the owner as a freelancer, before the site
 ];
 
 const C = {
@@ -55,7 +56,7 @@ const C = {
     buildCv: "No CV yet? Build one for free",
     badges: ["Official links to apply", "Requirements explained", "Free for candidates"],
     glance: "DZHire at a glance",
-    stats: ["Gulf countries: UAE, Qatar and Saudi Arabia", "CV languages: English and French", "seconds of video to introduce yourself", "free for candidates"],
+    stats: ["Gulf countries: UAE, Qatar and Saudi Arabia", "CV languages: English and French", "seconds of video to introduce yourself", "free for candidates", "CVs prepared"],
     latestTitle: "Latest jobs in the Gulf",
     latestAll: "All jobs",
     grantsTitle: "Scholarships closing soon",
@@ -122,7 +123,7 @@ const C = {
     buildCv: "Pas encore de CV ? Créez-le gratuitement",
     badges: ["Liens officiels pour postuler", "Conditions expliquées", "Gratuit pour les candidats"],
     glance: "DZHire en bref",
-    stats: ["pays du Golfe : Émirats, Qatar et Arabie saoudite", "langues de CV : français et anglais", "secondes de vidéo pour vous présenter", "gratuit pour les candidats"],
+    stats: ["pays du Golfe : Émirats, Qatar et Arabie saoudite", "langues de CV : français et anglais", "secondes de vidéo pour vous présenter", "gratuit pour les candidats", "CV réalisés"],
     latestTitle: "Dernières offres dans le Golfe",
     latestAll: "Toutes les offres",
     grantsTitle: "Bourses bientôt clôturées",
@@ -181,6 +182,73 @@ const C = {
     ctaTitle: "Prêt pour la prochaine étape ?",
     ctaLead: "Trouvez l'offre ou la bourse qui vous correspond et préparez votre CV dès aujourd'hui.",
   },
+  ar: {
+    eyebrow: "للجزائريين في الخليج وفي كل مكان",
+    lead: "وظائف في الإمارات وقطر والسعودية، ومنح دراسية، وأدوات مجانية لتجهيز سيرتك الذاتية.",
+    seeJobs: "تصفح الوظائف",
+    seeGrants: "تصفح المنح الدراسية",
+    buildCv: "ليست لديك سيرة ذاتية؟ أنشئها مجانًا",
+    badges: ["روابط التقديم الرسمية", "شروط واضحة", "مجاني للمترشحين"],
+    glance: "DZHire في أرقام",
+    stats: ["دول خليجية: الإمارات وقطر والسعودية", "لغات السيرة الذاتية: الإنجليزية والفرنسية", "ثانية لتقدّم نفسك بالفيديو", "مجاني للمترشحين", "سيرة ذاتية تم إعدادها"],
+    latestTitle: "أحدث الوظائف في الخليج",
+    latestAll: "كل الوظائف",
+    grantsTitle: "منح يقترب موعد إغلاقها",
+    grantsAll: "كل المنح",
+    jobsTitle: "اعمل أو ادرس في الخارج",
+    seekers: {
+      title: "تريد العمل في الخليج",
+      points: ["وظائف مرتبة حسب البلد: الإمارات وقطر والسعودية", "وصف كل وظيفة وشروطها", "رابط التقديم الرسمي، من دون وسيط"],
+      cta: "تصفح الوظائف",
+    },
+    students: {
+      title: "تريد الدراسة في الخارج",
+      points: ["ما الذي تغطيه كل منحة", "من يحق له التقديم، ولأي مستوى دراسي", "آخر أجل للتقديم والأيام المتبقية"],
+      cta: "تصفح المنح",
+    },
+    howEyebrow: "كيف يعمل الموقع",
+    howTitle: "من الإعلان إلى إرسال طلبك في ثلاث خطوات",
+    steps: [
+      { title: "اختر وظيفة أو منحة", text: "قارن بين البلدان والشروط والآجال في مكان واحد." },
+      { title: "جهّز سيرتك الذاتية", text: "اكتبها بالإنجليزية أو الفرنسية، واعرف تقييمها، ثم طابقها مع الإعلان." },
+      { title: "قدّم في الموقع الرسمي", text: "ينقلك الرابط مباشرة إلى صفحة الشركة أو المؤسسة." },
+    ],
+    whyEyebrow: "لماذا DZHire؟",
+    whyTitle: "طريق أوضح وأكثر أمانًا إلى الخارج",
+    whyLead: "الإعلانات موزعة على عشرات المواقع، وبعضها احتيالي. نجمعها لك ونشرحها، ونبيّن لك مصدر كل إعلان.",
+    reasons: [
+      { title: "مصادر متحقق منها", text: "تجد في كل إعلان رابطه الرسمي وتاريخ آخر مرة تحققنا منه." },
+      { title: "لا رسوم مقابل الوظيفة", text: "لا نطلب أبدًا مالًا مقابل وظيفة أو عقد أو تأشيرة. واحذر ممن يطلب ذلك." },
+      { title: "ثلاث دول خليجية", text: "الإمارات وقطر والسعودية، ولكل بلد صفحته الخاصة." },
+      { title: "آجال محدّثة", text: "ترى الأيام المتبقية من أول نظرة، وتختفي الإعلانات المنتهية تلقائيًا." },
+      { title: "سيرة ذاتية جاهزة للخليج", text: "أدوات مجانية لكتابة سيرتك وفحصها ومطابقتها مع الإعلان، بالإنجليزية أو الفرنسية." },
+      { title: "بياناتك تبقى لك", text: "تقدّم طلبك مباشرة في الموقع الرسمي، ولا نرسل سيرتك إلى أي جهة." },
+    ],
+    video: {
+      title: "قدّم نفسك في فيديو من 60 ثانية",
+      text: "بعض الشركات توظف أيضًا مباشرة عبر DZHire. سجّل الفيديو من هاتفك، وأضف سيرتك الذاتية، ثم قدّم طلبك بنقرة واحدة.",
+      cta: "سجّل الفيديو",
+      companies: "تبحث عن موظفين؟ انشر وظيفة",
+    },
+    toolsEyebrow: "أدوات مجانية للسيرة الذاتية",
+    toolsTitle: "سيرة ذاتية أقوى لفرصة أفضل",
+    toolsLead: "تستعمل شركات كثيرة برامج تفرز السير الذاتية قبل أن يقرأها أحد. افحص سيرتك وحسّنها، ثم قدّم طلبك.",
+    services: [
+      { title: "إنشاء سيرة ذاتية احترافية", text: "اكتب سيرتك وشاهدها تتشكل أمامك، ورتّب أقسامها كما تريد، ثم حمّلها بصيغة Word أو PDF.", cta: "أنشئ سيرتي" },
+      { title: "تقييم السيرة الذاتية", text: "احصل على نتيجة من 100 وفق ستة معايير تراعيها أنظمة الفرز (ATS)، مع قائمة تصحيحات مرتبة حسب الأهمية.", cta: "اعرف نتيجتي" },
+      { title: "تحسين السيرة بالذكاء الاصطناعي", text: "الصق إعلان الوظيفة لتحصل على ملخص مناسب لها، والكلمات الناقصة في سيرتك، وصياغة أقوى لإنجازاتك.", cta: "حسّن سيرتي" },
+    ],
+    templateTitle: "نموذج سيرة ذاتية مجاني",
+    templateText: "ملف Word قابل للتعديل، متوافق مع أنظمة الفرز (ATS)، بأقسام معروفة وإرشادات في كل قسم. يناسب كل المهن.",
+    templateCta: "حمّل النموذج بالإنجليزية",
+    templateOther: "النموذج بالفرنسية",
+    flagsTitle: "اختر وجهتك",
+    flags: { jobs: "وظائف", grants: "منح", eu: "الاتحاد الأوروبي", soon: "قريبًا" },
+    faqTitle: "أسئلة شائعة",
+    faqLead: "أهم ما تحتاج إلى معرفته عن الوظائف والمنح وسيرتك الذاتية وخصوصيتك.",
+    ctaTitle: "مستعد لخطوتك التالية؟",
+    ctaLead: "ابحث عن الوظيفة أو المنحة التي تناسبك، وجهّز سيرتك الذاتية اليوم.",
+  },
 };
 
 type Props = { params: Promise<{ lang: string }> };
@@ -197,7 +265,9 @@ export default async function HomePage({ params }: Props) {
   const lang = await langFromParams(params);
   const [latest, grants] = await Promise.all([gulfJobs(undefined, 4), scholarships(2)]);
   const c = C[lang];
-  const other = lang === "fr" ? "en" : "fr";
+  const file = cvLangOf(lang);
+  const other = file === "fr" ? "en" : "fr";
+  const slogan = lang === "ar" ? SLOGAN_AR : SLOGAN;
   const steps = c.steps.map((x, i) => ({ ...x, icon: ICONS.steps[i] }));
   const services = c.services.map((x, i) => ({ ...x, icon: ICONS.services[i], href: lp(lang, SERVICE_HREFS[i]) }));
   const destinations = [
@@ -228,7 +298,7 @@ export default async function HomePage({ params }: Props) {
       {/* HERO */}
       <section className="relative isolate -mt-16 overflow-hidden pt-16">
         {/* Quiets the stars behind the text, so it stays easy to read. */}
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(4_19_15/0.72)_45%,transparent_75%)] lg:bg-[linear-gradient(to_right,rgb(4_19_15/0.78)_25%,transparent_56%)]" />
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(4_19_15/0.72)_45%,transparent_75%)] lg:bg-[linear-gradient(to_right,rgb(4_19_15/0.78)_25%,transparent_56%)] lg:rtl:bg-[linear-gradient(to_left,rgb(4_19_15/0.78)_25%,transparent_56%)]" />
         <div className="container-page grid items-center gap-4 pb-12 pt-8 sm:gap-8 sm:pb-14 sm:pt-12 lg:grid-cols-[1fr_1.15fr] lg:gap-4 lg:pb-20 lg:pt-14">
           <div>
             <Reveal className="max-sm:hidden">
@@ -237,8 +307,8 @@ export default async function HomePage({ params }: Props) {
               </span>
             </Reveal>
             <Reveal delay={0.05}>
-              <h1 lang="en" className="text-[2.4rem] sm:mt-6 font-extrabold leading-[1.05] text-white sm:text-6xl lg:text-[3.6rem]">
-                {SLOGAN.main} <span className="mt-3 block text-[1.7rem] font-medium leading-tight text-fresh sm:text-4xl">{SLOGAN.sub}</span>
+              <h1 lang={lang === "ar" ? "ar" : "en"} className="text-[2.4rem] sm:mt-6 font-extrabold leading-[1.05] text-white sm:text-6xl lg:text-[3.6rem]">
+                {slogan.main} <span className="mt-3 block text-[1.7rem] font-medium leading-tight text-fresh sm:text-4xl">{slogan.sub}</span>
               </h1>
             </Reveal>
             <Reveal delay={0.12}>
@@ -275,9 +345,9 @@ export default async function HomePage({ params }: Props) {
 
       {/* STATS */}
       <section aria-label={c.glance} className="border-y border-line bg-canvas/60">
-        <div className="container-page grid grid-cols-2 gap-8 py-10 md:grid-cols-4">
+        <div className="container-page grid grid-cols-2 gap-8 py-10 md:grid-cols-5 md:gap-6">
           {stats.map((s) => (
-            <div key={s.label} className="text-center">
+            <div key={s.label} className="text-center last:col-span-2 md:last:col-span-1">
               <div className="font-display text-3xl font-extrabold text-gold sm:text-4xl">
                 <Counter to={s.to} suffix={s.suffix} />
               </div>
@@ -381,7 +451,7 @@ export default async function HomePage({ params }: Props) {
               <div className="card group relative h-full p-7 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
                 <div className="relative mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-forest to-deep text-white shadow-glow transition-transform duration-300 group-hover:scale-105">
                   <s.icon className="h-7 w-7" />
-                  <span className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full border-2 border-white bg-fresh text-xs font-bold text-deep-900">
+                  <span className="absolute -end-2 -top-2 grid h-6 w-6 place-items-center rounded-full border-2 border-white bg-fresh text-xs font-bold text-deep-900">
                     {i + 1}
                   </span>
                 </div>
@@ -487,7 +557,7 @@ export default async function HomePage({ params }: Props) {
                   </a>
                 </div>
               </div>
-              <a href={TEMPLATE_FILES[lang]} download className="btn-primary shrink-0">
+              <a href={TEMPLATE_FILES[file]} download className="btn-primary shrink-0">
                 <Download className="h-4 w-4" /> {c.templateCta}
               </a>
             </div>
@@ -499,7 +569,7 @@ export default async function HomePage({ params }: Props) {
       <section id="faq" className="container-page scroll-mt-24 py-24" aria-labelledby="faq-title">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
           <Reveal>
-            <span className="eyebrow">FAQ</span>
+            <span className="eyebrow">{lang === "ar" ? "لديك سؤال؟" : "FAQ"}</span>
             <h2 id="faq-title" className="mt-4 text-3xl font-extrabold sm:text-4xl">
               {c.faqTitle}
             </h2>

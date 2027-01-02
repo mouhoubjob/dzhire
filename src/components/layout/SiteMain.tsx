@@ -17,7 +17,7 @@ const LIVE_PAGES = ["/", "/jobs", "/scholarships", "/employers", "/about"];
 export function SiteMain({ children }: { children: React.ReactNode }) {
   const { path } = splitPath(usePathname() || "/");
   return (
-    <main id="main" className="on-dark relative isolate">
+    <main id="main" className="on-dark relative isolate overflow-x-clip">
       {/* h-lvh: a phone's address bar sliding away must not resize the picture. */}
       <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 -z-20 h-lvh bg-[#04130f] print:hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_80%_at_65%_35%,#0b3b30_0%,#062019_55%,#04130f_100%)]" />

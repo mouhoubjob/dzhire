@@ -80,6 +80,40 @@ const T = {
     ],
     preview: "Aperçu de la caméra",
   },
+  ar: {
+    start: "تشغيل الكاميرا",
+    record: "بدء التسجيل",
+    stop: "إيقاف",
+    retake: "إعادة التسجيل",
+    upload: "رفع فيديو جاهز",
+    uploadHint: "MP4 أو WebM أو MOV · حتى 60 ثانية · 50 ميغابايت على الأكثر",
+    noCamera: "لا يستطيع متصفحك تسجيل الفيديو هنا. ارفع فيديو جاهزًا.",
+    denied: "لم يُسمح باستعمال الكاميرا أو الميكروفون. اسمح بذلك في إعدادات المتصفح، أو ارفع فيديو جاهزًا.",
+    camError: "تعذّر تشغيل الكاميرا. ارفع فيديو جاهزًا.",
+    micBlocked: "الكاميرا تعمل، لكن الميكروفون محظور أو غير موجود. اسمح لهذا الموقع باستعمال الميكروفون (وفي إعدادات الخصوصية في Windows أيضًا)، ثم حاول مرة أخرى.",
+    camBlocked: "الميكروفون يعمل، لكن الكاميرا محظورة أو غير موجودة. اسمح لهذا الموقع باستعمال الكاميرا (وفي إعدادات الخصوصية في Windows أيضًا)، ثم حاول مرة أخرى.",
+    busy: "يستعمل تطبيق آخر الكاميرا الآن (Zoom أو Teams أو Camera…). أغلقه ثم حاول مرة أخرى.",
+    tooLong: "مدة الفيديو أطول من 60 ثانية. قصّره ثم حاول مرة أخرى.",
+    tooBig: "حجم الفيديو أكبر من 50 ميغابايت.",
+    badType: "صيغة غير مدعومة. استعمل MP4 أو WebM أو MOV.",
+    unreadable: "تعذّرت قراءة ملف الفيديو.",
+    getReady: "استعد…",
+    left: (s: number) => `المتبقي: ${s} ث`,
+    prompts: [
+      "ابدأ بالتحية، ثم اذكر اسمك وولايتك، وعمرك إن أردت.",
+      "خبرتك: أين عملت، وماذا كنت تفعل؟",
+      "مهاراتك والأدوات التي تتقنها، واللغات التي تتكلمها.",
+      "الوظيفة التي تبحث عنها، ولماذا أنت الشخص المناسب لها.",
+    ],
+    tipsTitle: "نصائح لفيديو ناجح",
+    tips: [
+      "قف أمام نافذة أو مصباح، وتجنب الضوء القوي خلفك.",
+      "ضع الهاتف في مستوى عينيك، أو أسنده إلى شيء ثابت.",
+      "اختر مكانًا هادئًا وخلفية بسيطة، وابتسم وتكلم بوضوح.",
+      "تكلم بالدارجة أو العربية أو الفرنسية أو الإنجليزية، حسب ما يناسب الوظيفة.",
+    ],
+    preview: "معاينة الكاميرا",
+  },
 };
 
 export type RecordedVideo = { blob: Blob; seconds: number; mime: string; url: string };
@@ -290,7 +324,7 @@ export function VideoRecorder({ onChange, disabled }: { onChange: (v: RecordedVi
           )}
           {phase === "recording" && (
             <>
-              <div className="absolute top-3 left-3 flex items-center gap-2 rounded-full bg-black/60 px-3 py-1 text-sm font-semibold text-white">
+              <div className="absolute top-3 start-3 flex items-center gap-2 rounded-full bg-black/60 px-3 py-1 text-sm font-semibold text-white">
                 <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#F04438]" /> {t.left(left)}
               </div>
               <div className="absolute inset-x-3 bottom-3 rounded-xl bg-black/60 px-4 py-3 text-sm text-white">{prompt}</div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { lp, pick, type Lang } from "@/i18n/config";
 
 /**
  * The DZHire logo: D and Z in one shape, a small constellation drifting in its green part, and a gold
@@ -21,12 +22,12 @@ export function LogoMark({ size = 32, className = "" }: { size?: number; classNa
 }
 
 /** `light` = light lettering, for dark backgrounds. */
-export function Logo({ className = "", light = false, lang = "en" }: { className?: string; light?: boolean; lang?: "en" | "fr" }) {
+export function Logo({ className = "", light = false, lang = "en" }: { className?: string; light?: boolean; lang?: Lang }) {
   return (
     <Link
-      href={lang === "fr" ? "/fr" : "/"}
+      href={lp(lang, "/")}
       className={`inline-flex min-h-11 shrink-0 items-center ${className}`}
-      aria-label={lang === "fr" ? "Accueil DZHire" : "DZHire home"}
+      aria-label={pick(lang, "DZHire home", "Accueil DZHire", "الصفحة الرئيسية لموقع DZHire")}
     >
       <LogoImage name={light ? "logo-dark" : "logo-light"} width={149} height={42} />
     </Link>

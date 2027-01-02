@@ -7,10 +7,10 @@ import { dirname, join } from "node:path";
 import { cvToDocxBuffer } from "../src/lib/cv/docx";
 import { templateCV } from "../src/lib/cv/sample";
 import { TEMPLATE_FILES } from "../src/lib/site";
-import type { Lang } from "../src/i18n/config";
+import type { CvLang } from "../src/i18n/config";
 
 async function main() {
-  for (const lang of Object.keys(TEMPLATE_FILES) as Lang[]) {
+  for (const lang of Object.keys(TEMPLATE_FILES) as CvLang[]) {
     const out = join(process.cwd(), "public", TEMPLATE_FILES[lang]);
     mkdirSync(dirname(out), { recursive: true });
     const buf = await cvToDocxBuffer(templateCV(lang));

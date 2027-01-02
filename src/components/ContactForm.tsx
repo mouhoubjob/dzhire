@@ -7,6 +7,7 @@ import { useT } from "@/i18n/LangProvider";
 const T = {
   en: { generic: "Something went wrong.", sent: "Message sent", thanks: (e: string) => `Thanks for reaching out — we'll reply to ${e} as soon as possible.`, name: "Name", email: "Email", subject: "Subject", message: "Message", send: "Send message" },
   fr: { generic: "Une erreur est survenue.", sent: "Message envoyé", thanks: (e: string) => `Merci pour votre message — nous répondrons à ${e} dès que possible.`, name: "Nom", email: "E-mail", subject: "Objet", message: "Message", send: "Envoyer le message" },
+  ar: { generic: "حدث خطأ.", sent: "أُرسلت الرسالة", thanks: (e: string) => `شكرًا لتواصلك معنا. سنرد عليك في أقرب وقت على ${e}.`, name: "الاسم", email: "البريد الإلكتروني", subject: "الموضوع", message: "الرسالة", send: "إرسال الرسالة" },
 };
 
 export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {

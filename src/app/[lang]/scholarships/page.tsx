@@ -30,6 +30,16 @@ const C = {
     empty: "Aucune bourse ouverte pour le moment. De nouvelles arrivent bientôt.",
     cv: "Préparer mon CV",
   },
+  ar: {
+    title: "منح دراسية للطلبة الجزائريين: الشروط وآخر الآجال",
+    description: "منح دراسية مفتوحة للطلبة الجزائريين: ما تغطيه كل منحة، وشروطها، وآخر أجل لها، ورابط التقديم الرسمي.",
+    eyebrow: "المنح الدراسية",
+    h1a: "ادرس في الخارج",
+    h1b: "بمنحة دراسية",
+    lead: "اعرف ما تغطيه كل منحة، ومن يحق له التقديم، وكم يومًا بقي، مع الرابط الرسمي.",
+    empty: "لا توجد منح مفتوحة حاليًا. سنضيف منحًا جديدة قريبًا.",
+    cv: "جهّز سيرتي الذاتية",
+  },
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

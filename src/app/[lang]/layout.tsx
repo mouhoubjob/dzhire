@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { IBM_Plex_Sans_Arabic, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
@@ -8,7 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SiteMain } from "@/components/layout/SiteMain";
 import { ToastProvider } from "@/components/ui/Toast";
 import { SITE_TEXT, site } from "@/lib/site";
-import { LANGS, OG_LOCALE, alternates, langFromParams, lp } from "@/i18n/config";
+import { LANGS, OG_LOCALE, alternates, dirOf, langFromParams, lp, pick } from "@/i18n/config";
 import { LangProvider } from "@/i18n/LangProvider";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -18,6 +18,8 @@ const jakarta = Plus_Jakarta_Sans({
   weight: ["600", "700", "800"],
   display: "swap",
 });
+// Only its Arabic letters, and only downloaded by pages that show some. No automatic fallback: Latin letters go on to Inter.
+const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], variable: "--font-arabic", weight: ["400", "500", "600", "700"], display: "swap", preload: false, adjustFontFallback: false });
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -72,13 +74,13 @@ export default async function RootLayout({ children, params }: { children: React
     description: SITE_TEXT[lang].description,
   };
   return (
-    <html lang={lang} className={`${inter.variable} ${jakarta.variable}`}>
+    <html lang={lang} dir={dirOf(lang)} className={`${inter.variable} ${jakarta.variable} ${arabic.variable}`}>
       <body className="min-h-dvh">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift"
         >
-          {lang === "fr" ? "Aller au contenu" : "Skip to content"}
+          {pick(lang, "Skip to content", "Aller au contenu", "انتقل إلى المحتوى")}
         </a>
         <LangProvider lang={lang}>
           <ToastProvider>

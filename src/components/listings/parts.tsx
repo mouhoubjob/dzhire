@@ -1,6 +1,6 @@
 import { BadgeCheck, CalendarClock, ExternalLink, Flag, MapPinned, Plane, ShieldAlert } from "lucide-react";
 import Link from "next/link";
-import { lp, type Lang } from "@/i18n/config";
+import { arCount, lp, type Lang } from "@/i18n/config";
 import { daysLeft, hostOf, listingDate, type GulfJob } from "@/lib/listings/types";
 
 const T = {
@@ -27,6 +27,18 @@ const T = {
     safeTitle: "Restez prudent",
     safe: "DZHire relaie cette annonce et n'est ni l'employeur ni l'établissement. Postulez uniquement sur le site officiel et ne payez jamais pour un emploi, un contrat ou un visa.",
     report: "Signaler un problème avec cette annonce",
+  },
+  ar: {
+    today: "اليوم آخر أجل",
+    left: (n: number) => `المتبقي: ${arCount(n, "يوم واحد", "يومان", "أيام", "يومًا", "يوم")}`,
+    abroad: "التقديم من خارج البلد ممكن",
+    inside: "للمقيمين داخل البلد فقط",
+    checked: "تحققنا من المصدر في",
+    apply: "قدّم في الموقع الرسمي",
+    opens: "يفتح موقع",
+    safeTitle: "احمِ نفسك",
+    safe: "ينقل DZHire هذا الإعلان، وليس هو صاحب العمل ولا المؤسسة المانحة. قدّم طلبك في الموقع الرسمي فقط، ولا تدفع لأحد مالًا مقابل وظيفة أو عقد أو تأشيرة.",
+    report: "أبلغ عن مشكلة في هذا الإعلان",
   },
 };
 
@@ -90,11 +102,41 @@ export function ApplyOutside({ url, deadline, checked, lang, children }: { url: 
   );
 }
 
-export function TextBlock({ title, text }: { title: string; text: string }) {
+const BULLET = /^\s*[-–•▪*]\s*/;
+
+/**
+ * Text written by the owner or the agent. Lines starting with a dash become a list with dashes, a line ending with
+ * ":" becomes a small heading. `list`: every line is a point, dash or not (requirements).
+ */
+export function TextBlock({ title, text, list = false }: { title: string; text: string; list?: boolean }) {
+  const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+  const groups: { bullets: boolean; lines: string[] }[] = [];
+  for (const line of lines) {
+    const heading = /:$/.test(line) && !BULLET.test(line);
+    const bullets = !heading && (list || BULLET.test(line));
+    const last = groups.at(-1);
+    if (bullets && last?.bullets) last.lines.push(line.replace(BULLET, ""));
+    else groups.push({ bullets, lines: [line.replace(BULLET, "")] });
+  }
   return (
     <section className="card p-6">
       <h2 className="text-xl font-bold">{title}</h2>
-      <div className="mt-3 leading-relaxed break-words whitespace-pre-line text-ink" dir="auto">{text}</div>
+      <div className="mt-3 space-y-3 leading-relaxed break-words text-ink">
+        {groups.map((g, i) =>
+          g.bullets ? (
+            // The direction follows the words of the list: an English list keeps its dashes on the left, even on an Arabic page.
+            <ul key={i} dir={/[\u0600-\u06ff]/.test(g.lines[0]) ? "rtl" : "ltr"} className="space-y-1.5 text-start">
+              {g.lines.map((l, k) => (
+                <li key={k} className="flex gap-2.5">
+                  <span aria-hidden className="shrink-0 font-bold text-forest">-</span> <span className="min-w-0" dir="auto">{l}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p key={i} dir="auto" className={/:$/.test(g.lines[0]) ? "pt-1 font-bold" : ""}>{g.lines[0]}</p>
+          ),
+        )}
+      </div>
     </section>
   );
 }

@@ -1,4 +1,4 @@
-import type { Lang } from "@/i18n/config";
+import type { CvLang as Lang } from "@/i18n/config";
 import type { CVData, Section } from "./types";
 import { SECTION_TITLES } from "./types";
 

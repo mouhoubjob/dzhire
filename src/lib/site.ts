@@ -32,8 +32,9 @@ export const site = {
   ],
 };
 
-/** Brand slogan: the same English words in every language. */
-export const SLOGAN = { main: "Where Talent Meets Opportunity.", sub: "From Algeria to the Gulf." } as const;
+/** Brand slogan: the same English words on the English and French pages and on the share image; Arabic pages have their own. */
+export const SLOGAN = { main: "Where Talent Meets Opportunity.", sub: "From Algeria to the Gulf and the world." } as const;
+export const SLOGAN_AR = { main: "حيث تلتقي الكفاءة بالفرصة.", sub: "من الجزائر إلى الخليج والعالم." } as const;
 
 /** Site-wide SEO text per language. */
 export const SITE_TEXT = {
@@ -52,6 +53,11 @@ export const SITE_TEXT = {
       "créer un CV",
       "CV ATS",
     ],
+  },
+  ar: {
+    title: "DZHire — وظائف الخليج والمنح الدراسية للجزائريين | سيرة ذاتية مجانية",
+    description: "وظائف في الإمارات وقطر والسعودية، ومنح دراسية مفتوحة للجزائريين، مع الشروط وآخر الآجال والروابط الرسمية، وأداة مجانية لإنشاء السيرة الذاتية.",
+    keywords: ["وظائف الخليج للجزائريين", "وظائف الإمارات", "وظائف قطر", "وظائف السعودية", "منح دراسية للجزائريين", "سيرة ذاتية بالإنجليزية", "إنشاء سيرة ذاتية"],
   },
 } as const;
 
@@ -73,6 +79,15 @@ export const NAV = {
     { href: "/cv-builder", label: "Créateur de CV" },
     { href: "/ats-checker", label: "Score ATS" },
     { href: "/cv-optimizer", label: "Optimiseur de CV" },
+  ],
+  ar: [
+    { href: "/", label: "الرئيسية" },
+    { href: "/jobs", label: "الوظائف" },
+    { href: "/scholarships", label: "المنح الدراسية" },
+    { href: "/video-profile", label: "السيرة بالفيديو" },
+    { href: "/cv-builder", label: "إنشاء سيرة ذاتية" },
+    { href: "/ats-checker", label: "تقييم السيرة الذاتية" },
+    { href: "/cv-optimizer", label: "تحسين السيرة الذاتية" },
   ],
 } as const;
 

@@ -18,7 +18,7 @@ export function Faq() {
             <h3>
               <button
                 type="button"
-                className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-semibold text-ink transition-colors hover:bg-fresh-50/60"
+                className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-start font-display text-base font-semibold text-ink transition-colors hover:bg-fresh-50/60"
                 aria-expanded={isOpen}
                 onClick={() => setOpen(isOpen ? null : i)}
               >

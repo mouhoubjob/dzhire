@@ -30,6 +30,7 @@ import { useToast } from "@/components/ui/Toast";
 import { CvPreview } from "./CvPreview";
 import { IconBtn, move } from "./fields";
 import { useCv } from "./useCv";
+import { cvLangOf } from "@/i18n/config";
 import { useT } from "@/i18n/LangProvider";
 
 const T = {
@@ -111,6 +112,45 @@ const T = {
     cvLang: "Langue du CV",
     langHint: "Titres et libellés à l'intérieur de votre CV",
   },
+  ar: {
+    loaded: "فُتحت السيرة المحسّنة في المحرر",
+    loading: "جارٍ فتح المحرر",
+    wordOk: "حُمّل ملف Word",
+    wordFail: "تعذّر إنشاء ملف Word. حاول مرة أخرى.",
+    pdfOk: "حُمّل ملف PDF",
+    pdfFail: "تعذّر إنشاء ملف PDF. حاول مرة أخرى.",
+    savedBoth: "حُفظت في متصفحك وفي حسابك على DZHire",
+    savedLocal: "حُفظت في هذا المتصفح. ادخل إلى حسابك لتحفظها فيه أيضًا.",
+    saving: "جارٍ الحفظ…",
+    saved: "محفوظة في هذا المتصفح",
+    saveError: "تعذّر الحفظ: مساحة التخزين ممتلئة أو محظورة",
+    auto: "تُحفظ التعديلات تلقائيًا",
+    save: "حفظ",
+    check: "قيّم السيرة",
+    word: "تحميل Word",
+    views: { edit: "تعديل", preview: "معاينة" },
+    personal: "المعلومات الشخصية",
+    up: (s: string) => `نقل «${s}» إلى الأعلى`,
+    down: (s: string) => `نقل «${s}» إلى الأسفل`,
+    hide: (s: string) => `إخفاء «${s}»`,
+    show: (s: string) => `إظهار «${s}»`,
+    del: (s: string) => `حذف قسم «${s}»`,
+    confirmDel: (s: string) => `هل تريد حذف قسم «${s}» ومحتواه؟`,
+    heading: "عنوان القسم",
+    tip: (s: string) => `نصيحة: تقرأ أنظمة الفرز العناوين المعروفة مثل «${s}» بسهولة أكبر.`,
+    add: "إضافة قسم",
+    extra: ["المشاريع", "العمل التطوعي", "الجوائز", "المنشورات", "قسم آخر"],
+    confirmExample: "هل تريد استبدال سيرتك بمثال جاهز؟",
+    example: "فتح المثال",
+    confirmTemplate: "هل تريد استبدال سيرتك بالنموذج الإرشادي؟",
+    template: "فتح النموذج",
+    confirmBlank: "هل تريد مسح كل الخانات والبدء من جديد؟ لا يمكن التراجع عن ذلك.",
+    blank: "البدء من الصفر",
+    live: "معاينة مباشرة",
+    a4: "A4 · عمود واحد متوافق مع أنظمة الفرز",
+    cvLang: "لغة السيرة",
+    langHint: "لغة العناوين داخل سيرتك الذاتية",
+  },
 };
 import { saveCvToAccount } from "@/lib/account-client";
 import {
@@ -143,12 +183,12 @@ function Panel({
 }) {
   return (
     <div className="card overflow-hidden">
-      <div className="flex items-center gap-1 pr-2">
+      <div className="flex items-center gap-1 pe-2">
         <button
           type="button"
           onClick={onToggle}
           aria-expanded={open}
-          className="flex min-h-14 min-w-0 flex-1 cursor-pointer items-center gap-2 px-4 text-left sm:gap-3 sm:px-5 font-display text-[15px] font-semibold text-ink"
+          className="flex min-h-14 min-w-0 flex-1 cursor-pointer items-center gap-2 px-4 text-start sm:gap-3 sm:px-5 font-display text-[15px] font-semibold text-ink"
         >
           {icon}
           <span className="min-w-0 flex-1 truncate">{title}</span>
@@ -263,7 +303,7 @@ export function CvBuilder() {
       {/* Toolbar */}
       <div className="sticky top-16 z-30 -mx-5 mb-6 border-b border-line bg-canvas/90 px-5 py-3 backdrop-blur-xl sm:-mx-8 sm:px-8">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="mr-auto flex items-center gap-2 text-sm text-muted" aria-live="polite">
+          <div className="me-auto flex items-center gap-2 text-sm text-muted" aria-live="polite">
             {saveState === "saving" && (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" /> {t.saving}
@@ -444,7 +484,7 @@ export function CvBuilder() {
                     <button
                       key={k}
                       type="button"
-                      className="flex min-h-11 w-full cursor-pointer items-center rounded-lg px-3 text-left text-sm hover:bg-fresh-50"
+                      className="flex min-h-11 w-full cursor-pointer items-center rounded-lg px-3 text-start text-sm hover:bg-fresh-50"
                       onClick={() => {
                         update((d) => ({ ...d, sections: [...d.sections, { id: k, type: k, title: TITLES[k], visible: true }] }));
                         setOpen(k);
@@ -458,7 +498,7 @@ export function CvBuilder() {
                     <button
                       key={title}
                       type="button"
-                      className="flex min-h-11 w-full cursor-pointer items-center rounded-lg px-3 text-left text-sm hover:bg-fresh-50"
+                      className="flex min-h-11 w-full cursor-pointer items-center rounded-lg px-3 text-start text-sm hover:bg-fresh-50"
                       onClick={() => {
                         const id = `custom-${uid()}`;
                         update((d) => ({
@@ -483,7 +523,7 @@ export function CvBuilder() {
               type="button"
               className="btn-ghost text-xs"
               onClick={() => {
-                if (confirm(t.confirmTemplate)) replace(templateCV(t.lang));
+                if (confirm(t.confirmTemplate)) replace(templateCV(cvLangOf(t.lang)));
               }}
             >
               <RotateCcw className="h-3.5 w-3.5" /> {t.template}
@@ -492,7 +532,7 @@ export function CvBuilder() {
               type="button"
               className="btn-ghost text-xs"
               onClick={() => {
-                if (confirm(t.confirmExample)) replace(sampleCV(t.lang));
+                if (confirm(t.confirmExample)) replace(sampleCV(cvLangOf(t.lang)));
               }}
             >
               <RotateCcw className="h-3.5 w-3.5" /> {t.example}
@@ -501,7 +541,7 @@ export function CvBuilder() {
               type="button"
               className="btn-ghost text-xs"
               onClick={() => {
-                if (confirm(t.confirmBlank)) replace(emptyCV(t.lang));
+                if (confirm(t.confirmBlank)) replace(emptyCV(cvLangOf(t.lang)));
               }}
             >
               <Trash2 className="h-3.5 w-3.5" /> {t.blank}

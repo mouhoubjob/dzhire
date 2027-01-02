@@ -2,7 +2,7 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { isUuid } from "@/lib/jobs/types";
 import { SUPABASE_ANON_KEY, SUPABASE_URL, isSupabaseConfigured } from "@/lib/supabase/config";
-import { flagCode } from "./flags";
+import { countryNames, flagCode } from "./flags";
 import type { Country, GulfJob, Scholarship } from "./types";
 
 /** Reads as a signed-out visitor: the database itself leaves out hidden and expired rows. */
@@ -30,7 +30,7 @@ export async function scholarships(limit = 300): Promise<Scholarship[]> {
   return ((data ?? []) as Scholarship[]).map(withFlag);
 }
 
-const withFlag = (s: Scholarship): Scholarship => ({ ...s, flag: flagCode(s.country) });
+const withFlag = (s: Scholarship): Scholarship => ({ ...s, flag: flagCode(s.country), countryName: countryNames(s.country) });
 
 async function one<T>(table: "gulf_jobs" | "scholarships", id: string): Promise<T | null> {
   const sb = visitor();

@@ -3,6 +3,7 @@
 import { Briefcase, Check, FileText, Loader2, Mail, MapPin, Phone, Play, X } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/components/ui/Toast";
+import { arCount } from "@/i18n/config";
 import { useT } from "@/i18n/LangProvider";
 import { jobDate, type Application, type ApplicationStatus } from "@/lib/jobs/types";
 import { getSupabaseBrowser } from "@/lib/supabase/client";
@@ -37,6 +38,20 @@ const T = {
     acceptedToast: "Candidature acceptée — le candidat est prévenu par e-mail",
     fail: "Une erreur est survenue. Veuillez réessayer.",
     close: "Fermer",
+  },
+  ar: {
+    none: "لا توجد طلبات بعد. تظهر هنا فور تقديمها، ويصلك إشعار بالبريد الإلكتروني.",
+    years: (n: number) => (n === 0 ? "من دون خبرة بعد" : `الخبرة: ${arCount(n, "سنة واحدة", "سنتان", "سنوات", "سنة")}`),
+    video: "الفيديو",
+    cv: "السيرة الذاتية",
+    videoFail: "تعذّر تشغيل الفيديو الآن.",
+    cvFail: "تعذّر فتح السيرة الذاتية الآن.",
+    accept: "قبول",
+    decline: "رفض",
+    statuses: { sent: "جديد", accepted: "مقبول", declined: "مرفوض" } as Record<ApplicationStatus, string>,
+    acceptedToast: "قُبل الطلب، وأُبلغ المترشح بالبريد الإلكتروني",
+    fail: "حدث خطأ. حاول مرة أخرى.",
+    close: "إغلاق",
   },
 };
 

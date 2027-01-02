@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CVData } from "@/lib/cv/types";
 import { cvToOpen } from "@/lib/cv/models";
+import { cvLangOf } from "@/i18n/config";
 import { useLang } from "@/i18n/LangProvider";
 
 const KEY = "dzhire.cv.v1";
@@ -27,7 +28,7 @@ export function useCv() {
   const lang = useLang();
 
   useEffect(() => {
-    setCvState(cvToOpen(load(), lang));
+    setCvState(cvToOpen(load(), cvLangOf(lang)));
   }, [lang]);
 
   const persist = useCallback((data: CVData) => {

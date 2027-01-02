@@ -1,4 +1,4 @@
-import type { Lang } from "@/i18n/config";
+import type { CvLang as Lang } from "@/i18n/config";
 
 const FR = /\b(le|la|les|des|du|de|et|en|pour|avec|dans|une|un|sur|au|aux|par|est|sont|expérience|formation|compétences|langues|gestion|clients?|équipe|projets?)\b/g;
 const EN = /\b(the|and|of|to|in|for|with|on|at|by|is|are|experience|education|skills|languages|management|customers?|team|projects?)\b/g;

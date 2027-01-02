@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, CheckCircle2, X } from "lucide-react";
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { pick } from "@/i18n/config";
 import { useLang } from "@/i18n/LangProvider";
 
 type Toast = { id: number; kind: "success" | "error"; text: string };
@@ -39,8 +40,8 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               <span>{t.text}</span>
               <button
                 type="button"
-                aria-label={lang === "fr" ? "Fermer" : "Dismiss"}
-                className="-mr-1 grid h-7 w-7 cursor-pointer place-items-center rounded-md opacity-70 hover:opacity-100"
+                aria-label={pick(lang, "Dismiss", "Fermer", "إغلاق")}
+                className="-me-1 grid h-7 w-7 cursor-pointer place-items-center rounded-md opacity-70 hover:opacity-100"
                 onClick={() => setItems((s) => s.filter((x) => x.id !== t.id))}
               >
                 <X className="h-3.5 w-3.5" />

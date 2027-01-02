@@ -45,7 +45,7 @@ export interface Employer {
 export function toList(v: string, max: number, maxLen = 40): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
-  for (const raw of v.split(/[,;\n]/)) {
+  for (const raw of v.split(/[,;،؛\n]/)) {
     const s = raw.trim().slice(0, maxLen);
     if (s && !seen.has(s.toLowerCase())) {
       seen.add(s.toLowerCase());

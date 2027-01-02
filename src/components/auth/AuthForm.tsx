@@ -39,6 +39,21 @@ const T = {
     create: "Créer un compte gratuit", sendLink: "Envoyer le lien", back: "Retour à la connexion",
     agreeA: "En créant un compte, vous acceptez nos", terms: "Conditions d'utilisation", and: "et notre", privacy: "Politique de confidentialité",
   },
+  ar: {
+    notConfigured: "خدمة الحسابات غير مفعّلة بعد.",
+    notConfiguredText: "على صاحب الموقع إضافة مفاتيح Supabase (انظر DEPLOYMENT.md). يمكنك في الأثناء استعمال كل الأدوات من دون حساب، وتُحفظ سيرتك في هذا المتصفح.",
+    pwShort: "اختر كلمة مرور من 8 أحرف على الأقل.",
+    confirm: "افتح بريدك الإلكتروني لتأكيد عنوانك، ثم ادخل إلى حسابك.",
+    resetSent: "إذا كان لهذا البريد حساب عندنا، فستصلك بعد قليل رسالة لتغيير كلمة المرور.",
+    generic: "حدث خطأ.",
+    badLogin: "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    login: "تسجيل الدخول", signup: "إنشاء حساب",
+    resetTitle: "تغيير كلمة المرور", resetLead: "اكتب بريدك الإلكتروني لنرسل إليك رابطًا لتغييرها.",
+    fullName: "الاسم الكامل", email: "البريد الإلكتروني", password: "كلمة المرور", forgot: "نسيت كلمة المرور؟",
+    hide: "إخفاء كلمة المرور", show: "إظهار كلمة المرور", min: "8 أحرف على الأقل.",
+    create: "أنشئ حسابًا مجانيًا", sendLink: "أرسل الرابط", back: "العودة إلى تسجيل الدخول",
+    agreeA: "بإنشاء حساب، أنت توافق على", terms: "شروط الاستخدام", and: "و", privacy: "سياسة الخصوصية",
+  },
 };
 
 type Mode = "signin" | "signup" | "forgot";
@@ -147,8 +162,8 @@ export function AuthForm({ initialMode = "signin" }: { initialMode?: Mode }) {
                 {t.fullName}
               </label>
               <div className="relative">
-                <User className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-grey" />
-                <input id="name" className="input pl-10" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
+                <User className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2 text-grey" />
+                <input id="name" className="input ps-10" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
               </div>
             </motion.div>
           )}
@@ -158,12 +173,12 @@ export function AuthForm({ initialMode = "signin" }: { initialMode?: Mode }) {
             {t.email}
           </label>
           <div className="relative">
-            <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-grey" />
+            <Mail className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2 text-grey" />
             <input
               id="email"
               type="email"
               required
-              className="input pl-10"
+              className="input ps-10"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
@@ -183,13 +198,13 @@ export function AuthForm({ initialMode = "signin" }: { initialMode?: Mode }) {
               )}
             </div>
             <div className="relative">
-              <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-grey" />
+              <Lock className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2 text-grey" />
               <input
                 id="password"
                 type={show ? "text" : "password"}
                 required
                 minLength={8}
-                className="input pr-11 pl-10"
+                className="input pe-11 ps-10"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete={mode === "signup" ? "new-password" : "current-password"}
@@ -197,7 +212,7 @@ export function AuthForm({ initialMode = "signin" }: { initialMode?: Mode }) {
               <button
                 type="button"
                 aria-label={show ? t.hide : t.show}
-                className="absolute top-1/2 right-1.5 grid h-9 w-9 -translate-y-1/2 cursor-pointer place-items-center rounded-lg text-grey hover:text-ink"
+                className="absolute top-1/2 end-1.5 grid h-9 w-9 -translate-y-1/2 cursor-pointer place-items-center rounded-lg text-grey hover:text-ink"
                 onClick={() => setShow((v) => !v)}
               >
                 {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

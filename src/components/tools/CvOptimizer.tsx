@@ -132,6 +132,58 @@ const T = {
     honest: "L'IA améliore uniquement le contenu de votre CV — elle n'invente jamais d'expérience.",
     suffix: "_optimise",
   },
+  ar: {
+    yourCv: "سيرتك الذاتية",
+    uploadFirst: "ارفع سيرتك الذاتية الحالية أولًا.",
+    jdMore: "الصق إعلان الوظيفة كاملًا (15 كلمة على الأقل).",
+    failed: "تعذّر تحسين السيرة.",
+    ready: "سيرتك المحسّنة جاهزة",
+    optimizedFor: (r: string) => `محسّنة لوظيفة: ${r}`,
+    matchFor: (n: string) => `مدى الملاءمة: ${n}`,
+    generic: "حدث خطأ. حاول مرة أخرى.",
+    wordOk: "حُمّلت السيرة المحسّنة بصيغة Word",
+    wordFail: "تعذّر إنشاء ملف Word.",
+    pdfOk: "حُمّلت السيرة المحسّنة بصيغة PDF",
+    pdfFail: "تعذّر إنشاء ملف PDF.",
+    copied: "نُسخ الملخص المهني",
+    steps: [
+      "قراءة سيرتك الذاتية",
+      "تحليل إعلان الوظيفة",
+      "تحديد المهارات والكلمات المفتاحية المطلوبة",
+      "مقارنة الوظيفة بخبرتك",
+      "إعادة صياغة الملخص والإنجازات",
+      "التأكد من أن كل معلومة مأخوذة من سيرتك",
+    ],
+    done: "انتهى",
+    readyTitle: "سيرتك المحسّنة جاهزة!",
+    stats: (m: number, k1: number, k2: number, a1: number, a2: number) =>
+      `مدى الملاءمة ${m}% · الكلمات المفتاحية من ${k1}% إلى ${k2}% · تقييم السيرة من ${a1} إلى ${a2}`,
+    download: "حمّل سيرتي المحسّنة",
+    edit: "عدّلها هنا",
+    copy: "انسخ الملخص",
+    reportTitle: "تقرير الملاءمة مع الوظيفة",
+    noAi: "خدمة إعادة الصياغة بالذكاء الاصطناعي غير مفعّلة حاليًا، وهذا تحليل كامل للكلمات المفتاحية ومدى ملاءمة سيرتك للوظيفة. استعن بالكلمات الناقصة والتوصيات لتعديل سيرتك.",
+    tabs: { compare: "قبل التحسين وبعده", report: "الكلمات المفتاحية والملاءمة", changes: "ما الذي تغيّر" },
+    rewritten: "سطر أُعيدت صياغته",
+    keyword: "كلمة مفتاحية",
+    jobKeyword: "كلمة من إعلان الوظيفة",
+    original: "السيرة الأصلية",
+    optimized: "السيرة المحسّنة",
+    changed: "ما غيّرناه وسبب ذلك",
+    workedIn: "كلمات مفتاحية أُدرجت:",
+    why: "السبب:",
+    never: "لا يضيف DZHire أبدًا وظائف أو تواريخ أو شهادات أو مهارات لم تذكرها. ضع أرقامك الحقيقية مكان كل [خانة بين قوسين] قبل إرسال سيرتك.",
+    another: "حسّنها لوظيفة أخرى",
+    step1: "سيرتك الحالية",
+    step1Lead: "ارفع سيرتك الذاتية.",
+    step2: "إعلان الوظيفة",
+    step2Lead: "الصق إعلان الوظيفة التي تريد التقدم إليها.",
+    jdPh: "الصق هنا إعلان الوظيفة كاملًا: المهام والشروط والمؤهلات والمهارات المطلوبة…",
+    words: (n: number) => `عدد الكلمات: ${n}`,
+    run: "حسّن سيرتي بالذكاء الاصطناعي",
+    honest: "يحسّن الذكاء الاصطناعي ما هو موجود في سيرتك فقط، ولا يختلق أي خبرة.",
+    suffix: "_optimized",
+  },
 };
 
 type Tab = "compare" | "report" | "changes";
@@ -330,7 +382,7 @@ export function CvOptimizer() {
           <div>
             <p className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-sm border-l-[3px] border-fresh bg-fresh-50" /> {t.rewritten}
+                <span className="h-3 w-3 rounded-sm border-s-[3px] border-fresh bg-fresh-50" /> {t.rewritten}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <mark className="rounded bg-fresh/25 px-1 font-semibold text-forest">{t.keyword}</mark> {t.jobKeyword}
@@ -430,9 +482,10 @@ export function CvOptimizer() {
             className="input min-h-56 flex-1 resize-y leading-relaxed"
             placeholder={t.jdPh}
             value={jd}
+            dir={jd ? "auto" : undefined}
             onChange={(e) => setJd(e.target.value)}
           />
-          <p className="mt-2 text-right text-xs text-muted">{t.words(jdWords)}</p>
+          <p className="mt-2 text-end text-xs text-muted">{t.words(jdWords)}</p>
         </div>
       </div>
 

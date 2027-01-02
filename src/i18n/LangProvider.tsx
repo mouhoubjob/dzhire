@@ -14,7 +14,7 @@ export function useLang(): Lang {
 }
 
 /** Returns the dictionary for the current language plus a localized-path helper. */
-export function useT<T>(dict: { en: T; fr: T }): T & { lang: Lang; href: (path: string) => string } {
+export function useT<T>(dict: Record<Lang, T>): T & { lang: Lang; href: (path: string) => string } {
   const lang = useLang();
   return { ...dict[lang], lang, href: (path: string) => lp(lang, path) };
 }

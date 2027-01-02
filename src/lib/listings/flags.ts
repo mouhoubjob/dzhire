@@ -1,4 +1,5 @@
 import "server-only";
+import { LANGS, type Lang } from "@/i18n/config";
 
 /** Countries that have a picture in public/flags (country-flag-icons, MIT). */
 const CODES =
@@ -22,6 +23,16 @@ for (const lang of ["en", "fr", "ar"]) {
     const name = regions.of(code);
     if (name && name !== code) names.set(fold(name), code.toLowerCase());
   }
+}
+
+const display = Object.fromEntries(LANGS.map((l) => [l, new Intl.DisplayNames([l], { type: "region" })])) as Record<Lang, Intl.DisplayNames>;
+/** Everyday Arabic names, shorter than the official ones Intl gives. */
+const SHORT_AR: Record<string, string> = { ae: "الإمارات", sa: "السعودية", eu: "الاتحاد الأوروبي" };
+
+/** The country in each language of the site; as typed by the owner when it isn't recognised. */
+export function countryNames(typed: string): Record<Lang, string> {
+  const code = flagCode(typed);
+  return Object.fromEntries(LANGS.map((l) => [l, code ? (l === "ar" && SHORT_AR[code]) || display[l].of(code.toUpperCase()) || typed : typed])) as Record<Lang, string>;
 }
 
 /** Two-letter code of a country written by hand, or null (several countries, or an unknown name). */

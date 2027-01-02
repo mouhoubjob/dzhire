@@ -19,6 +19,11 @@ const META = {
       "Enregistrez gratuitement une présentation vidéo de 60 secondes sur DZHire et postulez aux offres d'emploi en Algérie. Seules les entreprises auxquelles vous postulez peuvent la regarder.",
     og: "CV vidéo de 60 secondes | DZHire",
   },
+  ar: {
+    title: "السيرة الذاتية بالفيديو: قدّم نفسك في 60 ثانية",
+    description: "سجّل مجانًا تعريفًا بنفسك في 60 ثانية على DZHire، وقدّم به طلباتك للشركات المسجلة. لا تشاهده إلا الشركات التي تقدّم لها.",
+    og: "سيرة ذاتية بالفيديو في 60 ثانية | DZHire",
+  },
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -40,11 +45,11 @@ export default async function VideoProfilePage({ params }: Props) {
       <PageHero
         eyebrow={
           <>
-            <Video className="h-3.5 w-3.5" /> {fr ? "CV vidéo" : "Video CV"}
+            <Video className="h-3.5 w-3.5" /> {lang === "ar" ? "السيرة بالفيديو" : fr ? "CV vidéo" : "Video CV"}
           </>
         }
         title={
-          fr ? (
+          lang === "ar" ? (<>عرّف بنفسك <span className="text-gradient">في 60 ثانية</span></>) : fr ? (
             <>
               Montrez qui vous êtes <span className="text-gradient">en 60 secondes.</span>
             </>
@@ -55,16 +60,30 @@ export default async function VideoProfilePage({ params }: Props) {
           )
         }
         description={
-          fr
+          lang === "ar" ? "لا تُظهر السيرة الذاتية حيويتك ولا طريقتك في التواصل، أما الفيديو القصير فيفعل. سجّله من هاتفك، ولن تشاهده إلا الشركات التي تقدّم لها طلبك." : fr
             ? "Un CV ne montre pas votre énergie ni votre façon de communiquer. Une courte vidéo, si. Enregistrez-la depuis votre téléphone : seules les entreprises auxquelles vous postulez peuvent la voir."
             : "A CV can't show your energy or how you communicate. A short video can. Record it from your phone — only the companies you apply to can watch it."
         }
       />
-      <section className="container-page" aria-label={fr ? "Profil vidéo" : "Video profile"}>
+      <section className="container-page" aria-label={lang === "ar" ? "ملف الفيديو" : fr ? "Profil vidéo" : "Video profile"}>
         <VideoProfile />
       </section>
 
-      {fr ? (
+      {lang === "ar" ? (
+        <SeoBlock title="لماذا يساعدك الفيديو على إيجاد عمل؟">
+          <p>
+            تعتمد مهن كثيرة، مثل البيع والاستقبال والمطاعم والحرف والسياقة ومراكز الاتصال، على حسن التقديم والتواصل واللغات. في 60 ثانية يتعرف
+            صاحب العمل عليك، حتى لو لم تكن لديك شهادة أو خبرة طويلة.
+          </p>
+          <h3>خصوصيتك أولًا</h3>
+          <ul>
+            <li>يُحفظ الفيديو في مكان خاص، ولا يُنشر للعموم ولا يظهر في محركات البحث.</li>
+            <li>لا تشاهده إلا الشركات التي تحقق منها DZHire، وفقط عندما تقدّم طلبك لإحدى وظائفها.</li>
+            <li>تنطبق القاعدة نفسها على سيرتك الذاتية وبريدك ورقم هاتفك.</li>
+            <li>يمكنك سحب طلبك أو حذف الفيديو في أي وقت.</li>
+          </ul>
+        </SeoBlock>
+      ) : fr ? (
         <SeoBlock title="Pourquoi un CV vidéo aide à trouver un emploi en Algérie">
           <p>
             Beaucoup de métiers — vente, accueil, restauration, artisanat, conduite, centres d&apos;appels — se jouent sur la présentation, la

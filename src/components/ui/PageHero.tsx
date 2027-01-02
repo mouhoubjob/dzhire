@@ -33,12 +33,12 @@ export function PageHero({
 
 export function SeoBlock({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="container-page mt-24" aria-labelledby={title.replace(/\W+/g, "-").toLowerCase()}>
+    <section className="container-page mt-24" aria-labelledby={title.replace(/[^\p{L}\p{N}]+/gu, "-").toLowerCase()}>
       <div className="mx-auto max-w-3xl">
-        <h2 id={title.replace(/\W+/g, "-").toLowerCase()} className="text-2xl font-extrabold sm:text-3xl">
+        <h2 id={title.replace(/[^\p{L}\p{N}]+/gu, "-").toLowerCase()} className="text-2xl font-extrabold sm:text-3xl">
           {title}
         </h2>
-        <div className="prose-dz mt-5 space-y-4 leading-relaxed text-muted [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-gold [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-ink">
+        <div className="prose-dz mt-5 space-y-4 leading-relaxed text-muted [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-gold [&_li]:ms-5 [&_li]:list-disc [&_strong]:text-ink">
           {children}
         </div>
       </div>

@@ -38,6 +38,7 @@ export function CvPreview({ cv }: { cv: CVData }) {
     <div ref={frame} className="w-full">
     <article
       id="cv-print"
+      dir="ltr"
       className="mx-auto aspect-[210/297] w-full max-w-[720px] bg-white px-[7%] py-[6%] font-sans text-[11.5px] leading-[1.5] text-ink shadow-lift ring-1 ring-line sm:text-[12px]"
       style={{ fontFamily: "Calibri, Carlito, var(--font-inter), sans-serif", ...(scale ? { width: PAGE_WIDTH, zoom: scale } : {}) }}
       aria-label={cv.lang === "fr" ? "Aperçu du CV" : "CV preview"}

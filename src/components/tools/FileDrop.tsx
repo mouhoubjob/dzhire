@@ -44,6 +44,25 @@ const T = {
     device: "sur votre appareil",
     formats: "PDF, DOCX ou TXT · 5 Mo max · non conservé sur nos serveurs",
   },
+  ar: {
+    badType: "ارفع ملف PDF أو DOCX أو TXT. إذا كان ملفك بصيغة ‎.doc القديمة، فاحفظه أولًا بصيغة ‎.docx.",
+    tooBig: "حجم الملف أكبر من 5 ميغابايت. ارفع ملفًا أصغر.",
+    unreadable: "تعذّرت قراءة هذا الملف.",
+    failed: "تعذّر رفع الملف. حاول مرة أخرى.",
+    words: (n: number) => `عدد الكلمات المقروءة: ${n}`,
+    preview: "معاينة",
+    remove: "إزالة الملف",
+    extracted: "النص المستخرج من سيرتك",
+    atsReads: "هذا هو النص الذي تستطيع أنظمة الفرز قراءته من ملفك.",
+    closePreview: "إغلاق المعاينة",
+    reading: "جارٍ قراءة سيرتك…",
+    drop: "أفلت ملف سيرتك هنا",
+    drag: "اسحب ملف سيرتك وأفلته هنا",
+    or: "أو",
+    browse: "اختر ملفًا",
+    device: "من جهازك",
+    formats: "PDF أو DOCX أو TXT · الحد الأقصى 5 ميغابايت · لا نحتفظ بالملف",
+  },
 };
 
 const ACCEPT = ".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain";

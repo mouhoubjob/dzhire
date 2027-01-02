@@ -35,9 +35,9 @@ export default async function EmployerJobsPage({ params }: { params: Promise<{ l
   return (
     <section className="container-page py-10 sm:py-14">
       <p className="text-sm font-semibold text-forest">{employer.company_name}</p>
-      <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">{fr ? "Mes offres d'emploi" : "My jobs"}</h1>
+      <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">{lang === "ar" ? "وظائفي" : fr ? "Mes offres d'emploi" : "My jobs"}</h1>
       <p className="mt-2 mb-8 max-w-2xl text-muted">
-        {fr
+        {lang === "ar" ? "انشر وظيفة ليرسل إليك المهتمون الفيديو وسيرتهم الذاتية. لا يرى طلباتهم أحد غيرك." : fr
           ? "Publiez une offre : les candidats intéressés vous envoient leur vidéo et leur CV. Vous seul voyez leurs candidatures."
           : "Post a job: interested candidates send you their video and CV. Only you see their applications."}
       </p>

@@ -1,4 +1,4 @@
-import type { Lang } from "@/i18n/config";
+import { DATE_LOCALE, type Lang } from "@/i18n/config";
 
 /** Jobs & applications. Tables and policies: supabase/jobs.sql */
 
@@ -8,6 +8,7 @@ export type Contract = (typeof CONTRACTS)[number];
 export const CONTRACT_LABELS: Record<Lang, Record<Contract, string>> = {
   en: { cdi: "Permanent (CDI)", cdd: "Fixed term (CDD)", part_time: "Part time", internship: "Internship", freelance: "Freelance", other: "Other" },
   fr: { cdi: "CDI", cdd: "CDD", part_time: "Temps partiel", internship: "Stage", freelance: "Freelance / mission", other: "Autre" },
+  ar: { cdi: "عقد دائم (CDI)", cdd: "عقد محدد المدة (CDD)", part_time: "دوام جزئي", internship: "تربص", freelance: "عمل حر", other: "نوع آخر" },
 };
 
 export interface Job {
@@ -42,4 +43,4 @@ export const isUuid = (v: string | null | undefined): v is string => !!v && /^[0
 
 /** Fixed time zone, so the server and the browser print the same day. */
 export const jobDate = (d: string, lang: Lang) =>
-  new Date(d).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Algiers" });
+  new Date(d).toLocaleDateString(DATE_LOCALE[lang], { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Algiers" });
